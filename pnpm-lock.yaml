@@ -514,7 +514,7 @@ importers:
         version: 1.2.0(prettier@3.8.1)
       '@sveltejs/kit':
         specifier: ^2.70.3
-        version: 2.70.3(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.3(@typescript-eslint/types@8.54.0))(vite@6.4.5(@types/node@26.6.6)(jiti@2.6.1)(lightningcss@1.30.1)(terser@5.51.2)(yaml@2.9.1)))(svelte@5.57.3(@typescript-eslint/types@8.54.0))(typescript@5.9.3)(vite@6.4.5(@types/node@26.6.6)(jiti@2.6.1)(lightningcss@1.30.1)(terser@5.51.2)(yaml@2.9.1))
+        version: 2.70.3(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.57.3(@typescript-eslint/types@8.54.0))(vite@6.4.5(@types/node@26.6.6)(jiti@2.6.1)(lightningcss@1.30.1)(terser@5.51.2)(yaml@2.9.1)))(svelte@5.57.3(@typescript-eslint/types@8.54.0))(typescript@5.9.3)(vite@6.4.5(@types/node@26.6.6)(jiti@2.6.1)(lightningcss@1.30.1)(terser@5.51.2)(yaml@2.9.1))
       '@theemo-config/tsconfig':
         specifier: workspace:*
         version: link:../../configs/tsconfig
@@ -975,8 +975,8 @@ importers:
   playground/svelte:
     devDependencies:
       '@sveltejs/vite-plugin-svelte':
-        specifier: ^7.3.1
-        version: 7.3.1(svelte@5.57.3(@typescript-eslint/types@8.54.0))(vite@6.4.5(@types/node@26.6.6)(jiti@2.6.1)(lightningcss@1.30.1)(terser@5.51.2)(yaml@2.9.1))
+        specifier: ^7.3.3
+        version: 7.3.3(svelte@5.57.3(@typescript-eslint/types@8.54.0))(vite@6.4.5(@types/node@26.6.6)(jiti@2.6.1)(lightningcss@1.30.1)(terser@5.51.2)(yaml@2.9.1))
       '@theemo-playground/forest-theme':
         specifier: workspace:*
         version: link:../forest-theme
@@ -1012,13 +1012,13 @@ importers:
     devDependencies:
       '@sveltejs/adapter-auto':
         specifier: ^8.0.1
-        version: 8.0.1(@sveltejs/kit@2.70.3(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.3(@typescript-eslint/types@8.54.0))(vite@6.4.5(@types/node@26.6.6)(jiti@2.6.1)(lightningcss@1.30.1)(terser@5.51.2)(yaml@2.9.1)))(svelte@5.57.3(@typescript-eslint/types@8.54.0))(typescript@5.9.3)(vite@6.4.5(@types/node@26.6.6)(jiti@2.6.1)(lightningcss@1.30.1)(terser@5.51.2)(yaml@2.9.1)))
+        version: 8.0.1(@sveltejs/kit@2.70.3(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.57.3(@typescript-eslint/types@8.54.0))(vite@6.4.5(@types/node@26.6.6)(jiti@2.6.1)(lightningcss@1.30.1)(terser@5.51.2)(yaml@2.9.1)))(svelte@5.57.3(@typescript-eslint/types@8.54.0))(typescript@5.9.3)(vite@6.4.5(@types/node@26.6.6)(jiti@2.6.1)(lightningcss@1.30.1)(terser@5.51.2)(yaml@2.9.1)))
       '@sveltejs/kit':
         specifier: ^2.70.3
-        version: 2.70.3(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.3(@typescript-eslint/types@8.54.0))(vite@6.4.5(@types/node@26.6.6)(jiti@2.6.1)(lightningcss@1.30.1)(terser@5.51.2)(yaml@2.9.1)))(svelte@5.57.3(@typescript-eslint/types@8.54.0))(typescript@5.9.3)(vite@6.4.5(@types/node@26.6.6)(jiti@2.6.1)(lightningcss@1.30.1)(terser@5.51.2)(yaml@2.9.1))
+        version: 2.70.3(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.57.3(@typescript-eslint/types@8.54.0))(vite@6.4.5(@types/node@26.6.6)(jiti@2.6.1)(lightningcss@1.30.1)(terser@5.51.2)(yaml@2.9.1)))(svelte@5.57.3(@typescript-eslint/types@8.54.0))(typescript@5.9.3)(vite@6.4.5(@types/node@26.6.6)(jiti@2.6.1)(lightningcss@1.30.1)(terser@5.51.2)(yaml@2.9.1))
       '@sveltejs/vite-plugin-svelte':
-        specifier: ^7.3.1
-        version: 7.3.1(svelte@5.57.3(@typescript-eslint/types@8.54.0))(vite@6.4.5(@types/node@26.6.6)(jiti@2.6.1)(lightningcss@1.30.1)(terser@5.51.2)(yaml@2.9.1))
+        specifier: ^7.3.3
+        version: 7.3.3(svelte@5.57.3(@typescript-eslint/types@8.54.0))(vite@6.4.5(@types/node@26.6.6)(jiti@2.6.1)(lightningcss@1.30.1)(terser@5.51.2)(yaml@2.9.1))
       '@theemo-playground/forest-theme':
         specifier: workspace:*
         version: link:../forest-theme
@@ -3629,8 +3629,8 @@ packages:
     resolution: {integrity: sha512-VT3qmUb8pRV2QrZjd8iAmtg8lf4W0TIjZbvXtz5MKei/q96teWZgGJyyidJzOjzZzvdq616eSRVeMYIQChUTAQ==}
     engines: {node: '>= 18.0.0'}
 
-  '@sveltejs/vite-plugin-svelte@7.3.1':
-    resolution: {integrity: sha512-ZPsLN8B1e/En+Ak5s4V7srFDT532oS0qieLsQwu63NGKsS+iAjoO2Js1BochlHlglcU+Pt7WAO3C5Ee+4f6gVA==}
+  '@sveltejs/vite-plugin-svelte@7.3.3':
+    resolution: {integrity: sha512-DRlbdAR4JPByiz+9MIUCS101Mx5xLHRAdj85qc0QJurwjsaS+0wt+pyDPqi7iN957mo+LqVqgKeN/F9iv7vqeQ==}
     engines: {node: ^20.19 || ^22.12 || >=24}
     peerDependencies:
       svelte: ^5.46.4
@@ -14422,15 +14422,15 @@ snapshots:
     dependencies:
       acorn: 8.19.0
 
-  '@sveltejs/adapter-auto@8.0.1(@sveltejs/kit@2.70.3(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.3(@typescript-eslint/types@8.54.0))(vite@6.4.5(@types/node@26.6.6)(jiti@2.6.1)(lightningcss@1.30.1)(terser@5.51.2)(yaml@2.9.1)))(svelte@5.57.3(@typescript-eslint/types@8.54.0))(typescript@5.9.3)(vite@6.4.5(@types/node@26.6.6)(jiti@2.6.1)(lightningcss@1.30.1)(terser@5.51.2)(yaml@2.9.1)))':
+  '@sveltejs/adapter-auto@8.0.1(@sveltejs/kit@2.70.3(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.57.3(@typescript-eslint/types@8.54.0))(vite@6.4.5(@types/node@26.6.6)(jiti@2.6.1)(lightningcss@1.30.1)(terser@5.51.2)(yaml@2.9.1)))(svelte@5.57.3(@typescript-eslint/types@8.54.0))(typescript@5.9.3)(vite@6.4.5(@types/node@26.6.6)(jiti@2.6.1)(lightningcss@1.30.1)(terser@5.51.2)(yaml@2.9.1)))':
     dependencies:
-      '@sveltejs/kit': 2.70.3(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.3(@typescript-eslint/types@8.54.0))(vite@6.4.5(@types/node@26.6.6)(jiti@2.6.1)(lightningcss@1.30.1)(terser@5.51.2)(yaml@2.9.1)))(svelte@5.57.3(@typescript-eslint/types@8.54.0))(typescript@5.9.3)(vite@6.4.5(@types/node@26.6.6)(jiti@2.6.1)(lightningcss@1.30.1)(terser@5.51.2)(yaml@2.9.1))
+      '@sveltejs/kit': 2.70.3(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.57.3(@typescript-eslint/types@8.54.0))(vite@6.4.5(@types/node@26.6.6)(jiti@2.6.1)(lightningcss@1.30.1)(terser@5.51.2)(yaml@2.9.1)))(svelte@5.57.3(@typescript-eslint/types@8.54.0))(typescript@5.9.3)(vite@6.4.5(@types/node@26.6.6)(jiti@2.6.1)(lightningcss@1.30.1)(terser@5.51.2)(yaml@2.9.1))
 
-  '@sveltejs/kit@2.70.3(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.3(@typescript-eslint/types@8.54.0))(vite@6.4.5(@types/node@26.6.6)(jiti@2.6.1)(lightningcss@1.30.1)(terser@5.51.2)(yaml@2.9.1)))(svelte@5.57.3(@typescript-eslint/types@8.54.0))(typescript@5.9.3)(vite@6.4.5(@types/node@26.6.6)(jiti@2.6.1)(lightningcss@1.30.1)(terser@5.51.2)(yaml@2.9.1))':
+  '@sveltejs/kit@2.70.3(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.57.3(@typescript-eslint/types@8.54.0))(vite@6.4.5(@types/node@26.6.6)(jiti@2.6.1)(lightningcss@1.30.1)(terser@5.51.2)(yaml@2.9.1)))(svelte@5.57.3(@typescript-eslint/types@8.54.0))(typescript@5.9.3)(vite@6.4.5(@types/node@26.6.6)(jiti@2.6.1)(lightningcss@1.30.1)(terser@5.51.2)(yaml@2.9.1))':
     dependencies:
       '@standard-schema/spec': 1.1.0
       '@sveltejs/acorn-typescript': 1.0.13(acorn@8.19.0)
-      '@sveltejs/vite-plugin-svelte': 7.3.1(svelte@5.57.3(@typescript-eslint/types@8.54.0))(vite@6.4.5(@types/node@26.6.6)(jiti@2.6.1)(lightningcss@1.30.1)(terser@5.51.2)(yaml@2.9.1))
+      '@sveltejs/vite-plugin-svelte': 7.3.3(svelte@5.57.3(@typescript-eslint/types@8.54.0))(vite@6.4.5(@types/node@26.6.6)(jiti@2.6.1)(lightningcss@1.30.1)(terser@5.51.2)(yaml@2.9.1))
       '@types/cookie': 0.6.0
       acorn: 8.19.0
       cookie: 0.6.0
@@ -14448,11 +14448,9 @@ snapshots:
 
   '@sveltejs/load-config@0.2.3': {}
 
-  '@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.3(@typescript-eslint/types@8.54.0))(vite@6.4.5(@types/node@26.6.6)(jiti@2.6.1)(lightningcss@1.30.1)(terser@5.51.2)(yaml@2.9.1))':
+  '@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.57.3(@typescript-eslint/types@8.54.0))(vite@6.4.5(@types/node@26.6.6)(jiti@2.6.1)(lightningcss@1.30.1)(terser@5.51.2)(yaml@2.9.1))':
     dependencies:
-      deepmerge: 4.3.1
-      magic-string: 1.4.3
-      obug: 2.2.1
+      obug: 3.0.0
       svelte: 5.57.3(@typescript-eslint/types@8.54.0)
       vite: 6.4.5(@types/node@26.6.6)(jiti@2.6.1)(lightningcss@1.30.1)(terser@5.51.2)(yaml@2.9.1)
       vitefu: 1.1.3(vite@6.4.5(@types/node@26.6.6)(jiti@2.6.1)(lightningcss@1.30.1)(terser@5.51.2)(yaml@2.9.1))
