@@ -43,7 +43,7 @@
     "mermaid": "12.2.0",
     "release-plan": "0.20.1",
     "style-dictionary": "^5.8.0",
-    "turbo": "2.11.10",
+    "turbo": "2.11.13",
     "typedoc": "0.28.20",
     "typedoc-plugin-markdown": "4.14.1",
     "typedoc-vitepress-theme": "1.1.4",
