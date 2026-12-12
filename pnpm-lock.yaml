@@ -816,22 +816,22 @@ importers:
         version: 4.0.1
       '@ember/test-helpers':
         specifier: ^5.7.0
-        version: 5.7.0(@babel/core@7.29.17)(@glint/template@1.11.1)
+        version: 5.7.0(@babel/core@7.29.17)(@glint/template@1.11.2)
       '@embroider/compat':
         specifier: ^4.1.11
-        version: 4.1.11(@embroider/core@4.3.0(@glint/template@1.11.1))(@glint/template@1.11.1)
+        version: 4.1.11(@embroider/core@4.3.0(@glint/template@1.11.2))(@glint/template@1.11.2)
       '@embroider/config-meta-loader':
         specifier: ^1.0.0
         version: 1.0.0
       '@embroider/core':
         specifier: ^4.3.0
-        version: 4.3.0(@glint/template@1.11.1)
+        version: 4.3.0(@glint/template@1.11.2)
       '@embroider/macros':
         specifier: ^1.19.5
-        version: 1.20.2(@babel/core@7.29.17)(@glint/template@1.11.1)
+        version: 1.20.2(@babel/core@7.29.17)(@glint/template@1.11.2)
       '@embroider/vite':
         specifier: ^1.4.3
-        version: 1.4.3(@embroider/core@4.3.0(@glint/template@1.11.1))(@glint/template@1.11.1)(rollup@4.68.4)(vite@6.4.5(@types/node@26.6.6)(jiti@2.6.1)(lightningcss@1.30.1)(terser@5.51.2)(yaml@2.9.1))
+        version: 1.4.3(@embroider/core@4.3.0(@glint/template@1.11.2))(@glint/template@1.11.2)(rollup@4.68.4)(vite@6.4.5(@types/node@26.6.6)(jiti@2.6.1)(lightningcss@1.30.1)(terser@5.51.2)(yaml@2.9.1))
       '@glimmer/component':
         specifier: ^2.0.0
         version: 2.0.0
@@ -843,13 +843,13 @@ importers:
         version: 1.5.2(typescript@5.9.3)
       '@glint/environment-ember-loose':
         specifier: 1.5.2
-        version: 1.5.2(@glimmer/component@2.0.0)(@glint/template@1.11.1)(ember-cli-htmlbars@7.0.1(@babel/core@7.29.17)(ember-source@6.9.0(@glimmer/component@2.0.0)(rsvp@4.8.5)))
+        version: 1.5.2(@glimmer/component@2.0.0)(@glint/template@1.11.2)(ember-cli-htmlbars@7.0.1(@babel/core@7.29.17)(ember-source@6.9.0(@glimmer/component@2.0.0)(rsvp@4.8.5)))
       '@glint/environment-ember-template-imports':
         specifier: 1.5.2
-        version: 1.5.2(@glint/environment-ember-loose@1.5.2(@glimmer/component@2.0.0)(@glint/template@1.11.1)(ember-cli-htmlbars@7.0.1(@babel/core@7.29.17)(ember-source@6.9.0(@glimmer/component@2.0.0)(rsvp@4.8.5))))(@glint/template@1.11.1)
+        version: 1.5.2(@glint/environment-ember-loose@1.5.2(@glimmer/component@2.0.0)(@glint/template@1.11.2)(ember-cli-htmlbars@7.0.1(@babel/core@7.29.17)(ember-source@6.9.0(@glimmer/component@2.0.0)(rsvp@4.8.5))))(@glint/template@1.11.2)
       '@glint/template':
-        specifier: 1.11.1
-        version: 1.11.1
+        specifier: 1.11.2
+        version: 1.11.2
       '@gossi/config-eslint':
         specifier: ^1.3.2
         version: 1.3.2(@babel/eslint-parser@7.29.17(@babel/core@7.29.17)(eslint@9.39.2(jiti@2.6.1)))(@babel/plugin-proposal-decorators@7.29.17(@babel/core@7.29.17))(@types/eslint@9.6.1)(@typescript-eslint/utils@8.54.0(eslint@9.39.2(jiti@2.6.1))(typescript@5.9.3))(eslint-plugin-ember@12.7.5(@babel/core@7.29.17)(@typescript-eslint/parser@8.54.0(eslint@9.39.2(jiti@2.6.1))(typescript@5.9.3))(eslint@9.39.2(jiti@2.6.1)))(eslint-plugin-qunit@8.2.5(eslint@9.39.2(jiti@2.6.1)))(eslint@9.39.2(jiti@2.6.1))(prettier@3.8.1)(typescript@5.9.3)
@@ -900,7 +900,7 @@ importers:
         version: 2.4.0(@babel/core@7.29.17)
       ember-auto-import:
         specifier: ^2.13.1
-        version: 2.13.1(@glint/template@1.11.1)(webpack@5.99.9(esbuild@0.25.12)(lightningcss@1.30.1)(postcss@8.5.32))
+        version: 2.13.1(@glint/template@1.11.2)(webpack@5.99.9(esbuild@0.25.12)(lightningcss@1.30.1)(postcss@8.5.32))
       ember-cli:
         specifier: ~7.3.0
         version: 7.3.0(@babel/core@7.29.17)(@types/node@26.6.6)(ejs@3.1.10)(handlebars@4.7.8)(underscore@1.13.7)
@@ -918,7 +918,7 @@ importers:
         version: 9.0.3
       ember-qunit:
         specifier: ^9.2.0
-        version: 9.2.0(@ember/test-helpers@5.7.0(@babel/core@7.29.17)(@glint/template@1.11.1))(qunit@3.0.0)
+        version: 9.2.0(@ember/test-helpers@5.7.0(@babel/core@7.29.17)(@glint/template@1.11.2))(qunit@3.0.0)
       ember-resolver:
         specifier: ^13.1.1
         version: 13.1.1
@@ -2665,8 +2665,8 @@ packages:
       '@types/ember__routing':
         optional: true
 
-  '@glint/template@1.11.1':
-    resolution: {integrity: sha512-E6jqIzkgeM0wq0dRHstf0UXx68DSmK+xozh0E6JsorHLdcu+1tDW7T+Espun2zeWjBQxnUH0F6Hn7IF3CmmyGg==}
+  '@glint/template@1.11.2':
+    resolution: {integrity: sha512-G4d4ohD3amAXobAwYMha64zf07Vay/EmF2m3VQT9S1bCjewFuS3eGO82dLvQc/F0iMD1XlnfagrXuAvvaM9cGQ==}
 
   '@gossi/config-eslint@1.3.2':
     resolution: {integrity: sha512-3SG4e0fZWCmivSg/Klf6S7BA6GU/DKIibUo33DUDr2LkB6/oZLADTg8oVtHMNX1ZykLBmOa6sug4uvt6hq+exA==}
@@ -12755,9 +12755,9 @@ snapshots:
 
   '@ember/string@4.0.1': {}
 
-  '@ember/test-helpers@5.7.0(@babel/core@7.29.17)(@glint/template@1.11.1)':
+  '@ember/test-helpers@5.7.0(@babel/core@7.29.17)(@glint/template@1.11.2)':
     dependencies:
-      '@ember/test-waiters': 4.1.0(@babel/core@7.29.17)(@glint/template@1.11.1)
+      '@ember/test-waiters': 4.1.0(@babel/core@7.29.17)(@glint/template@1.11.2)
       '@embroider/addon-shim': 1.10.2
       '@simple-dom/interface': 1.4.0
       decorator-transforms: 2.4.0(@babel/core@7.29.17)
@@ -12767,10 +12767,10 @@ snapshots:
       - '@glint/template'
       - supports-color
 
-  '@ember/test-waiters@4.1.0(@babel/core@7.29.17)(@glint/template@1.11.1)':
+  '@ember/test-waiters@4.1.0(@babel/core@7.29.17)(@glint/template@1.11.2)':
     dependencies:
       '@embroider/addon-shim': 1.10.2
-      '@embroider/macros': 1.20.2(@babel/core@7.29.17)(@glint/template@1.11.1)
+      '@embroider/macros': 1.20.2(@babel/core@7.29.17)(@glint/template@1.11.2)
     transitivePeerDependencies:
       - '@babel/core'
       - '@glint/template'
@@ -12778,7 +12778,7 @@ snapshots:
 
   '@embroider/addon-dev@8.1.2(rollup@4.68.4)':
     dependencies:
-      '@embroider/core': 4.3.0(@glint/template@1.11.1)
+      '@embroider/core': 4.3.0(@glint/template@1.11.2)
       '@rollup/pluginutils': 5.1.4(rollup@4.68.4)
       content-tag: 3.1.3
       execa: 5.1.1
@@ -12805,7 +12805,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@embroider/compat@4.1.11(@embroider/core@4.3.0(@glint/template@1.11.1))(@glint/template@1.11.1)':
+  '@embroider/compat@4.1.11(@embroider/core@4.3.0(@glint/template@1.11.2))(@glint/template@1.11.2)':
     dependencies:
       '@babel/code-frame': 7.29.17
       '@babel/core': 7.29.17
@@ -12816,8 +12816,8 @@ snapshots:
       '@babel/preset-env': 7.29.7(@babel/core@7.29.17)
       '@babel/runtime': 7.29.19
       '@babel/traverse': 7.29.18
-      '@embroider/core': 4.3.0(@glint/template@1.11.1)
-      '@embroider/macros': 1.19.5(@glint/template@1.11.1)
+      '@embroider/core': 4.3.0(@glint/template@1.11.2)
+      '@embroider/macros': 1.19.5(@glint/template@1.11.2)
       '@types/babel__code-frame': 7.0.6
       assert-never: 1.4.0
       babel-import-util: 3.0.1
@@ -12860,12 +12860,12 @@ snapshots:
 
   '@embroider/config-meta-loader@1.0.0': {}
 
-  '@embroider/core@4.3.0(@glint/template@1.11.1)':
+  '@embroider/core@4.3.0(@glint/template@1.11.2)':
     dependencies:
       '@babel/core': 7.29.17
       '@babel/parser': 7.29.19
       '@babel/traverse': 7.29.18
-      '@embroider/macros': 1.19.5(@glint/template@1.11.1)
+      '@embroider/macros': 1.19.5(@glint/template@1.11.2)
       '@embroider/reverse-exports': 0.2.0
       '@embroider/shared-internals': 3.0.1
       assert-never: 1.4.0
@@ -12896,7 +12896,7 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@embroider/macros@1.19.5(@glint/template@1.11.1)':
+  '@embroider/macros@1.19.5(@glint/template@1.11.2)':
     dependencies:
       '@embroider/shared-internals': 3.0.1
       assert-never: 1.4.0
@@ -12907,11 +12907,11 @@ snapshots:
       resolve: 1.22.14
       semver: 7.8.5
     optionalDependencies:
-      '@glint/template': 1.11.1
+      '@glint/template': 1.11.2
     transitivePeerDependencies:
       - supports-color
 
-  '@embroider/macros@1.20.2(@babel/core@7.29.17)(@glint/template@1.11.1)':
+  '@embroider/macros@1.20.2(@babel/core@7.29.17)(@glint/template@1.11.2)':
     dependencies:
       '@embroider/shared-internals': 3.0.2
       assert-never: 1.4.0
@@ -12922,7 +12922,7 @@ snapshots:
       resolve: 1.22.14
       semver: 7.8.5
     optionalDependencies:
-      '@glint/template': 1.11.1
+      '@glint/template': 1.11.2
     transitivePeerDependencies:
       - '@babel/core'
       - supports-color
@@ -12985,11 +12985,11 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@embroider/vite@1.4.3(@embroider/core@4.3.0(@glint/template@1.11.1))(@glint/template@1.11.1)(rollup@4.68.4)(vite@6.4.5(@types/node@26.6.6)(jiti@2.6.1)(lightningcss@1.30.1)(terser@5.51.2)(yaml@2.9.1))':
+  '@embroider/vite@1.4.3(@embroider/core@4.3.0(@glint/template@1.11.2))(@glint/template@1.11.2)(rollup@4.68.4)(vite@6.4.5(@types/node@26.6.6)(jiti@2.6.1)(lightningcss@1.30.1)(terser@5.51.2)(yaml@2.9.1))':
     dependencies:
       '@babel/core': 7.29.17
-      '@embroider/core': 4.3.0(@glint/template@1.11.1)
-      '@embroider/macros': 1.19.5(@glint/template@1.11.1)
+      '@embroider/core': 4.3.0(@glint/template@1.11.2)
+      '@embroider/macros': 1.19.5(@glint/template@1.11.2)
       '@embroider/reverse-exports': 0.2.0
       '@rollup/pluginutils': 5.1.4(rollup@4.68.4)
       assert-never: 1.4.0
@@ -13429,20 +13429,20 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@glint/environment-ember-loose@1.5.2(@glimmer/component@2.0.0)(@glint/template@1.11.1)(ember-cli-htmlbars@7.0.1(@babel/core@7.29.17)(ember-source@6.9.0(@glimmer/component@2.0.0)(rsvp@4.8.5)))':
+  '@glint/environment-ember-loose@1.5.2(@glimmer/component@2.0.0)(@glint/template@1.11.2)(ember-cli-htmlbars@7.0.1(@babel/core@7.29.17)(ember-source@6.9.0(@glimmer/component@2.0.0)(rsvp@4.8.5)))':
     dependencies:
       '@glimmer/component': 2.0.0
-      '@glint/template': 1.11.1
+      '@glint/template': 1.11.2
     optionalDependencies:
       ember-cli-htmlbars: 7.0.1(@babel/core@7.29.17)(ember-source@6.9.0(@glimmer/component@2.0.0)(rsvp@4.8.5))
 
-  '@glint/environment-ember-template-imports@1.5.2(@glint/environment-ember-loose@1.5.2(@glimmer/component@2.0.0)(@glint/template@1.11.1)(ember-cli-htmlbars@7.0.1(@babel/core@7.29.17)(ember-source@6.9.0(@glimmer/component@2.0.0)(rsvp@4.8.5))))(@glint/template@1.11.1)':
+  '@glint/environment-ember-template-imports@1.5.2(@glint/environment-ember-loose@1.5.2(@glimmer/component@2.0.0)(@glint/template@1.11.2)(ember-cli-htmlbars@7.0.1(@babel/core@7.29.17)(ember-source@6.9.0(@glimmer/component@2.0.0)(rsvp@4.8.5))))(@glint/template@1.11.2)':
     dependencies:
-      '@glint/environment-ember-loose': 1.5.2(@glimmer/component@2.0.0)(@glint/template@1.11.1)(ember-cli-htmlbars@7.0.1(@babel/core@7.29.17)(ember-source@6.9.0(@glimmer/component@2.0.0)(rsvp@4.8.5)))
-      '@glint/template': 1.11.1
+      '@glint/environment-ember-loose': 1.5.2(@glimmer/component@2.0.0)(@glint/template@1.11.2)(ember-cli-htmlbars@7.0.1(@babel/core@7.29.17)(ember-source@6.9.0(@glimmer/component@2.0.0)(rsvp@4.8.5)))
+      '@glint/template': 1.11.2
       content-tag: 2.0.3
 
-  '@glint/template@1.11.1': {}
+  '@glint/template@1.11.2': {}
 
   '@gossi/config-eslint@1.3.2(@babel/eslint-parser@7.29.17(@babel/core@7.29.17)(eslint@9.39.2(jiti@2.6.1)))(@babel/plugin-proposal-decorators@7.29.17(@babel/core@7.29.17))(@types/eslint@9.6.1)(@typescript-eslint/utils@8.54.0(eslint@9.39.2(jiti@2.6.1))(typescript@5.9.3))(eslint-plugin-ember@12.7.5(@babel/core@7.29.17)(@typescript-eslint/parser@8.35.1(eslint@9.39.2(jiti@2.6.1))(typescript@5.9.3))(eslint@9.39.2(jiti@2.6.1)))(eslint-plugin-qunit@8.2.5(eslint@9.39.2(jiti@2.6.1)))(eslint@9.39.2(jiti@2.6.1))(prettier@3.8.1)(typescript@5.9.3)':
     dependencies:
@@ -17495,7 +17495,7 @@ snapshots:
 
   elkjs@0.9.3: {}
 
-  ember-auto-import@2.13.1(@glint/template@1.11.1)(webpack@5.99.9(esbuild@0.25.12)(lightningcss@1.30.1)(postcss@8.5.32)):
+  ember-auto-import@2.13.1(@glint/template@1.11.2)(webpack@5.99.9(esbuild@0.25.12)(lightningcss@1.30.1)(postcss@8.5.32)):
     dependencies:
       '@babel/core': 7.29.17
       '@babel/plugin-proposal-class-properties': 7.18.6(@babel/core@7.29.17)
@@ -17503,7 +17503,7 @@ snapshots:
       '@babel/plugin-proposal-private-methods': 7.18.6(@babel/core@7.29.17)
       '@babel/plugin-transform-class-static-block': 7.29.7(@babel/core@7.29.17)
       '@babel/preset-env': 7.29.7(@babel/core@7.29.17)
-      '@embroider/macros': 1.20.2(@babel/core@7.29.17)(@glint/template@1.11.1)
+      '@embroider/macros': 1.20.2(@babel/core@7.29.17)(@glint/template@1.11.2)
       '@embroider/reverse-exports': 0.2.0
       '@embroider/shared-internals': 2.9.0
       babel-loader: 8.4.1(@babel/core@7.29.17)(webpack@5.99.9(esbuild@0.25.12)(lightningcss@1.30.1)(postcss@8.5.32))
@@ -17853,9 +17853,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  ember-qunit@9.2.0(@ember/test-helpers@5.7.0(@babel/core@7.29.17)(@glint/template@1.11.1))(qunit@3.0.0):
+  ember-qunit@9.2.0(@ember/test-helpers@5.7.0(@babel/core@7.29.17)(@glint/template@1.11.2))(qunit@3.0.0):
     dependencies:
-      '@ember/test-helpers': 5.7.0(@babel/core@7.29.17)(@glint/template@1.11.1)
+      '@ember/test-helpers': 5.7.0(@babel/core@7.29.17)(@glint/template@1.11.2)
       '@embroider/addon-shim': 1.10.2
       qunit: 3.0.0
       qunit-theme-ember: 1.0.0
