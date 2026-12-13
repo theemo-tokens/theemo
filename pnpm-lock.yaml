@@ -54,8 +54,8 @@ importers:
         specifier: 1.0.1
         version: 1.0.1
       concurrently:
-        specifier: ^10.0.6
-        version: 10.0.6
+        specifier: ^10.1.0
+        version: 10.1.0
       iconify-icon:
         specifier: ^3.0.5
         version: 3.0.5
@@ -192,8 +192,8 @@ importers:
         specifier: ^26.6.11
         version: 26.6.12
       concurrently:
-        specifier: ^10.0.6
-        version: 10.0.6
+        specifier: ^10.1.0
+        version: 10.1.0
       eslint:
         specifier: ^9.39.2
         version: 9.39.2(jiti@2.6.1)
@@ -254,8 +254,8 @@ importers:
         specifier: ^26.6.11
         version: 26.6.12
       concurrently:
-        specifier: ^10.0.6
-        version: 10.0.6
+        specifier: ^10.1.0
+        version: 10.1.0
       eslint:
         specifier: ^9.39.2
         version: 9.39.2(jiti@2.6.1)
@@ -287,8 +287,8 @@ importers:
         specifier: workspace:*
         version: link:../../configs/tsdown
       concurrently:
-        specifier: ^10.0.6
-        version: 10.0.6
+        specifier: ^10.1.0
+        version: 10.1.0
       eslint:
         specifier: ^9.39.2
         version: 9.39.2(jiti@2.6.1)
@@ -354,8 +354,8 @@ importers:
         specifier: workspace:*
         version: link:../../configs/typedoc
       concurrently:
-        specifier: ^10.0.6
-        version: 10.0.6
+        specifier: ^10.1.0
+        version: 10.1.0
       ember-source:
         specifier: ~6.9.0
         version: 6.9.0(@glimmer/component@2.0.0)(rsvp@4.8.5)
@@ -433,8 +433,8 @@ importers:
         specifier: ^8.54.0
         version: 8.54.0(eslint@9.39.2(jiti@2.6.1))(typescript@5.9.3)
       concurrently:
-        specifier: ^10.0.6
-        version: 10.0.6
+        specifier: ^10.1.0
+        version: 10.1.0
       eslint:
         specifier: ^9.39.2
         version: 9.39.2(jiti@2.6.1)
@@ -476,8 +476,8 @@ importers:
         specifier: workspace:*
         version: link:../../configs/typedoc
       concurrently:
-        specifier: ^10.0.6
-        version: 10.0.6
+        specifier: ^10.1.0
+        version: 10.1.0
       eslint:
         specifier: ^9.39.2
         version: 9.39.2(jiti@2.6.1)
@@ -525,8 +525,8 @@ importers:
         specifier: workspace:*
         version: link:../../configs/typedoc
       concurrently:
-        specifier: ^10.0.6
-        version: 10.0.6
+        specifier: ^10.1.0
+        version: 10.1.0
       eslint:
         specifier: ^9.39.2
         version: 9.39.2(jiti@2.6.1)
@@ -586,8 +586,8 @@ importers:
         specifier: ^8.54.0
         version: 8.54.0(eslint@9.39.2(jiti@2.6.1))(typescript@5.9.3)
       concurrently:
-        specifier: ^10.0.6
-        version: 10.0.6
+        specifier: ^10.1.0
+        version: 10.1.0
       eslint:
         specifier: ^9.39.2
         version: 9.39.2(jiti@2.6.1)
@@ -632,8 +632,8 @@ importers:
         specifier: workspace:*
         version: link:../../playground/ocean-theme
       concurrently:
-        specifier: ^10.0.6
-        version: 10.0.6
+        specifier: ^10.1.0
+        version: 10.1.0
       eslint:
         specifier: ^9.39.2
         version: 9.39.2(jiti@2.6.1)
@@ -681,8 +681,8 @@ importers:
         specifier: ^4.6.9
         version: 4.6.9
       concurrently:
-        specifier: ^10.0.6
-        version: 10.0.6
+        specifier: ^10.1.0
+        version: 10.1.0
       eslint:
         specifier: ^9.39.2
         version: 9.39.2(jiti@2.6.1)
@@ -721,8 +721,8 @@ importers:
         specifier: workspace:*
         version: link:../../configs/typedoc
       concurrently:
-        specifier: ^10.0.6
-        version: 10.0.6
+        specifier: ^10.1.0
+        version: 10.1.0
       eslint:
         specifier: ^9.39.2
         version: 9.39.2(jiti@2.6.1)
@@ -770,8 +770,8 @@ importers:
         specifier: workspace:*
         version: link:../../configs/typedoc
       concurrently:
-        specifier: ^10.0.6
-        version: 10.0.6
+        specifier: ^10.1.0
+        version: 10.1.0
       eslint:
         specifier: ^9.39.2
         version: 9.39.2(jiti@2.6.1)
@@ -893,8 +893,8 @@ importers:
         specifier: ^4.0.2
         version: 4.0.2
       concurrently:
-        specifier: ^10.0.6
-        version: 10.0.6
+        specifier: ^10.1.0
+        version: 10.1.0
       decorator-transforms:
         specifier: ^2.4.0
         version: 2.4.0(@babel/core@7.29.17)
@@ -1160,8 +1160,8 @@ importers:
         specifier: ^26.6.11
         version: 26.6.12
       concurrently:
-        specifier: ^10.0.6
-        version: 10.0.6
+        specifier: ^10.1.0
+        version: 10.1.0
       eslint:
         specifier: ^9.39.2
         version: 9.39.2(jiti@2.6.1)
@@ -5505,8 +5505,8 @@ packages:
   concat-map@0.0.1:
     resolution: {integrity: sha512-/Srv4dswyQNBfohGpz9o6Yb3Gz3SrUDqBH5rTuhGR7ahtlbYKnVxw2bCFMRljaA7EXHaXZ8wsHdodFvbkhKmqg==}
 
-  concurrently@10.0.6:
-    resolution: {integrity: sha512-qgICXXFp2/3nAebRLmxcINKEXM1mLK3ij/y31P02VTs/KIkddIeC05n73DxOXsXMB9LFSqNU1/na3lDlOhcbIw==}
+  concurrently@10.1.0:
+    resolution: {integrity: sha512-Zg+cmqvXKtvYnrticZHTusSBbkerXjBJUjvta/ujFIskBX3luCQrKIX/yTuFC42XS/6x6Voe/NeAjwsfrdFz0g==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -10426,6 +10426,10 @@ packages:
     resolution: {integrity: sha512-SS+jx45GF1QjgEXQx4NJZV9ImqmO2NPz5FNsIHrsDjh2YsHnawpan7SNQ1o8NuhrbHZy9AZhIoCUiCeaW/C80g==}
     engines: {node: '>=18'}
 
+  supports-color@11.0.0:
+    resolution: {integrity: sha512-/zyImLdxhdygBIaVX0xTlQhKaCDLCrm665aqHk8xqK/Pa6k61fL6gwQGQq1k31yNyz6x55PppQgF2DMyPQa5xw==}
+    engines: {node: '>=22'}
+
   supports-color@5.5.0:
     resolution: {integrity: sha512-QjVjwdXIt408MIiAqCX4oUKsgU2EqAGzs2Ppkm4aQYbjm+ZEWEcW4SfFNTr4uMNZma0ey4f5lgLrkB0aX0QMow==}
     engines: {node: '>=4'}
@@ -11593,8 +11597,8 @@ packages:
     resolution: {integrity: sha512-7dSzzRQ++CKnNI/krKnYRV7JKKPUXMEh61soaHKg9mrWEhzFWhFnxPxGl+69cD1Ou63C13NUPCnmIcrvqCuM6w==}
     engines: {node: '>=12'}
 
-  yargs@18.0.0:
-    resolution: {integrity: sha512-4UEqdc2RYGHZc7Doyqkrqiln3p9X2DZVxaGbwhn2pi7MrRagKaOcIKe8L3OxYcbhXLgLFUS3zAYuQjKBQgmuNg==}
+  yargs@18.2.0:
+    resolution: {integrity: sha512-9OpKOLeaoNFecEp7P6iYbzze/5CqWoH7N3SMs/6y1XF4nMvFMspEGZzJ6uFi9MmQwXhyzqYoSEKO3tvA3Z/o2w==}
     engines: {node: ^20.19.0 || ^22.12.0 || >=23}
 
   yauzl@2.10.0:
@@ -14113,7 +14117,7 @@ snapshots:
   '@puppeteer/browsers@3.2.6(yauzl@2.10.0)':
     dependencies:
       modern-tar: 0.8.6
-      yargs: 18.0.0
+      yargs: 18.2.0
     optionalDependencies:
       yauzl: 2.10.0
 
@@ -16819,14 +16823,14 @@ snapshots:
 
   concat-map@0.0.1: {}
 
-  concurrently@10.0.6:
+  concurrently@10.1.0:
     dependencies:
-      chalk: 5.6.2
+      chalk: 6.0.1
       rxjs: 7.8.2
       shell-quote: 1.12.0
-      supports-color: 10.2.2
+      supports-color: 11.0.0
       tree-kill: 1.2.2
-      yargs: 18.0.0
+      yargs: 18.2.0
 
   confbox@0.1.8: {}
 
@@ -22664,6 +22668,8 @@ snapshots:
 
   supports-color@10.2.2: {}
 
+  supports-color@11.0.0: {}
+
   supports-color@5.5.0:
     dependencies:
       has-flag: 3.0.0
@@ -24197,12 +24203,12 @@ snapshots:
       y18n: 5.0.8
       yargs-parser: 21.1.1
 
-  yargs@18.0.0:
+  yargs@18.2.0:
     dependencies:
       cliui: 9.0.1
       escalade: 3.2.0
       get-caller-file: 2.0.5
-      string-width: 7.2.0
+      string-width: 8.3.0
       y18n: 5.0.8
       yargs-parser: 22.0.0
 

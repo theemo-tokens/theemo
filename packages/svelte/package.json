@@ -65,7 +65,7 @@
     "@theemo-config/tsconfig": "workspace:*",
     "@theemo-config/tsdown": "workspace:*",
     "@theemo-config/typedoc": "workspace:*",
-    "concurrently": "^10.0.6",
+    "concurrently": "^10.1.0",
     "eslint": "^9.39.2",
     "prettier": "^3.8.1",
     "rollup": "^4.68.2",
