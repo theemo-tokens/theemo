@@ -650,7 +650,7 @@ importers:
         specifier: 3.2.4
         version: 3.2.4(@types/debug@4.1.12)(@types/node@26.6.12)(@vitest/browser@3.2.4)(@vitest/ui@3.2.4)(jiti@2.6.1)(jsdom@26.1.0)(lightningcss@1.30.1)(terser@5.51.2)(yaml@2.9.1)
       webdriverio:
-        specifier: ^10.1.0
+        specifier: ^10.2.0
         version: 10.2.0(yauzl@2.10.0)
 
   packages/tokens:
