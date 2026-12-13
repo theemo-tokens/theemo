@@ -43,7 +43,7 @@
     "@theemo/sync": "workspace:*",
     "@theemo/tokens": "workspace:*",
     "colord": "^2.9.3",
-    "figma-api": "^1.11.0",
+    "figma-api": "^2.0.0",
     "lodash.isempty": "^4.4.0",
     "lodash.merge": "^4.6.2"
   },
