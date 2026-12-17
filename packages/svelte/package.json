@@ -70,7 +70,7 @@
     "prettier": "^3.8.1",
     "rollup": "^4.70.0",
     "svelte": "^5.60.2",
-    "tsdown": "^0.12.9",
+    "tsdown": "^0.23.10",
     "typescript": "5.9.3",
     "vite": "^6.4.6",
     "vitest": "3.2.4"
