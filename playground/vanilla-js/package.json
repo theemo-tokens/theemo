@@ -8,18 +8,20 @@
     "dev": "vite dev",
     "preview": "vite preview",
     "test:browser": "vitest run",
-    "test:dev": "vitest --browser.headless=false --browser.name=chrome --browser.provider=preview"
+    "test:dev": "vitest --config vitest.config.dev.ts"
   },
   "devDependencies": {
-    "@theemo/vite": "workspace:*",
-    "@theemo/theme": "workspace:*",
     "@theemo-playground/forest-theme": "workspace:*",
     "@theemo-playground/ocean-theme": "workspace:*",
-    "@vitest/browser": "3.2.7",
-    "@vitest/coverage-istanbul": "3.2.7",
-    "vite": "^6.4.6",
+    "@theemo/theme": "workspace:*",
+    "@theemo/vite": "workspace:*",
+    "@vitest/browser": "5.1.2",
+    "@vitest/browser-preview": "5.1.2",
+    "@vitest/browser-webdriverio": "5.0.0",
+    "@vitest/coverage-istanbul": "5.1.2",
+    "vite": "^8.4.5",
     "vite-plugin-inspect": "^12.1.0",
-    "vitest": "3.2.4"
+    "vitest": "5.1.2"
   },
   "engines": {
     "node": "^20.11.0 || >=22"

@@ -6,14 +6,15 @@ import type { TheemoRuntimeConfig } from '@theemo/theme';
 
 import type { PluginOptions } from './config';
 import type { ResolvedTheemoPackage } from './theme';
-import type { ResolvedId } from 'rollup';
 import type { HtmlTagDescriptor, IndexHtmlTransformResult } from 'vite';
 
 export function findRoot(): string {
   return process.cwd();
 }
 
-export function makeResolver(resolve: (source: string) => Promise<ResolvedId | null>) {
+// Typed structurally so it accepts the plugin context resolve of any bundler
+// implementation behind Vite (rollup or rolldown) without importing their types.
+export function makeResolver(resolve: (source: string) => Promise<{ id: string } | null>) {
   return async (source: string): Promise<string | null> => {
     const result = await resolve(source);
 

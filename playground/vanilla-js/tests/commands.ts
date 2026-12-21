@@ -1,5 +1,4 @@
-/// <reference types="@vitest/browser/providers/playwright" />
-/// <reference types="@vitest/browser/providers/webdriverio" />
+/// <reference types="@vitest/browser-webdriverio" />
 
 import { ColorScheme } from '@theemo/theme'
 import { BrowserCommand } from 'vitest/node'
@@ -22,7 +21,7 @@ export const emulateColorScheme: BrowserCommand<[colorScheme: ColorScheme]> = as
   }
 }
 
-declare module '@vitest/browser/context' {
+declare module 'vitest/browser' {
   interface BrowserCommands {
     canEmulateColorScheme: () => Promise<boolean>;
     emulateColorScheme: (colorsScheme: ColorScheme) => Promise<void>;

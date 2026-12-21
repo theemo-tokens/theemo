@@ -13,7 +13,7 @@ import {
 import { theemo as theemoVite } from '@theemo/vite';
 
 import type { Config, Handle } from '@sveltejs/kit';
-import type { LoggingFunction, ResolvedId } from 'rollup';
+import type { LoggingFunction } from 'rollup';
 import type { HtmlTagDescriptor, Plugin } from 'vite';
 
 type Options = Parameters<typeof theemoVite>[0];
@@ -95,7 +95,9 @@ export function theemoSvelteConfig(svelteKitConfig: Config = {}): Config {
   return mergeConfig(svelteKitConfig, overrides) as Config;
 }
 
-function makeResolver(resolve: (source: string) => Promise<ResolvedId | null>) {
+// Typed structurally so it accepts the plugin context resolve of any bundler
+// implementation behind Vite (rollup or rolldown) without importing their types.
+function makeResolver(resolve: (source: string) => Promise<{ id: string } | null>) {
   return async (source: string): Promise<string | null> => {
     const result = await resolve(source);
 

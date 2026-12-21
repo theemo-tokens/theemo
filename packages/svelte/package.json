@@ -63,13 +63,13 @@
     "tsdown": "^0.12.9",
     "tsrs": "7.1.0",
     "typescript": "5.9.3",
-    "vite": "^6.4.6",
-    "vitest": "3.2.4"
+    "vite": "^8.4.5",
+    "vitest": "5.1.2"
   },
   "peerDependencies": {
     "@sveltejs/kit": "^2.0.0",
     "svelte": "^5.0.0",
-    "vite": "^7.0.0"
+    "vite": "^7.0.0 || ^8.0.0"
   },
   "peerDependenciesMeta": {
     "@sveltejs/kit": {
@@ -80,6 +80,6 @@
     }
   },
   "engines": {
-    "node": "^20.11.0 || >=22"
+    "node": "^20.19.0 || >=22.12.0"
   }
 }
