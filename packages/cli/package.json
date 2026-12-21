@@ -65,7 +65,7 @@
     "concurrently": "^10.1.0",
     "oxfmt": "^0.84.0",
     "oxlint": "^1.99.0",
-    "tsdown": "^0.12.9",
+    "tsdown": "^0.23.10",
     "tsrs": "7.1.0",
     "typescript": "5.9.3",
     "vitest": "5.1.2"
