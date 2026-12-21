@@ -19,7 +19,7 @@
   },
   "devDependencies": {
     "@gossi/config-oxfmt": "^0.0.1",
-    "@gossi/config-oxlint": "^0.1.0",
+    "@gossi/config-oxlint": "^0.2.0",
     "@theemo/build": "workspace:*",
     "@theemo/cli": "workspace:*",
     "@theemo/figma": "workspace:*",

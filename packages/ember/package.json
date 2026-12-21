@@ -59,7 +59,7 @@
     "@embroider/addon-dev": "^8.1.2",
     "@glimmer/tracking": "^1.1.2",
     "@gossi/config-oxfmt": "^0.0.1",
-    "@gossi/config-oxlint": "^0.1.0",
+    "@gossi/config-oxlint": "^0.2.0",
     "@rollup/plugin-babel": "^7.2.0",
     "@theemo-config/tsconfig": "workspace:*",
     "@theemo-config/typedoc": "workspace:*",
@@ -69,6 +69,7 @@
     "oxlint": "^1.99.0",
     "rollup": "^4.70.0",
     "tslib": "^2.9.1",
+    "tsrs": "7.1.0",
     "typescript": "5.9.3"
   },
   "engines": {

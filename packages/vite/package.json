@@ -49,7 +49,7 @@
   },
   "devDependencies": {
     "@gossi/config-oxfmt": "^0.0.1",
-    "@gossi/config-oxlint": "^0.1.0",
+    "@gossi/config-oxlint": "^0.2.0",
     "@theemo-config/tsconfig": "workspace:*",
     "@theemo-config/tsdown": "workspace:*",
     "@theemo-config/typedoc": "workspace:*",
@@ -59,6 +59,7 @@
     "oxlint": "^1.99.0",
     "rollup": "^4.70.0",
     "tsdown": "^0.12.9",
+    "tsrs": "7.1.0",
     "type-fest": "^5.10.0",
     "typescript": "5.9.3",
     "vite": "^6.4.6",

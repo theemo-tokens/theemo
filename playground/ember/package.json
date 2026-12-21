@@ -46,7 +46,7 @@
     "@glint/template": "1.11.2",
     "@gossi/config-eslint": "^1.5.0",
     "@gossi/config-oxfmt": "^0.0.1",
-    "@gossi/config-oxlint": "^0.1.0",
+    "@gossi/config-oxlint": "^0.2.0",
     "@gossi/config-prettier": "^1.2.3",
     "@gossi/config-stylelint": "^1.1.5",
     "@gossi/config-template-lint": "^1.2.4",
@@ -85,6 +85,7 @@
     "qunit-dom": "^3.6.0",
     "stylelint": "^17.16.0",
     "tracked-built-ins": "^4.1.2",
+    "tsrs": "7.1.0",
     "typescript": "^5.9.3",
     "vite": "^6.4.6"
   },
