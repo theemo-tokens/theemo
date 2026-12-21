@@ -28,6 +28,11 @@ export function buildPlugin(options: PluginOptions): Plugin {
           makeResolver((id: string) => this.resolve(id))
         );
 
+        if (source === undefined) {
+          this.warn(`could not resolve theme file for ${pkg.name}, skipping asset`);
+          continue;
+        }
+
         let filename = pkg.theemo.name;
 
         if (pkg.theemo.filePath) {

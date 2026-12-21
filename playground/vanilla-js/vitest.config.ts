@@ -1,5 +1,6 @@
 import { defineConfig } from 'vitest/config';
 
+import { webdriverio } from '@vitest/browser-webdriverio';
 import { theemo } from '@theemo/vite';
 import path from 'node:path';
 
@@ -25,8 +26,11 @@ export default defineConfig({
       enabled: true,
       headless: true,
       screenshotFailures: false,
-      // provider: 'preview',
-      provider: 'webdriverio',
+      provider: webdriverio({
+        // The provider switches frames with switchFrame, which WebDriver BiDi
+        // sessions dropped in WebdriverIO v10, so force a Classic session.
+        capabilities: { 'wdio:enforceWebDriverClassic': true }
+      }),
       testerHtmlPath: 'index.html',
       instances: [{ browser: 'firefox' }, { browser: 'chrome' }],
       commands: {
