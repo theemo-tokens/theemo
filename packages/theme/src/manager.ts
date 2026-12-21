@@ -158,11 +158,8 @@ export class ThemeManager {
 
     const overriddenValue = isBrowserFeature(feature) && this.#modeFeatureValues[feature.name];
 
-    const principal = isBrowserFeature(feature)
-      ? overriddenValue
-        ? Principal.User
-        : Principal.Browser
-      : Principal.User;
+    const principal =
+      !isBrowserFeature(feature) || overriddenValue ? Principal.User : Principal.Browser;
 
     return principal;
   }
@@ -288,15 +285,12 @@ export class ThemeManager {
   }
 
   #updateFeatures() {
-    this.features = (this.activeTheme?.features ?? []).map(
-      (f) =>
-        ({
-          ...f,
-          value: this.#featureValues[f.name],
-          browserValue: isBrowserFeature(f) ? this.#browserFeatureValues[f.name] : undefined,
-          principal: this.#getPrincipal(f)
-        }) as FeatureWithValue
-    );
+    this.features = (this.activeTheme?.features ?? []).map((f) => ({
+      ...f,
+      value: this.#featureValues[f.name],
+      browserValue: isBrowserFeature(f) ? this.#browserFeatureValues[f.name] : undefined,
+      principal: this.#getPrincipal(f)
+    }));
   }
 
   #setupDefaultFeatures(theme: Theme) {

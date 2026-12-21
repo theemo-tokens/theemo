@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 
-import { isComputedToken, isNoComputedToken } from '../../src';
 import { toTransformedToken } from '../-utils';
+import { isComputedToken, isNoComputedToken } from '../../src';
 
 test('isComputedToken()', () => {
   expect(

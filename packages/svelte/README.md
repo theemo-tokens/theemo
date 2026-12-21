@@ -22,8 +22,9 @@ Add `@theemo/vite` to load all themes
 
 ```ts
 // vite.config.ts
-import { defineConfig } from 'vite'
-import { svelte } from '@sveltejs/vite-plugin-svelte'
+import { svelte } from '@sveltejs/vite-plugin-svelte';
+import { defineConfig } from 'vite';
+
 import { theemo } from '@theemo/vite';
 
 export default defineConfig({
@@ -32,8 +33,8 @@ export default defineConfig({
     theemo({
       defaultTheme: '<your-default-theme-name>'
     })
-  ],
-})
+  ]
+});
 ```
 
 ### Usage for Svelte
@@ -56,7 +57,7 @@ then later down the component tree, you can use it to switch themes:
 <!-- src/lib/theme-switcher.svelte -->
 <script setup lang="ts">
   import { getTheemoContext } from '@theemo/svelte';
-  
+
   const theemo = getTheemoContext();
 
   theemo.switchTheme('ocean');
@@ -84,7 +85,7 @@ Add theemo to your svelte config.
 // svelte.config.js
 import adapter from '@sveltejs/adapter-auto';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
-import { theemoSvelteConfig } from '@theemo/svelte/kit'
+import { theemoSvelteConfig } from '@theemo/svelte/kit';
 
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
@@ -103,8 +104,8 @@ Add theemo for SvelteKit to vite config to load all your themes.
 ```ts
 // vite.config.ts
 import { sveltekit } from '@sveltejs/kit/vite';
-import { defineConfig } from 'vite';
 import { theemoPlugin } from '@theemo/svelte/kit';
+import { defineConfig } from 'vite';
 
 export default defineConfig({
   plugins: [
@@ -136,7 +137,7 @@ then later down the component tree, you can use it to switch themes:
 <!-- src/lib/theme-switcher.svelte -->
 <script setup lang="ts">
   import { getTheemoContext } from '@theemo/svelte';
-  
+
   const theemo = getTheemoContext();
 
   theemo.switchTheme('ocean');
@@ -162,7 +163,7 @@ theemo.switchTheme('ocean');
 ## References
 
 - [Svelte Example on
-Playground](https://github.com/theemo-tokens/theemo/tree/main/playground/svelte)
+  Playground](https://github.com/theemo-tokens/theemo/tree/main/playground/svelte)
 - [SvelteKit Example on
-Playground](https://github.com/theemo-tokens/theemo/tree/main/playground/sveltekit)
+  Playground](https://github.com/theemo-tokens/theemo/tree/main/playground/sveltekit)
 - [API](https://theemo.io/api/@theemo/svelte/)

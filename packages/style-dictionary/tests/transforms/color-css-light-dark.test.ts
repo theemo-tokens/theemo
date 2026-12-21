@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 
-import { transformColorLightDark } from '../../src/transforms/color-css-light-dark';
 import { toTransformedToken } from '../-utils';
+import { transformColorLightDark } from '../../src/transforms/color-css-light-dark';
 
 test('transformColorLightDark()', () => {
   expect(

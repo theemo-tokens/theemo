@@ -3,11 +3,36 @@
   "version": "0.0.0",
   "private": true,
   "description": "Super Theemo theme",
-  "license": "MIT",
   "keywords": [
     "theemo-theme"
   ],
+  "license": "MIT",
   "type": "module",
+  "scripts": {
+    "_clean": "rm -rf build/ dist/ tokens/",
+    "sync": "DEV=true theemo sync",
+    "build": "pnpm run '/^build:.*/'",
+    "build:css": "style-dictionary build",
+    "build:theme": "theemo build",
+    "magic": "sync build generate",
+    "_clean-magic": "pnpm clean && pnpm magic"
+  },
+  "devDependencies": {
+    "@gossi/config-oxfmt": "^0.0.1",
+    "@gossi/config-oxlint": "^0.2.0",
+    "@theemo/build": "workspace:*",
+    "@theemo/cli": "workspace:*",
+    "@theemo/figma": "workspace:*",
+    "@theemo/style-dictionary": "workspace:*",
+    "@theemo/sync": "workspace:*",
+    "@theemo/tokens": "workspace:*",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
+    "style-dictionary": "^5.8.0"
+  },
+  "engines": {
+    "node": "^20.11.0 || >=22"
+  },
   "theemo": {
     "name": "super-theemo",
     "file": "dist/super-theemo.css",
@@ -30,30 +55,5 @@
         "defaultOption": "comfortable"
       }
     ]
-  },
-  "scripts": {
-    "_clean": "rm -rf build/ dist/ tokens/",
-    "sync": "DEV=true theemo sync",
-    "build": "pnpm run '/^build:.*/'",
-    "build:css": "style-dictionary build",
-    "build:theme": "theemo build",
-    "magic": "sync build generate",
-    "_clean-magic": "pnpm clean && pnpm magic"
-  },
-  "devDependencies": {
-    "@gossi/config-eslint": "^1.3.2",
-    "@gossi/config-prettier": "^1.2.0",
-    "@theemo/build": "workspace:*",
-    "@theemo/cli": "workspace:*",
-    "@theemo/figma": "workspace:*",
-    "@theemo/style-dictionary": "workspace:*",
-    "@theemo/sync": "workspace:*",
-    "@theemo/tokens": "workspace:*",
-    "eslint": "^9.39.2",
-    "prettier": "^3.8.1",
-    "style-dictionary": "^5.8.0"
-  },
-  "engines": {
-    "node": "^20.11.0 || >=22"
   }
 }

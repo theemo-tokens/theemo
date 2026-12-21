@@ -1,3 +1,4 @@
+/* eslint-disable unicorn/no-empty-file, typescript/ban-ts-comment */
 // import { describe, expect, test } from 'vitest';
 
 // import {
@@ -197,4 +198,3 @@
 //     transforms: MOANA_DEV_TRANSFORMS
 //   });
 // });
-// eslint-disable-next-line unicorn/no-empty-file

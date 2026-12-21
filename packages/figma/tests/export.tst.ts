@@ -1,3 +1,4 @@
+/* eslint-disable unicorn/no-empty-file */
 // import { writeFile } from 'node:fs/promises';
 
 // import { describe, test } from 'vitest';
@@ -68,4 +69,3 @@
 //     });
 //   }
 // });
-// eslint-disable-next-line unicorn/no-empty-file

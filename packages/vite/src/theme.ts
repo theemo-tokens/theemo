@@ -1,10 +1,10 @@
 import fs from 'node:fs';
 
 import { isTheemoPackage, validateTheemoPackage } from '@theemo/theme';
+import type { PackageTheme, TheemoPackage } from '@theemo/theme';
 
 import { findRoot } from './handler';
 
-import type { PackageTheme, TheemoPackage } from '@theemo/theme';
 import type { LoggingFunction } from 'rollup';
 import type { PackageJson } from 'type-fest';
 
@@ -60,7 +60,7 @@ async function loadTheme(pkg: TheemoPackage, resolve: Resolve) {
     } as ResolvedTheme;
   }
 
-  return pkg as ResolvedTheemoPackage;
+  return pkg;
 }
 
 export async function findThemePackages(

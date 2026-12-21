@@ -1,5 +1,4 @@
 import { BrowserMechanic, isModalFeature } from '@theemo/theme';
-
 import type {
   ColorContrast,
   ColorContrastFeature,

@@ -14,7 +14,8 @@ Add `@theemo/vite` to load all themes
 
 ```ts
 // vite.config.ts
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vite';
+
 import { theemo } from '@theemo/vite';
 
 export default defineConfig({

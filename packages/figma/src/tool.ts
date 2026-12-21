@@ -1,7 +1,8 @@
+import type { ReaderTool } from '@theemo/sync';
+
 import FigmaReader from './reader.js';
 
 import type { FigmaReaderConfig } from './config.js';
-import type { ReaderTool } from '@theemo/sync';
 
 /**
  * Reads tokens from Figma

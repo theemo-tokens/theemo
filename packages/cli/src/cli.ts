@@ -11,7 +11,6 @@ import Theemo from './theemo.js';
 
 import type { TheemoConfig } from './config.js';
 
-// eslint-disable-next-line import-x/no-named-as-default-member
 dotenv.config();
 
 async function loadPackage() {

@@ -1,7 +1,7 @@
-import { addComment } from 'node_modules/style-dictionary/lib/common/formatHelpers/createPropertyFormatter';
 import { fileHeader } from 'style-dictionary/utils';
 
 import type { TokenType } from '@theemo/tokens';
+
 import type { TransformedToken } from 'style-dictionary';
 import type { Format } from 'style-dictionary/types';
 
@@ -16,6 +16,23 @@ function tokenTypeToCSSType(type: TokenType): string {
   return CSS_TYPE_MAPPING[type] ?? '';
 }
 
+// same output as style-dictionary's private `addComment` with
+// { commentStyle: 'long', commentPosition: 'above' }, which is not exported
+function addLongCommentAbove(output: string, comment: string): string {
+  const lines = comment.split('\n');
+  if (lines.length > 1) {
+    let block = '/**\n';
+    for (const line of lines) {
+      block += ` * ${line}\n`;
+    }
+    block += ' */';
+
+    return `${block}\n${output}`;
+  }
+
+  return `/** ${comment} */\n${output}`;
+}
+
 export function formatTokenIntoCSSProperty(token: TransformedToken): string {
   const value = (token.value ?? token.$value) as string;
 
@@ -24,8 +41,8 @@ export function formatTokenIntoCSSProperty(token: TransformedToken): string {
 
   const comment = (token.description ?? token.$description ?? token.comment) as string;
 
-  if (comment /* && commentStyle !== none */) {
-    output = addComment(output, comment, { commentStyle: 'long', commentPosition: 'above' });
+  if (comment) {
+    output = addLongCommentAbove(output, comment);
   }
 
   return output;

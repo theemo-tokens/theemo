@@ -1,8 +1,8 @@
 import { usesReferences } from 'style-dictionary/utils';
 
 import { isComputedValue, isConstrainedValue } from '@theemo/tokens';
-
 import type { TokenType } from '@theemo/tokens';
+
 import type { TransformedToken } from 'style-dictionary';
 
 /**

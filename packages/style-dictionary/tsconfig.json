@@ -1,12 +1,7 @@
 {
   "extends": "@theemo-config/tsconfig/tsconfig.json",
   "compilerOptions": {
-    "baseUrl": ".",
     "rootDir": "."
   },
-  "include": [
-    "src",
-    "types",
-    "tests"
-  ]
+  "include": ["src", "types", "tests"]
 }

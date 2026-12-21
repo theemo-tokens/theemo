@@ -1,6 +1,6 @@
 import { isColor, isComputedValue, transformColorValue } from '@theemo/tokens';
-
 import type { ComputedValue, Token } from '@theemo/tokens';
+
 import type { PlatformConfig } from 'style-dictionary';
 import type { Transform, TransformedToken } from 'style-dictionary/types';
 

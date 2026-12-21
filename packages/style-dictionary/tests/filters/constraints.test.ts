@@ -1,12 +1,12 @@
 import { expect, test } from 'vitest';
 
+import { toTransformedToken } from '../-utils';
 import {
   isConstrainedByPlatform,
   isConstrainedToken,
   isNoConstrainedToken,
   matchesConstraints
 } from '../../src';
-import { toTransformedToken } from '../-utils';
 
 test('matchesConstraints()', () => {
   expect(

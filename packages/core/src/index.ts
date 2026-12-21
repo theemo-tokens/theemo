@@ -1,2 +1,2 @@
 // empty
-// eslint-disable-next-line unicorn/no-empty-file
+/* eslint-disable unicorn/no-empty-file */

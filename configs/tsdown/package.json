@@ -12,14 +12,16 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "lint:js": "eslint . --cache",
-    "lint:js:fix": "eslint . --fix"
+    "lint:js": "oxlint .",
+    "lint:js:fix": "oxlint . --fix",
+    "lint:fmt": "oxfmt --check .",
+    "fmt": "oxfmt ."
   },
   "devDependencies": {
-    "@gossi/config-eslint": "^1.3.2",
-    "@gossi/config-prettier": "^1.2.0",
-    "eslint": "^9.39.2",
-    "prettier": "^3.8.1",
+    "@gossi/config-oxfmt": "^0.0.1",
+    "@gossi/config-oxlint": "^0.2.0",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
     "tsdown": "^0.12.9",
     "typescript": "5.9.3"
   },

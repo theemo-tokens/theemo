@@ -1,7 +1,8 @@
+import type { WriterTool } from '@theemo/sync';
+
 import StyleDictionaryWriter from './writer';
 
 import type { StyleDictionaryWriterConfig } from './config';
-import type { WriterTool } from '@theemo/sync';
 
 /**
  * Writes tokens to style dictionary

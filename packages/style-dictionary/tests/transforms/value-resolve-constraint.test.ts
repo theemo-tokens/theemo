@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 
-import { resolveValueConstraint } from '../../src/transforms/value-resolve-constraint';
 import { toTransformedToken } from '../-utils';
+import { resolveValueConstraint } from '../../src/transforms/value-resolve-constraint';
 
 test('find constrained value in an array of values', () => {
   expect(

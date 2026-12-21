@@ -1,9 +1,5 @@
 import { EffectType } from 'figma-api';
 
-import { parseColorValue } from './token-values.js';
-
-import type { RGBA } from './-figma-variable-types.js';
-import type { ColorConfig } from './config.js';
 import type {
   DimensionValue,
   ShadowValue,
@@ -12,6 +8,11 @@ import type {
   TokenType,
   TypographyValue
 } from '@theemo/tokens';
+
+import { parseColorValue } from './token-values.js';
+
+import type { RGBA } from './-figma-variable-types.js';
+import type { ColorConfig } from './config.js';
 import type { Effect, Style, TextCase, TypeStyle } from 'figma-api';
 
 export interface StyleColor extends RGBA {
@@ -49,6 +50,8 @@ export function getTypefromStyle(style: Style): TokenType | undefined {
 }
 
 export function getDimension(value: number | string, unit: string): DimensionValue {
+  // parseFloat is deliberate: strings may carry units ("12px") and Number() would yield NaN
+  // eslint-disable-next-line unicorn/prefer-number-coercion
   const val = typeof value === 'string' ? Number.parseFloat(value) : value;
 
   return val === 0 ? '0' : `${val.toString()}${unit}`;
@@ -123,7 +126,7 @@ export function parseTypographyFromStyle(text: TypeStyle): TypographyValue {
     fontSize: getDimension(text.fontSize, 'px'),
     fontWeight: text.fontWeight,
     letterSpacing: getDimension(text.letterSpacing, 'px'),
-    lineHeight: Number.parseFloat((text.lineHeightPx / text.fontSize).toFixed(2)),
+    lineHeight: Number((text.lineHeightPx / text.fontSize).toFixed(2)),
     textTransform: text.textCase ? parseTextTransform(text.textCase) : 'none'
   };
 }

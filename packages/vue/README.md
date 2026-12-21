@@ -14,8 +14,9 @@ Add `@theemo/vite` to load all themes
 
 ```ts
 // vite.config.ts
-import { defineConfig } from 'vite'
-import vue from '@vitejs/plugin-vue'
+import vue from '@vitejs/plugin-vue';
+import { defineConfig } from 'vite';
+
 import { theemo } from '@theemo/vite';
 
 export default defineConfig({
@@ -38,9 +39,9 @@ Provide theemo from your `App.vue`:
 ```html
 <!-- src/App.vue -->
 <script setup lang="ts">
-import { provideTheemo } from '@theemo/vue';
+  import { provideTheemo } from '@theemo/vue';
 
-provideTheemo();
+  provideTheemo();
 </script>
 ```
 
@@ -49,11 +50,11 @@ then later down the component tree, you can use it to switch themes:
 ```html
 <!-- src/components/theme-switcher.vue -->
 <script setup lang="ts">
-import { injectTheemo } from '@theemo/vue';
+  import { injectTheemo } from '@theemo/vue';
 
-const theemo = injectTheemo();
+  const theemo = injectTheemo();
 
-theemo.switchTheme('ocean');
+  theemo.switchTheme('ocean');
 </script>
 ```
 

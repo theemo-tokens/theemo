@@ -1,4 +1,5 @@
 import { TokenCollection } from '@theemo/tokens';
+import type { TokenType } from '@theemo/tokens';
 
 import {
   getTypefromStyle,
@@ -11,7 +12,6 @@ import type { FigmaParserConfigWithDefaults } from '../defaults.js';
 import type { StyleColor } from '../figma-styles.js';
 import type { Plugin } from '../plugin.js';
 import type { FigmaToken } from '../token.js';
-import type { TokenType } from '@theemo/tokens';
 import type { Effect, Node, Paint, Style, StylesMap } from 'figma-api';
 import type { GetFileResult } from 'figma-api/lib/api-types.js';
 

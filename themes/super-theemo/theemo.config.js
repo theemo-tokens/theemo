@@ -8,7 +8,7 @@ const NESTED_TOPICS = new Set(['intents', 'indicators']);
 
 function fixNumberValue(value) {
   if (typeof value === 'number') {
-    return Number.parseFloat(Number.parseFloat(value).toFixed(2));
+    return Number(value.toFixed(2));
   }
 
   if (Array.isArray(value)) {
@@ -26,6 +26,8 @@ function fixNumberValue(value) {
     return value;
   }
 
+  // parseFloat is deliberate: strings may carry units ("12px") and Number() would yield NaN
+  // eslint-disable-next-line unicorn/prefer-number-coercion
   return Number.parseFloat(Number.parseFloat(value).toFixed(2));
 }
 
@@ -100,15 +102,14 @@ export default defineConfig({
       },
 
       classifyToken(token) {
-        const t = { ...token };
+        let tier = 'purpose';
+        if (token.name.startsWith('.')) {
+          tier = 'basic';
+        } else if (token.name.startsWith('hero')) {
+          tier = 'specific';
+        }
 
-        t.tier = token.name.startsWith('.')
-          ? 'basic'
-          : token.name.startsWith('hero')
-            ? 'specific'
-            : 'purpose';
-
-        return t;
+        return { ...token, tier };
       }
     },
 
