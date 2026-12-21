@@ -1,3 +1,4 @@
+/* eslint-disable unicorn/no-empty-file, typescript/ban-ts-comment */
 // import { describe, expect, test } from 'vitest';
 
 // import {
@@ -70,4 +71,3 @@
 //     testTokens(HOKULEA_TOKENS_DEV, tokens);
 //   });
 // });
-// eslint-disable-next-line unicorn/no-empty-file

@@ -1,7 +1,8 @@
+import type { Token, TokenCollection } from '@theemo/tokens';
+
 import type { File } from './-figma-types.js';
 import type { FigmaParserConfigWithDefaults } from './defaults.js';
 import type { FigmaToken } from './token.js';
-import type { Token, TokenCollection } from '@theemo/tokens';
 
 /**
  * A `Plugin` which can be used to help parse tokens when being used in the `figmaReader()`

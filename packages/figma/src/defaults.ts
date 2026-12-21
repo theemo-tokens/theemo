@@ -1,9 +1,10 @@
+import type { TokenType } from '@theemo/tokens';
+
 import { ColorAlphaFormat, ColorFormat, type FigmaParserConfig } from './config';
 
 import type { Node, Style } from './-figma-types.js';
 import type { FigmaVariable } from './-figma-variable-types.js';
 import type { FigmaToken } from './token.js';
-import type { TokenType } from '@theemo/tokens';
 
 // types for optional keys
 // by https://gist.github.com/eddiemoore/7873191f366675e520e802a9fb2531d8

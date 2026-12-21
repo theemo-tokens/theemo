@@ -1,6 +1,6 @@
 import { isConstrainedValue } from '@theemo/tokens';
-
 import type { Constraints } from '@theemo/tokens';
+
 import type { PlatformConfig, TransformedToken } from 'style-dictionary';
 import type { Transform } from 'style-dictionary/types';
 

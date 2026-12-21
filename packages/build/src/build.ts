@@ -6,6 +6,7 @@ import { readPackageSync } from 'read-pkg';
 import { writePackageSync } from 'write-package';
 
 import { BrowserMechanic } from '@theemo/theme';
+import type { Feature, TheemoPackage, Theme } from '@theemo/theme';
 
 import { configWithDefaults } from './config';
 import { isColorSchemeFeature, isMediaQueryFeature, isModalBuildFeature } from './features';
@@ -16,7 +17,6 @@ import type {
   MediaQueryBuildFeature,
   ModalBuildFeature
 } from './features';
-import type { Feature, TheemoPackage, Theme } from '@theemo/theme';
 
 const MEDIA_QUERY: Record<BrowserMechanic, string> = {
   [BrowserMechanic.ColorScheme]: 'prefers-color-scheme',
@@ -117,12 +117,7 @@ function getThemeName() {
 }
 
 function wrapInLayer(contents: string[], layerName: string) {
-  // eslint-disable-next-line prettier/prettier
-  return [
-    `@layer ${layerName} {`, 
-    ...contents.map((line) => `  ${line}`), 
-    '}'
-  ];
+  return [`@layer ${layerName} {`, ...contents.map((line) => `  ${line}`), '}'];
 }
 
 function buildFiles(config: BuildConfigWithDefaults) {

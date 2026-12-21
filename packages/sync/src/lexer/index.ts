@@ -1,7 +1,7 @@
 import { TokenCollection } from '@theemo/tokens';
+import type { Token } from '@theemo/tokens';
 
 import type { LexerConfig } from './config.js';
-import type { Token } from '@theemo/tokens';
 
 export class Lexer {
   private config: LexerConfig;

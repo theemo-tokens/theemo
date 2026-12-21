@@ -1,5 +1,6 @@
-import type { WriterConfig } from './config.js';
 import type { TokenCollection } from '@theemo/tokens';
+
+import type { WriterConfig } from './config.js';
 
 export class Writer {
   private config: WriterConfig;

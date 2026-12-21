@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 
-import { transformColor } from '../../src/transforms/color-transforms';
 import { toTransformedToken } from '../-utils';
+import { transformColor } from '../../src/transforms/color-transforms';
 
 describe('HSL / CSS Transforms', () => {
   test('transformColor()', () => {

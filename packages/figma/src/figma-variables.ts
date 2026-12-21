@@ -1,4 +1,5 @@
 import { TokenCollection } from '@theemo/tokens';
+import type { ComputedValue, TokenType, TokenValue } from '@theemo/tokens';
 
 import { parseColorValue } from './token-values.js';
 
@@ -13,7 +14,6 @@ import type {
 } from './-figma-variable-types.js';
 import type { FigmaParserConfigWithDefaults } from './defaults.js';
 import type { FigmaToken } from './token.js';
-import type { ComputedValue, TokenType, TokenValue } from '@theemo/tokens';
 import type { GetFileResult } from 'figma-api/lib/api-types.js';
 
 export function isAlias(value: VariableValue): value is VariableAlias {
@@ -152,7 +152,7 @@ function parseTokenValue(
         tokenValues.push({
           value,
           ...constraints
-        } as TokenValue<TokenType>);
+        });
       }
     }
   }

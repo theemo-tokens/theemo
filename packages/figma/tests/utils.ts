@@ -1,3 +1,4 @@
+/* eslint-disable unicorn/no-empty-file, typescript/ban-ts-comment */
 // import { vi } from 'vitest';
 
 // import {
@@ -58,4 +59,3 @@
 
 //   return reader;
 // }
-// eslint-disable-next-line unicorn/no-empty-file

@@ -2,21 +2,18 @@
   "name": "@theemo/style-dictionary",
   "version": "1.0.1",
   "description": "Definitions for Theemo Sync Tools",
-  "license": "MIT",
-  "author": "Thomas Gossmann",
-  "homepage": "https://theemo.io",
-  "bugs": "https://github.com/theemo-tokens/theemo/issues",
-  "repository": "https://github.com/theemo-tokens/theemo",
-  "publishConfig": {
-    "access": "public"
-  },
   "keywords": [
     "design system",
-    "theme",
     "design tokens",
     "style dictionary",
-    "theemo"
+    "theemo",
+    "theme"
   ],
+  "homepage": "https://theemo.io",
+  "bugs": "https://github.com/theemo-tokens/theemo/issues",
+  "license": "MIT",
+  "author": "Thomas Gossmann",
+  "repository": "https://github.com/theemo-tokens/theemo",
   "files": [
     "dist"
   ],
@@ -28,12 +25,17 @@
     },
     "./package.json": "./package.json"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsdown",
     "lint": "concurrently -g 'npm:lint:*(!fix)'",
     "lint:fix": "concurrently -g 'npm:lint:*:fix'",
-    "lint:js": "eslint . --cache",
-    "lint:js:fix": "eslint . --fix",
+    "lint:js": "oxlint .",
+    "lint:js:fix": "oxlint . --fix",
+    "lint:fmt": "oxfmt --check .",
+    "fmt": "oxfmt .",
     "lint:types": "tsc --noEmit",
     "start": "tsdown --watch",
     "test": "vitest run",
@@ -43,22 +45,23 @@
     "@theemo/sync": "workspace:*",
     "@theemo/tokens": "workspace:*"
   },
-  "peerDependencies": {
-    "style-dictionary": ">= 4"
-  },
   "devDependencies": {
-    "@gossi/config-eslint": "^1.3.2",
-    "@gossi/config-prettier": "^1.2.0",
+    "@gossi/config-oxfmt": "^0.0.1",
+    "@gossi/config-oxlint": "^0.1.0",
     "@theemo-config/tsconfig": "workspace:*",
     "@theemo-config/tsdown": "workspace:*",
     "@theemo-config/typedoc": "workspace:*",
+    "@types/node": "^26.6.11",
     "concurrently": "^10.1.0",
-    "eslint": "^9.39.2",
-    "prettier": "^3.8.1",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
     "style-dictionary": "^5.8.0",
     "tsdown": "^0.12.9",
     "typescript": "5.9.3",
     "vitest": "3.2.4"
+  },
+  "peerDependencies": {
+    "style-dictionary": ">= 4"
   },
   "engines": {
     "node": "^20.11.0 || >=22"

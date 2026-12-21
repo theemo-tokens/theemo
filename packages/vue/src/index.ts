@@ -1,7 +1,6 @@
 import { inject, provide, ref } from 'vue';
 
 import { ThemeManager } from '@theemo/theme';
-
 import type { FeatureWithValue, Theme } from '@theemo/theme';
 
 /**

@@ -1,4 +1,5 @@
 import { TokenCollection } from '@theemo/tokens';
+import type { ColorTransform, ComputedValue, ConstrainedValue, TokenType } from '@theemo/tokens';
 
 import { mapVariablesWithCollection, parseVariables } from '../figma-variables.js';
 
@@ -6,7 +7,6 @@ import type { Variable, VariableCollection } from '../-figma-variable-types.js';
 import type { FigmaParserConfigWithDefaults } from '../defaults.js';
 import type { Plugin } from '../plugin.js';
 import type { FigmaToken } from '../token.js';
-import type { ColorTransform, ComputedValue, ConstrainedValue, TokenType } from '@theemo/tokens';
 import type { GetFileResult } from 'figma-api/lib/api-types.js';
 
 export type PaintTransforms = Partial<
@@ -137,7 +137,7 @@ export class TheemoPlugin implements Plugin {
           // found the mode in question
           if (mode) {
             let foundIndex: number | boolean = false;
-            let value: Partial<ComputedValue<TokenType>> | undefined = undefined;
+            let value: Partial<ComputedValue<TokenType>> | undefined;
 
             // value is a computed value
             if (typeof token.value === 'object') {
@@ -155,7 +155,6 @@ export class TheemoPlugin implements Plugin {
                 value = (token.value as ComputedValue<TokenType>[]).find(
                   (val) =>
                     typeof val === 'object' &&
-                    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
                     matches(val as ConstrainedValue<TokenType>, constraints)
                 )!;
 

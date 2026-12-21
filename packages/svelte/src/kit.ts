@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { getResolvedTheemoPackages, transformIndexHtml } from '@theemo/vite/-internal';
 import { mergeConfig } from 'vite';
 
 import {
@@ -10,7 +11,6 @@ import {
   type TheemoPackage
 } from '@theemo/theme';
 import { theemo as theemoVite } from '@theemo/vite';
-import { getResolvedTheemoPackages, transformIndexHtml } from '@theemo/vite/-internal';
 
 import type { Config, Handle } from '@sveltejs/kit';
 import type { LoggingFunction, ResolvedId } from 'rollup';
@@ -137,7 +137,7 @@ function writeServerHook(contents: string, filePath: string) {
 function hookServerHookPlugin(options: Options): Plugin {
   let buildEnvironment = false;
   let currentHook = '';
-  let previousHook: string | undefined = undefined;
+  let previousHook: string | undefined;
   let theemoPackages: ResolvedTheemoPackage[] = [];
 
   return {

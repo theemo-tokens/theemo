@@ -3,12 +3,7 @@
   "compilerOptions": {
     "rootDir": "./src",
     "declarationDir": "declarations",
-    "types": [
-      "ember-source/types"
-    ]
+    "types": ["ember-source/types"]
   },
-  "include": [
-    "src/**/*",
-    "types/**/*"
-  ]
+  "include": ["src/**/*", "types/**/*"]
 }

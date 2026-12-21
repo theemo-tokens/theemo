@@ -1,6 +1,7 @@
+import type { Token, TokenType } from '@theemo/tokens';
+
 import type { File, Node, Style } from './-figma-types.js';
 import type { FigmaVariable } from './-figma-variable-types.js';
-import type { Token, TokenType } from '@theemo/tokens';
 
 /**
  * The `FigmaToken` used in the `figmaReader`.

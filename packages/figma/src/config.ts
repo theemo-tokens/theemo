@@ -1,8 +1,9 @@
+import type { Constraints, TokenType, TokenValue } from '@theemo/tokens';
+
 import type { File, Node, Style } from './-figma-types.js';
 import type { FigmaVariable } from './-figma-variable-types.js';
 import type { Plugin } from './plugin.js';
 import type { FigmaToken } from './token.js';
-import type { Constraints, TokenType, TokenValue } from '@theemo/tokens';
 
 /**
  * Options to generate (non-alpha) color format

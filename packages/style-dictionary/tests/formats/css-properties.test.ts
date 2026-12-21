@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 
-import { formatTokenIntoCSSProperty } from '../../src/formats/css-properties';
 import { toTransformedToken } from '../-utils';
+import { formatTokenIntoCSSProperty } from '../../src/formats/css-properties';
 
 test('color token', () => {
   expect(

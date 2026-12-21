@@ -1,9 +1,8 @@
-import { tracked } from '@glimmer/tracking';
+import type Owner from '@ember/owner';
 import Service from '@ember/service';
+import { tracked } from '@glimmer/tracking';
 
 import { ThemeManager } from '@theemo/theme';
-
-import type Owner from '@ember/owner';
 import type { FeatureValue, FeatureWithValue, Theme } from '@theemo/theme';
 
 /**

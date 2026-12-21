@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 
-import { copyAttributeConstraints } from '../../src/transforms/attribute-constraints';
 import { toTransformedToken } from '../-utils';
+import { copyAttributeConstraints } from '../../src/transforms/attribute-constraints';
 
 test('copyAttributeConstraints()', () => {
   const constraints = {

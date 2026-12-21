@@ -18,7 +18,7 @@ const physicalFiles = new Map<string, string>();
 export default function devPlugin(options: PluginOptions): Plugin {
   const root = findRoot();
   const rootPackage = findRootPackage(root);
-  let devServer: ViteDevServer | undefined = undefined;
+  let devServer: ViteDevServer | undefined;
   let themePackages: ResolvedTheemoPackage[] = [];
 
   return {

@@ -1,6 +1,5 @@
-import { defineConfig } from 'tsdown';
-
 import config from '@theemo-config/tsdown';
+import { defineConfig } from 'tsdown';
 
 export default defineConfig({
   ...config,

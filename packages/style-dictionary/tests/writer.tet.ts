@@ -1,3 +1,4 @@
+/* eslint-disable unicorn/no-empty-file */
 // import fs from 'node:fs';
 
 // import jp from 'jsonpath';
@@ -97,4 +98,3 @@
 //     testSamples(HOKULEA_TOKENS_DEV);
 //   });
 // });
-// eslint-disable-next-line unicorn/no-empty-file

@@ -2,11 +2,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { TokenCollection } from '@theemo/tokens';
+import type { Token } from '@theemo/tokens';
 
 import { set } from './utils';
 
 import type { StyleDictionaryWriterConfig } from './config';
-import type { Token } from '@theemo/tokens';
 
 export default class StyleDictionaryWriter {
   private config: StyleDictionaryWriterConfig;

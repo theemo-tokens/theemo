@@ -1,9 +1,10 @@
+import type { TokenCollection } from '@theemo/tokens';
+
 import { Lexer } from './lexer/index.js';
 import { Reader } from './reader/index.js';
 import { Writer } from './writer/index.js';
 
 import type { SyncConfig } from './config.js';
-import type { TokenCollection } from '@theemo/tokens';
 
 async function read(config: SyncConfig) {
   const reader = new Reader(config.reader);

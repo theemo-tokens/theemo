@@ -1,7 +1,6 @@
 import { getContext, setContext } from 'svelte';
 
 import { ThemeManager } from '@theemo/theme';
-
 import type { FeatureWithValue, Theme } from '@theemo/theme';
 
 /**

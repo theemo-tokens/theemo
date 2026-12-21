@@ -3,31 +3,33 @@
   "version": "0.0.0",
   "private": true,
   "description": "Fixtures for testing theemo",
-  "license": "MIT",
-  "author": "Thomas Gossmann",
-  "homepage": "https://theemo.io",
-  "bugs": "https://github.com/theemo-tokens/theemo/issues",
-  "repository": "https://github.com/theemo-tokens/theemo",
-  "publishConfig": {
-    "access": "public"
-  },
   "keywords": [
     "design system",
-    "theme",
-    "design tokens"
+    "design tokens",
+    "theme"
   ],
-  "type": "module",
+  "homepage": "https://theemo.io",
+  "bugs": "https://github.com/theemo-tokens/theemo/issues",
+  "license": "MIT",
+  "author": "Thomas Gossmann",
+  "repository": "https://github.com/theemo-tokens/theemo",
   "files": [
     "dist"
   ],
+  "type": "module",
   "exports": {
     ".": "./dist/index.js",
     "./package.json": "./package.json"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsdown",
-    "lint:js": "eslint . --cache",
-    "lint:js:fix": "eslint . --fix",
+    "lint:js": "oxlint .",
+    "lint:js:fix": "oxlint . --fix",
+    "lint:fmt": "oxfmt --check .",
+    "fmt": "oxfmt .",
     "lint:types": "tsc --noEmit",
     "start": "tsdown --watch"
   },
@@ -39,14 +41,14 @@
     "pkg-dir": "^9.0.0"
   },
   "devDependencies": {
-    "@gossi/config-eslint": "^1.3.2",
-    "@gossi/config-prettier": "^1.2.0",
+    "@gossi/config-oxfmt": "^0.0.1",
+    "@gossi/config-oxlint": "^0.1.0",
     "@theemo-config/tsconfig": "workspace:*",
     "@theemo-config/tsdown": "workspace:*",
     "@types/node": "^26.6.11",
     "concurrently": "^10.1.0",
-    "eslint": "^9.39.2",
-    "prettier": "^3.8.1",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
     "tsdown": "^0.12.9",
     "typescript": "5.9.3"
   },

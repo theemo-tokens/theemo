@@ -1,6 +1,6 @@
 import { isConstrainedValue, matchesConstrainedValue } from '@theemo/tokens';
-
 import type { Constraints } from '@theemo/tokens';
+
 import type { TransformedToken } from 'style-dictionary';
 
 /**

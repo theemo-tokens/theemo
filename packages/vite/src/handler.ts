@@ -2,10 +2,10 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 
 import { THEEMO_CONFIG_ID } from '@theemo/theme';
+import type { TheemoRuntimeConfig } from '@theemo/theme';
 
 import type { PluginOptions } from './config';
 import type { ResolvedTheemoPackage } from './theme';
-import type { TheemoRuntimeConfig } from '@theemo/theme';
 import type { ResolvedId } from 'rollup';
 import type { HtmlTagDescriptor, IndexHtmlTransformResult } from 'vite';
 
