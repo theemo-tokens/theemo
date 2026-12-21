@@ -50,30 +50,30 @@
     "_test:dev": "vitest"
   },
   "dependencies": {
-    "@embroider/addon-shim": "^1.8.6",
+    "@embroider/addon-shim": "catalog:frontend",
     "@theemo/theme": "workspace:*",
-    "decorator-transforms": "^2.3.0"
+    "decorator-transforms": "catalog:build"
   },
   "devDependencies": {
-    "@babel/core": "^8.1.7",
-    "@babel/plugin-transform-typescript": "^8.1.7",
-    "@babel/runtime": "^8.1.7",
-    "@ember/library-tsconfig": "^3.0.0",
-    "@embroider/addon-dev": "^8.1.2",
-    "@glimmer/tracking": "^1.1.2",
-    "@gossi/config-oxfmt": "^0.0.1",
-    "@gossi/config-oxlint": "^0.2.0",
-    "@rollup/plugin-babel": "^7.2.0",
+    "@babel/core": "catalog:build",
+    "@babel/plugin-transform-typescript": "catalog:build",
+    "@babel/runtime": "catalog:build",
+    "@ember/library-tsconfig": "catalog:frontend",
+    "@embroider/addon-dev": "catalog:frontend",
+    "@glimmer/tracking": "catalog:frontend",
+    "@gossi/config-oxfmt": "catalog:lint",
+    "@gossi/config-oxlint": "catalog:lint",
+    "@rollup/plugin-babel": "catalog:build",
     "@theemo-config/tsconfig": "workspace:*",
     "@theemo-config/typedoc": "workspace:*",
-    "concurrently": "^10.1.0",
-    "ember-source": "~6.9.0",
-    "oxfmt": "^0.84.0",
-    "oxlint": "^1.99.0",
-    "rollup": "^4.70.0",
-    "tslib": "^2.9.1",
-    "tsrs": "7.1.0",
-    "typescript": "6.0.3"
+    "concurrently": "catalog:script",
+    "ember-source": "catalog:frontend",
+    "oxfmt": "catalog:lint",
+    "oxlint": "catalog:lint",
+    "rollup": "catalog:build",
+    "tslib": "catalog:lib",
+    "tsrs": "catalog:script",
+    "typescript": "catalog:build"
   },
   "engines": {
     "node": "^20.11.0 || >=22"

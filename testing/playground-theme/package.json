@@ -28,7 +28,7 @@
     "@theemo/style-dictionary": "workspace:*",
     "@theemo/sync": "workspace:*",
     "@theemo/tokens": "workspace:*",
-    "style-dictionary": "^5.8.0"
+    "style-dictionary": "catalog:lib"
   },
   "engines": {
     "node": "^20.11.0 || >=22"

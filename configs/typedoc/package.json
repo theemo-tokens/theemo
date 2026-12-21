@@ -18,12 +18,12 @@
     "fmt": "oxfmt ."
   },
   "devDependencies": {
-    "@gossi/config-oxfmt": "^0.0.1",
-    "@gossi/config-oxlint": "^0.2.0",
-    "oxfmt": "^0.84.0",
-    "oxlint": "^1.99.0",
-    "typedoc": "^0.28.20",
-    "typescript": "6.0.3"
+    "@gossi/config-oxfmt": "catalog:lint",
+    "@gossi/config-oxlint": "catalog:lint",
+    "oxfmt": "catalog:lint",
+    "oxlint": "catalog:lint",
+    "typedoc": "catalog:workshop",
+    "typescript": "catalog:build"
   },
   "engines": {
     "node": "^20.11.0 || >=22"

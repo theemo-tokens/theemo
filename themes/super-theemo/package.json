@@ -18,17 +18,17 @@
     "_clean-magic": "pnpm clean && pnpm magic"
   },
   "devDependencies": {
-    "@gossi/config-oxfmt": "^0.0.1",
-    "@gossi/config-oxlint": "^0.2.0",
+    "@gossi/config-oxfmt": "catalog:lint",
+    "@gossi/config-oxlint": "catalog:lint",
     "@theemo/build": "workspace:*",
     "@theemo/cli": "workspace:*",
     "@theemo/figma": "workspace:*",
     "@theemo/style-dictionary": "workspace:*",
     "@theemo/sync": "workspace:*",
     "@theemo/tokens": "workspace:*",
-    "oxfmt": "^0.84.0",
-    "oxlint": "^1.99.0",
-    "style-dictionary": "^5.8.0"
+    "oxfmt": "catalog:lint",
+    "oxlint": "catalog:lint",
+    "style-dictionary": "catalog:lib"
   },
   "engines": {
     "node": "^20.11.0 || >=22"

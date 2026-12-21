@@ -4,3 +4,135 @@ packages:
   - themes/**
   - testing/**
   - playground/*
+
+catalogs:
+  build:
+    "@arethetypeswrong/core": ^0.18.5
+    "@babel/core": ^8.1.7
+    "@babel/eslint-parser": ^8.1.7
+    "@babel/plugin-proposal-decorators": ^8.1.7
+    "@babel/plugin-transform-runtime": ^8.1.6
+    "@babel/plugin-transform-typescript": ^8.1.7
+    "@babel/runtime": ^8.1.7
+    "@rollup/plugin-babel": ^7.2.0
+    "@tsconfig/node24": ^24.0.6
+    "babel-plugin-ember-template-compilation": ^4.0.2
+    "decorator-transforms": ^2.4.0
+    "publint": ^0.3.25
+    "rollup": ^4.70.0
+    "rolldown": ^1.5.1
+    "tsdown": ^0.23.11
+    "typescript": ^6.0.3
+    "vite": ^8.4.5
+    "vite-plugin-inspect": ^12.1.0
+  frontend:
+    "@ember/library-tsconfig": ^3.0.0
+    "@ember/optional-features": ^2.3.0
+    "@ember/string": ^4.0.1
+    "@embroider/addon-dev": ^8.1.2
+    "@embroider/addon-shim": ^1.8.6
+    "@embroider/compat": ^4.1.11
+    "@embroider/config-meta-loader": ^1.0.0
+    "@embroider/core": ^4.3.0
+    "@embroider/macros": ^1.19.5
+    "@embroider/vite": ^1.4.3
+    "@glimmer/component": ^2.0.0
+    "@glimmer/tracking": ^1.1.2
+    "@glint/core": 1.5.2
+    "@glint/environment-ember-loose": 1.5.2
+    "@glint/environment-ember-template-imports": 1.5.2
+    "@glint/template": 1.11.2
+    "@sveltejs/adapter-auto": ^9.0.0
+    "@sveltejs/kit": ^2.70.3
+    "@sveltejs/vite-plugin-svelte": ^7.3.3
+    "@tsconfig/ember": ^3.0.12
+    "@tsconfig/svelte": ^5.0.9
+    "@vitejs/plugin-vue": ^6.1.1
+    "@vue/tsconfig": ^0.9.1
+    "ember-auto-import": ^2.13.1
+    "ember-cli": ~7.4.0
+    "ember-cli-babel": ^8.3.2
+    "ember-cli-htmlbars": ^7.0.1
+    "ember-load-initializers": ^3.0.1
+    "ember-page-title": ^9.0.3
+    "ember-resolver": ^13.1.1
+    "ember-route-template": ^1.0.3
+    "ember-source": ~6.9.0
+    "ember-template-imports": ^4.4.0
+    "svelte": ^5.60.2
+    "svelte-check": ^4.7.9
+    "tracked-built-ins": ^4.1.2
+    "unplugin-vue-components": ^32.1.0
+    "vue": ^3.5.47
+    "vue-tsc": ^3.4.0
+  lint:
+    "@gossi/config-eslint": ^1.5.0
+    "@gossi/config-oxfmt": ^0.0.1
+    "@gossi/config-oxlint": ^0.2.0
+    "@gossi/config-prettier": ^1.2.3
+    "@gossi/config-stylelint": ^1.1.5
+    "@gossi/config-template-lint": ^1.2.4
+    "ember-template-lint": ^7.9.4
+    "eslint": ^10.17.0
+    "eslint-plugin-ember": ^13.11.13
+    "eslint-plugin-qunit": ^8.2.6
+    "globals": ^17.15.0
+    "oxfmt": ^0.84.0
+    "oxlint": ^1.99.0
+    "prettier": ^3.10.3
+    "stylelint": ^17.16.0
+  test:
+    "@ember/test-helpers": ^5.8.1
+    "@vitest/browser": 5.1.2
+    "@vitest/browser-preview": 5.1.2
+    "@vitest/coverage-istanbul": 5.1.2
+    "@vitest/coverage-v8": 5.1.2
+    "@vitest/ui": 5.1.2
+    "ember-qunit": ^9.2.1
+    "qunit": ^3.0.0
+    "qunit-dom": ^3.6.0
+    "vitest": 5.1.2
+    "webdriverio": ^10.2.0
+  workshop:
+    "@shikijs/vitepress-twoslash": ^4.6.0
+    "@zvitek/vitepress-plugin-matomo": 1.0.1
+    "markdown-it-deflist": 4.0.0
+    "markdown-it-multimd-table": 4.2.3
+    "mermaid": 12.4.1
+    "typedoc": ^0.28.20
+    "typedoc-plugin-markdown": 4.14.1
+    "typedoc-vitepress-theme": 1.1.4
+    "vitepress": 1.6.4
+    "vitepress-plugin-group-icons": ^1.8.2
+    "vitepress-plugin-mermaid": 2.0.17
+  types:
+    "@types/lodash.isempty": ^4.4.9
+    "@types/lodash.merge": ^4.6.9
+    "@types/node": ^26.6.11
+    "@types/qunit": ^2.19.14
+    "@types/rsvp": ^4.0.9
+  icons:
+    "iconify-icon": ^3.0.5
+    "unplugin-icons": ^24.0.0
+  lib:
+    "colord": ^2.9.3
+    "commander": ^15.0.0
+    "cosmiconfig": ^10.0.0
+    "dotenv": ^18.0.0
+    "figma-api": ^1.11.0
+    "lightningcss": ^1.29.3
+    "lodash.isempty": ^4.4.0
+    "lodash.merge": ^4.6.2
+    "pkg-dir": ^9.0.0
+    "read-pkg": ^10.0.0
+    "read-pkg-up": ^11.0.0
+    "style-dictionary": ^5.8.0
+    "tslib": ^2.9.1
+    "type-fest": ^5.10.0
+    "write-package": ^7.1.0
+  script:
+    "concurrently": ^10.1.0
+    "npm-run-all2": ^9.1.0
+    "release-plan": 0.20.1
+    "tsrs": 7.1.0
+    "turbo": 2.11.14

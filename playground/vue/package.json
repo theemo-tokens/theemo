@@ -11,7 +11,7 @@
     "type-check": "vue-tsc --build"
   },
   "dependencies": {
-    "vue": "^3.5.13"
+    "vue": "catalog:frontend"
   },
   "devDependencies": {
     "@theemo/theme": "workspace:*",
@@ -19,14 +19,14 @@
     "@theemo/vue": "workspace:*",
     "@theemo-playground/forest-theme": "workspace:*",
     "@theemo-playground/ocean-theme": "workspace:*",
-    "@tsconfig/node24": "^24.0.6",
-    "@types/node": "^26.6.11",
-    "@vitejs/plugin-vue": "^6.1.1",
-    "@vue/tsconfig": "^0.9.1",
-    "npm-run-all2": "^9.1.0",
-    "typescript": "~6.0.3",
-    "vite": "^8.4.5",
-    "vitest": "5.1.2",
-    "vue-tsc": "^3.4.0"
+    "@tsconfig/node24": "catalog:build",
+    "@types/node": "catalog:types",
+    "@vitejs/plugin-vue": "catalog:frontend",
+    "@vue/tsconfig": "catalog:frontend",
+    "npm-run-all2": "catalog:script",
+    "typescript": "catalog:build",
+    "vite": "catalog:build",
+    "vitest": "catalog:test",
+    "vue-tsc": "catalog:frontend"
   }
 }
