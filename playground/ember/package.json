@@ -73,7 +73,7 @@
     "ember-route-template": "^1.0.3",
     "ember-source": "~6.9.0",
     "ember-template-imports": "^4.4.0",
-    "ember-template-lint": "^7.9.3",
+    "ember-template-lint": "^7.9.4",
     "eslint": "^10.17.0",
     "eslint-plugin-ember": "^13.11.13",
     "eslint-plugin-qunit": "^8.2.6",

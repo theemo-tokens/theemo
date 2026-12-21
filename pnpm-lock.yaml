@@ -906,7 +906,7 @@ importers:
         version: 1.1.5(stylelint-order@6.0.4(stylelint@17.16.0(typescript@5.9.3)))(stylelint@17.16.0(typescript@5.9.3))
       '@gossi/config-template-lint':
         specifier: ^1.2.4
-        version: 1.2.4(ember-template-lint@7.9.3)(prettier@3.10.3)
+        version: 1.2.4(ember-template-lint@7.9.4)(prettier@3.10.3)
       '@rollup/plugin-babel':
         specifier: ^7.2.0
         version: 7.2.1(@babel/core@7.29.17)(rollup@4.71.0)
@@ -977,8 +977,8 @@ importers:
         specifier: ^4.4.0
         version: 4.4.0
       ember-template-lint:
-        specifier: ^7.9.3
-        version: 7.9.3
+        specifier: ^7.9.4
+        version: 7.9.4
       eslint:
         specifier: ^10.17.0
         version: 10.17.0(jiti@2.6.1)
@@ -6928,8 +6928,8 @@ packages:
       ember-template-lint: '>= 4.0.0'
       prettier: '>= 3.0.0'
 
-  ember-template-lint@7.9.3:
-    resolution: {integrity: sha512-iqC4rv/oVlXViGuf7hlOA/bC550ZqacZKAc8WvQV0ueeCtIYPkYYK+Tc7FwpM8qGx3jiwu/ZsTuNfPInI5pL7Q==}
+  ember-template-lint@7.9.4:
+    resolution: {integrity: sha512-yj/LIvtBv9zL7RJ8Fz+RURxZeYa1d+rCTnWSAjUFho74ywq55uht71+Nu8Svr5SL4eQXCdXmS7hWl+LCVPJvqg==}
     engines: {node: ^18.18.0 || >= 20.9.0}
     hasBin: true
 
@@ -14002,10 +14002,10 @@ snapshots:
 
   '@gossi/config-targets@1.1.4': {}
 
-  '@gossi/config-template-lint@1.2.4(ember-template-lint@7.9.3)(prettier@3.10.3)':
+  '@gossi/config-template-lint@1.2.4(ember-template-lint@7.9.4)(prettier@3.10.3)':
     dependencies:
-      ember-template-lint: 7.9.3
-      ember-template-lint-plugin-prettier: 5.0.0(ember-template-lint@7.9.3)(prettier@3.10.3)
+      ember-template-lint: 7.9.4
+      ember-template-lint-plugin-prettier: 5.0.0(ember-template-lint@7.9.4)(prettier@3.10.3)
     transitivePeerDependencies:
       - prettier
 
@@ -18590,14 +18590,14 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  ember-template-lint-plugin-prettier@5.0.0(ember-template-lint@7.9.3)(prettier@3.10.3):
+  ember-template-lint-plugin-prettier@5.0.0(ember-template-lint@7.9.4)(prettier@3.10.3):
     dependencies:
       '@prettier/sync': 0.2.1(prettier@3.10.3)
-      ember-template-lint: 7.9.3
+      ember-template-lint: 7.9.4
       prettier: 3.10.3
       prettier-linter-helpers: 1.0.0
 
-  ember-template-lint@7.9.3:
+  ember-template-lint@7.9.4:
     dependencies:
       '@lint-todo/utils': 13.1.1
       content-tag: 3.1.3
