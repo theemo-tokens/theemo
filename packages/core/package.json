@@ -51,7 +51,7 @@
     "tsdown": "^0.12.9",
     "tsrs": "7.1.0",
     "typescript": "5.9.3",
-    "vitest": "3.2.4"
+    "vitest": "4.1.11"
   },
   "engines": {
     "node": "^20.11.0 || >=22"

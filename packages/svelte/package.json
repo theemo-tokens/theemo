@@ -64,7 +64,7 @@
     "tsrs": "7.1.0",
     "typescript": "5.9.3",
     "vite": "^6.4.6",
-    "vitest": "3.2.4"
+    "vitest": "4.1.11"
   },
   "peerDependencies": {
     "@sveltejs/kit": "^2.0.0",
