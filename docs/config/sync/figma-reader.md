@@ -53,7 +53,7 @@ export default defineConfig({
 ### `parser.formats`
 
 - **Type**: [`ColorConfig`](../../api/@theemo/figma/interfaces/ColorConfig.md)
-- **Default**: `{ color: ColorFormat.Hex, colorAlpha: ColorAlphaFormat.Rgb }`
+- **Default**: `{ color: 'hex', colorAlpha: 'rgb' }`
 
 Color format options
 

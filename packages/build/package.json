@@ -11,7 +11,10 @@
   "bugs": "https://github.com/theemo-tokens/theemo/issues",
   "license": "MIT",
   "author": "Thomas Gossmann",
-  "repository": "https://github.com/theemo-tokens/theemo",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/theemo-tokens/theemo.git"
+  },
   "files": [
     "dist"
   ],
@@ -45,6 +48,7 @@
     "write-package": "^7.1.0"
   },
   "devDependencies": {
+    "@arethetypeswrong/core": "^0.18.5",
     "@gossi/config-oxfmt": "^0.0.1",
     "@gossi/config-oxlint": "^0.2.0",
     "@theemo-config/tsconfig": "workspace:*",
@@ -55,9 +59,10 @@
     "concurrently": "^10.1.0",
     "oxfmt": "^0.84.0",
     "oxlint": "^1.99.0",
-    "tsdown": "^0.12.9",
+    "publint": "^0.3.25",
+    "tsdown": "^0.23.11",
     "tsrs": "7.1.0",
-    "typescript": "5.9.3",
+    "typescript": "6.0.3",
     "vitest": "5.1.2"
   },
   "engines": {

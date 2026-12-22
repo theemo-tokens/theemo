@@ -9,7 +9,7 @@ import {
 
 import type { PluginOptions } from '../config';
 import type { ResolvedTheemoPackage } from '../theme';
-import type { LoggingFunction } from 'rollup';
+import type { LoggingFunction } from 'rolldown';
 import type { Plugin, ViteDevServer } from 'vite';
 
 const servedFiles = new Map<string, string>();

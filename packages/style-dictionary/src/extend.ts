@@ -16,8 +16,8 @@ import type StyleDictionary from 'style-dictionary';
  * In your style dictionary config:
  *
  * ```js
- * const StyleDictionary = require('style-dictionary');
- * const { registerTheemo } = require('@theemo/style-dictionary');
+ * import StyleDictionary from 'style-dictionary';
+ * import { registerTheemo } from '@theemo/style-dictionary';
  *
  * registerTheemo(StyleDictionary);
  *

@@ -3,7 +3,7 @@ import { findRootPackage, findThemePackages, getThemeFileContents } from '../the
 
 import type { PluginOptions } from '../config';
 import type { ResolvedTheemoPackage } from '../theme';
-import type { LoggingFunction } from 'rollup';
+import type { LoggingFunction } from 'rolldown';
 import type { Plugin } from 'vite';
 
 export function buildPlugin(options: PluginOptions): Plugin {

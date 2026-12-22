@@ -2,9 +2,10 @@
   "$schema": "https://turbo.build/schema.json",
   "ui": "tui",
   "concurrency": "13",
+  "globalDependencies": ["configs/**"],
   "tasks": {
     "build": {
-      "inputs": ["src/**/*"],
+      "inputs": ["src/**/*", "package.json", "tsconfig.json", "tsdown.config.*"],
       "dependsOn": ["^build"],
       "outputs": ["dist/**"]
     },

@@ -7,48 +7,24 @@ import type { FigmaToken } from './token.js';
 
 /**
  * Options to generate (non-alpha) color format
+ *
+ * - `'rgb'`: With `rgb()`
+ * - `'hex'`: In hex format
+ * - `'hsl'`: With `hsl()`
+ *
+ * @see [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value)
  */
-export enum ColorFormat {
-  /**
-   * With `rgb()`
-   *
-   * @see [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value)
-   */
-  Rgb = 'rgb',
-
-  /**
-   * In hex format
-   *
-   * @see [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value)
-   */
-  Hex = 'hex',
-
-  /**
-   * With `hsl()`
-   *
-   * @see [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value)
-   */
-  Hsl = 'hsl'
-}
+export type ColorFormat = 'rgb' | 'hex' | 'hsl';
 
 /**
  * Options to generate color in alpha format
+ *
+ * - `'rgb'`: With `rgba()`
+ * - `'hsl'`: With `hsl()`
+ *
+ * @see [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value)
  */
-export enum ColorAlphaFormat {
-  /**
-   * With `rgba()`
-   *
-   * @see [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value)
-   */
-  Rgb = 'rgb',
-
-  /**
-   * With `hsl()`
-   *
-   * @see [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value)
-   */
-  Hsl = 'hsl'
-}
+export type ColorAlphaFormat = 'rgb' | 'hsl';
 
 /**
  * Color format generation options

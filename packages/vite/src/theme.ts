@@ -5,7 +5,7 @@ import type { PackageTheme, TheemoPackage } from '@theemo/theme';
 
 import { findRoot } from './handler';
 
-import type { LoggingFunction } from 'rollup';
+import type { LoggingFunction } from 'rolldown';
 import type { PackageJson } from 'type-fest';
 
 export type Resolve = (source: string) => Promise<string | null>;

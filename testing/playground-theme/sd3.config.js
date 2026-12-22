@@ -1,9 +1,10 @@
-const StyleDictionary = require('style-dictionary');
-const { registerTheemo, matchesConstraints } = require('@theemo/style-dictionary');
+import StyleDictionary from 'style-dictionary';
+
+import { matchesConstraints, registerTheemo } from '@theemo/style-dictionary';
 
 registerTheemo(StyleDictionary);
 
-module.exports = {
+export default {
   source: ['tokens/**/*.json'],
   platforms: {
     base: {
@@ -37,11 +38,12 @@ module.exports = {
             outputReferences: true,
             showFileHeader: false
           },
-          filter: (token) => matchesConstraints(token, {
-            features: {
-              'color-scheme': 'dark'
-            }
-          })
+          filter: (token) =>
+            matchesConstraints(token, {
+              features: {
+                'color-scheme': 'dark'
+              }
+            })
         }
       ]
     },
@@ -61,11 +63,12 @@ module.exports = {
             outputReferences: true,
             showFileHeader: false
           },
-          filter: (token) => matchesConstraints(token, {
-            features: {
-              'color-scheme': 'light'
-            }
-          })
+          filter: (token) =>
+            matchesConstraints(token, {
+              features: {
+                'color-scheme': 'light'
+              }
+            })
         }
       ]
     }
