@@ -18,7 +18,7 @@
 {#if theemo}
   <div id="themes">
     {#each theemo.themes as theme}
-      <button type="button" on:click={() => theemo.switchTheme(theme.name)}>
+      <button type="button" onclick={() => theemo.switchTheme(theme.name)}>
         {theme.name}
       </button>
     {/each}
@@ -41,7 +41,7 @@
                 name={feature.name}
                 value={option}
                 checked={feature.value === option}
-                on:change={() => theemo.setFeature(feature.name, option)}
+                onchange={() => theemo.setFeature(feature.name, option)}
               />
               <span>
                 {option}
@@ -57,7 +57,7 @@
         {#if canUnset(feature)}
           <button
             type="button"
-            on:click={() => theemo.unsetFeature(feature.name)}
+            onclick={() => theemo.unsetFeature(feature.name)}
           >
             Unset Mode
           </button>

@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+import adapter from '@sveltejs/adapter-auto';
 import { getResolvedTheemoPackages, transformIndexHtml } from '@theemo/vite/-internal';
-import { mergeConfig } from 'vite';
 
 import {
   DEFAULT_OPTIONS,
@@ -12,7 +12,8 @@ import {
 } from '@theemo/theme';
 import { theemo as theemoVite } from '@theemo/vite';
 
-import type { Config, Handle } from '@sveltejs/kit';
+import type { Handle } from '@sveltejs/kit/hooks';
+import type { Config } from '@sveltejs/kit/vite';
 import type { LoggingFunction } from 'rolldown';
 import type { HtmlTagDescriptor, Plugin } from 'vite';
 
@@ -29,7 +30,6 @@ type ResolvedTheemoPackage = TheemoPackage & {
 
 interface TheemoHook {
   currentHook: string;
-  previousHook: string;
   packages?: ResolvedTheemoPackage[];
   options?: Options;
 }
@@ -64,35 +64,35 @@ function resolveEntry(entry: string) {
   return;
 }
 
-/**
- * Add theemo to your svelte config
- *
- * @param svelteKitConfig your svelte config
- * @returns your svelte config with theemo config
- */
-export function theemoSvelteConfig(svelteKitConfig: Config = {}): Config {
-  const outDir = svelteKitConfig.kit?.outDir ?? '.svelte-kit';
-  const currentHook = `${outDir}/generated/theemo-hook.server.mjs`;
-  // eslint-disable-next-line @typescript-eslint/no-deprecated
-  const previousHook = svelteKitConfig.kit?.files?.hooks?.server ?? 'src/hooks.server';
+const HOOK_FRAGMENT_PATH = '.svelte-kit/generated/theemo-hook.server.mjs';
 
+/**
+ * The SvelteKit config theemo needs. Takes no arguments.
+ *
+ * It registers a generated server hook that runs theemo before your own
+ * `handle`, and defaults to `@sveltejs/adapter-auto`. Pass it to `sveltekit()`
+ * directly, or merge your own SvelteKit config over it with `mergeConfig`
+ * from vite. Your `adapter` replaces the default. Keep your own server hooks
+ * at the default `src/hooks.server` location, theemo chains them. Never set
+ * `files.hooks.server` yourself, that field belongs to theemo.
+ *
+ * @returns the theemo part of your svelte config
+ */
+export function theemoSveltekit(): Config {
   (globalThis as GlobalThis).__theemoHook = {
-    currentHook,
-    previousHook
+    currentHook: HOOK_FRAGMENT_PATH
   };
 
-  /** @type {import('@sveltejs/kit').Config} */
-  const overrides = {
-    kit: {
-      files: {
-        hooks: {
-          server: currentHook
-        }
+  return {
+    adapter: adapter(),
+    // eslint-disable-next-line @typescript-eslint/no-deprecated
+    files: {
+      hooks: {
+        // eslint-disable-next-line @typescript-eslint/no-deprecated
+        server: HOOK_FRAGMENT_PATH
       }
     }
   };
-
-  return mergeConfig(svelteKitConfig, overrides) as Config;
 }
 
 // Typed structurally so it accepts the plugin context resolve of any bundler
@@ -124,7 +124,7 @@ function generateServerHook(
   } else {
     serverHooksContent.push(
       `import { makeHandler } from '@theemo/svelte/kit';`,
-      `export const handle = sequence(makeHandler(${JSON.stringify(packages)}, ${JSON.stringify(options)}), userHooks.handle);`
+      `export const handle = makeHandler(${JSON.stringify(packages)}, ${JSON.stringify(options)});`
     );
   }
 
@@ -136,10 +136,21 @@ function writeServerHook(contents: string, filePath: string) {
   fs.writeFileSync(filePath, contents);
 }
 
+function getHookConfig(): TheemoHook {
+  const hookConfig = (globalThis as GlobalThis).__theemoHook;
+
+  if (!hookConfig) {
+    throw new Error(
+      `[Theemo] Hook weren't hooked. Did you forget theemoSveltekit() in the sveltekit() config?`
+    );
+  }
+
+  return hookConfig;
+}
+
 function hookServerHookPlugin(options: Options): Plugin {
   let buildEnvironment = false;
-  let currentHook = '';
-  let previousHook: string | undefined;
+  let root = '';
   let theemoPackages: ResolvedTheemoPackage[] = [];
 
   return {
@@ -148,17 +159,11 @@ function hookServerHookPlugin(options: Options): Plugin {
 
     config(_config, env) {
       buildEnvironment = env.command === 'build';
+      getHookConfig();
+    },
 
-      const hookConfig = (globalThis as GlobalThis).__theemoHook;
-
-      if (!hookConfig) {
-        throw new Error(
-          `[Theemo] Hook weren't hooked. Did you forget to add theemoSvelteConfig to svelte.config.js ?`
-        );
-      }
-
-      currentHook = path.resolve(hookConfig.currentHook);
-      previousHook = resolveEntry(hookConfig.previousHook);
+    configResolved(config) {
+      root = config.root;
     },
 
     async buildStart() {
@@ -167,18 +172,22 @@ function hookServerHookPlugin(options: Options): Plugin {
         this.warn.bind(this) as LoggingFunction
       );
 
-      if (previousHook && fs.existsSync(previousHook)) {
-        const currentDir = path.dirname(currentHook);
-
-        previousHook = path.relative(currentDir, previousHook).replaceAll('\\', '/');
-      } else {
-        previousHook = undefined;
-      }
+      // Build environments (client and server) run buildStart on the same
+      // plugin instance, so everything is derived fresh from the resolved
+      // root instead of mutated state.
+      const currentHook = path.resolve(root, getHookConfig().currentHook);
+      // The user hook lives at the default location. It gets chained into the
+      // generated hook, so the user's own handle keeps running.
+      const userHookEntry = resolveEntry(path.join(root, 'src/hooks.server'));
+      const userHook =
+        userHookEntry && fs.existsSync(userHookEntry)
+          ? path.relative(path.dirname(currentHook), userHookEntry).replaceAll('\\', '/')
+          : undefined;
 
       const serverHooksContent = generateServerHook(
         theemoPackages,
         { ...options, fingerprint: buildEnvironment },
-        previousHook
+        userHook
       );
 
       writeServerHook(serverHooksContent, currentHook);

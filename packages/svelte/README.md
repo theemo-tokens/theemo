@@ -79,37 +79,23 @@ pnpm add -D @theemo/svelte
 
 ### Configuration for SvelteKit
 
-Add theemo to your svelte config.
-
-```ts
-// svelte.config.js
-import adapter from '@sveltejs/adapter-auto';
-import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
-import { theemoSvelteConfig } from '@theemo/svelte/kit';
-
-/** @type {import('@sveltejs/kit').Config} */
-const config = {
-  preprocess: vitePreprocess(),
-
-  kit: {
-    adapter: adapter()
-  }
-};
-
-export default theemoSvelteConfig(config);
-```
-
-Add theemo for SvelteKit to vite config to load all your themes.
+SvelteKit 3 removed `svelte.config.js`. Pass `theemoSveltekit()` as the config
+of the `sveltekit()` plugin. It registers a generated server hook so theemo
+runs before your own `handle` and defaults to `@sveltejs/adapter-auto`. To add
+your own SvelteKit config, merge it over the theemo fragment with `mergeConfig`
+from vite, your config second. Keep your own server hooks at the default
+`src/hooks.server` location and never set `files.hooks.server` yourself, theemo
+owns that entry.
 
 ```ts
 // vite.config.ts
 import { sveltekit } from '@sveltejs/kit/vite';
-import { theemoPlugin } from '@theemo/svelte/kit';
+import { theemoPlugin, theemoSveltekit } from '@theemo/svelte/kit';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
   plugins: [
-    sveltekit(),
+    sveltekit(theemoSveltekit()),
     theemoPlugin({
       defaultTheme: '<your-default-theme-name>'
     })

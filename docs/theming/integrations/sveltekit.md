@@ -13,35 +13,47 @@ pnpm add -D @theemo/svelte
 
 ## Configuration
 
-Add theemo to your svelte config.
-
-```ts [svelte.config.js]
-import adapter from '@sveltejs/adapter-auto';
-import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
-import { theemoSvelteConfig } from '@theemo/svelte/kit'
-
-/** @type {import('@sveltejs/kit').Config} */
-const config = {
-  preprocess: vitePreprocess(),
-
-  kit: {
-    adapter: adapter()
-  }
-};
-
-export default theemoSvelteConfig(config);
-```
-
-Add theemo for SvelteKit to vite config to load all your themes.
+Pass `theemoSveltekit()` as the config of the `sveltekit()` plugin. It returns
+the config theemo needs, a generated server hook that makes theemo run before
+your own `handle`, plus a `@sveltejs/adapter-auto` default.
 
 ```ts [vite.config.ts]
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
-import { theemoPlugin } from '@theemo/svelte/kit';
+import { theemoPlugin, theemoSveltekit } from '@theemo/svelte/kit';
 
 export default defineConfig({
   plugins: [
-    sveltekit(),
+    sveltekit(theemoSveltekit()),
+    theemoPlugin({
+      defaultTheme: 'ocean'
+    })
+  ]
+});
+```
+
+### With your own SvelteKit config
+
+Composing a sveltekit config with theemo on board is up to you.
+Use `mergeConfig` from vite and hand the result to `sveltekit()`.
+
+```ts [vite.config.ts]
+import { sveltekit } from '@sveltejs/kit/vite';
+import { defineConfig, mergeConfig } from 'vite';
+import { theemoPlugin, theemoSveltekit } from '@theemo/svelte/kit';
+
+export default defineConfig({
+  plugins: [
+    sveltekit(
+      mergeConfig(
+        theemoSveltekit(), 
+        {
+          alias: {
+            '@components': 'src/components'
+          }
+        }
+      )
+    ),
     theemoPlugin({
       defaultTheme: 'ocean'
     })
