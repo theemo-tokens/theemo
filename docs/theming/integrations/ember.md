@@ -1,6 +1,6 @@
 # Ember
 
-Theemo integration for Ember (with wite) to manage themes.
+Theemo integration for Ember (with vite) to manage themes.
 
 ## Installation
 
@@ -13,17 +13,16 @@ pnpm add -D @theemo/ember @theemo/vite
 Add `@theemo/vite` to load all themes
 
 ```ts [vite.config.ts]
-import { classicEmberSupport, ember, extensions } from '@embroider/vite';
+import { ember, extensions } from '@embroider/vite';
 import { babel } from '@rollup/plugin-babel';
 import { defineConfig } from 'vite';
 import { theemo } from '@theemo/vite';
 
 export default defineConfig({
   plugins: [
-    classicEmberSupport(),
     ember(),
     babel({
-      babelHelpers: 'runtime',
+      babelHelpers: 'inline',
       extensions
     }),
     theemo({
@@ -37,6 +36,23 @@ export default defineConfig({
 
 `@theemo/ember` is a plain TypeScript package. The service is not
 auto-registered, so hand it to the resolver through the registry.
+
+With `ember-strict-application-resolver`, spread the registry into the
+`modules` field:
+
+```ts [app/app.ts]
+import { theemoRegistry } from '@theemo/ember/registry';
+import EmberApp from 'ember-strict-application-resolver';
+
+export default class App extends EmberApp {
+  modules = {
+    ...theemoRegistry()
+  };
+}
+```
+
+For apps on `ember-resolver` (for example Embroider compat builds), pass the
+app module prefix and merge into `withModules`:
 
 ```ts [app/app.ts]
 import Application from '@ember/application';
@@ -59,26 +75,10 @@ export default class App extends Application {
 loadInitializers(App, config.modulePrefix, compatModules);
 ```
 
-When the app uses `ember-strict-application-resolver`, spread the registry
-into the `modules` field instead (without a prefix argument):
-
-```ts [app/app.ts]
-import EmberApp from 'ember-strict-application-resolver';
-import { theemoRegistry } from '@theemo/ember/registry';
-
-export default class App extends EmberApp {
-  modules = {
-    ...theemoRegistry()
-  };
-}
-```
-
 You can then manage themes with the `TheemoService`.
 
 ```glimmer-ts [components/theme-manager.gts]
 import Component from '@glimmer/component';
-import { fn } from '@ember/helper';
-import { on } from '@ember/modifier';
 import { service } from '@ember/service';
 
 import type { TheemoService } from '@theemo/ember';
