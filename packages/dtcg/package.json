@@ -1,0 +1,64 @@
+{
+  "name": "@theemo/dtcg",
+  "version": "1.0.1",
+  "description": "Theemo DTCG Sync",
+  "keywords": [
+    "design system",
+    "design tokens",
+    "theme"
+  ],
+  "homepage": "https://theemo.io",
+  "bugs": "https://github.com/theemo-tokens/theemo/issues",
+  "license": "MIT",
+  "author": "Thomas Gossmann",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/theemo-tokens/theemo.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint": "concurrently -g 'npm:lint:*(!fix)'",
+    "lint:fix": "concurrently -g 'npm:lint:*:fix'",
+    "lint:js": "oxlint .",
+    "lint:js:fix": "oxlint . --fix",
+    "lint:fmt": "oxfmt --check .",
+    "fmt": "oxfmt .",
+    "lint:types": "tsc --noEmit",
+    "start": "tsdown --watch",
+    "test": "vitest run",
+    "test:dev": "vitest"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/core": "catalog:build",
+    "@gossi/config-oxfmt": "catalog:lint",
+    "@gossi/config-oxlint": "catalog:lint",
+    "@theemo-config/tsconfig": "workspace:*",
+    "@theemo-config/tsdown": "workspace:*",
+    "@types/node": "catalog:types",
+    "concurrently": "catalog:script",
+    "oxfmt": "catalog:lint",
+    "oxlint": "catalog:lint",
+    "publint": "catalog:build",
+    "tsdown": "catalog:build",
+    "tsrs": "catalog:script",
+    "typescript": "catalog:build",
+    "vitest": "catalog:test"
+  },
+  "engines": {
+    "node": "^20.11.0 || >=22"
+  }
+}

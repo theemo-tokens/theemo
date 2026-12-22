@@ -802,6 +802,51 @@ importers:
         specifier: catalog:test
         version: 5.1.2(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/coverage-istanbul@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@25.0.1(supports-color@11.0.0))(vite@8.4.5(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
 
+  packages/dtcg:
+    devDependencies:
+      '@arethetypeswrong/core':
+        specifier: catalog:build
+        version: 0.18.5
+      '@gossi/config-oxfmt':
+        specifier: catalog:lint
+        version: 0.0.1(oxfmt@0.84.0(svelte@5.63.0(@typescript-eslint/types@8.77.0)))
+      '@gossi/config-oxlint':
+        specifier: catalog:lint
+        version: 0.2.0(oxlint@1.99.0)
+      '@theemo-config/tsconfig':
+        specifier: workspace:*
+        version: link:../../configs/tsconfig
+      '@theemo-config/tsdown':
+        specifier: workspace:*
+        version: link:../../configs/tsdown
+      '@types/node':
+        specifier: catalog:types
+        version: 26.6.12
+      concurrently:
+        specifier: catalog:script
+        version: 10.1.0
+      oxfmt:
+        specifier: catalog:lint
+        version: 0.84.0(svelte@5.63.0(@typescript-eslint/types@8.77.0))
+      oxlint:
+        specifier: catalog:lint
+        version: 1.99.0
+      publint:
+        specifier: catalog:build
+        version: 0.3.25
+      tsdown:
+        specifier: catalog:build
+        version: 0.23.11(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.36(typescript@6.0.3))(@vue/language-core@3.4.4)(publint@0.3.25)(tsrs@7.1.0)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))
+      tsrs:
+        specifier: catalog:script
+        version: 7.1.0
+      typescript:
+        specifier: catalog:build
+        version: 6.0.3
+      vitest:
+        specifier: catalog:test
+        version: 5.1.2(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/coverage-istanbul@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@25.0.1(supports-color@11.0.0))(vite@8.4.5(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
+
   packages/ember:
     dependencies:
       '@theemo/theme':
