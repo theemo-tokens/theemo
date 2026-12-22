@@ -5,7 +5,7 @@
   "keywords": [
     "design system",
     "design tokens",
-    "ember-addon",
+    "ember",
     "theme"
   ],
   "homepage": "https://theemo.io",
@@ -17,27 +17,25 @@
     "url": "git+https://github.com/theemo-tokens/theemo.git"
   },
   "files": [
-    "addon-main.cjs",
-    "declarations",
     "dist"
   ],
   "type": "module",
   "exports": {
     ".": {
-      "types": "./declarations/index.d.ts",
+      "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
-    "./*": {
-      "types": "./declarations/*.d.ts",
-      "default": "./dist/*.js"
+    "./registry": {
+      "types": "./dist/registry.d.ts",
+      "default": "./dist/registry.js"
     },
-    "./addon-main.js": "./addon-main.cjs"
+    "./package.json": "./package.json"
   },
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
-    "build": "rollup --config",
+    "build": "tsdown",
     "lint": "concurrently -g 'npm:lint:*(!fix)'",
     "lint:fix": "concurrently -g 'npm:lint:*:fix'",
     "lint:js": "oxlint .",
@@ -45,48 +43,33 @@
     "lint:fmt": "oxfmt --check .",
     "fmt": "oxfmt .",
     "lint:types": "tsc --noEmit",
-    "start": "rollup --config --watch",
+    "start": "tsdown --watch",
     "_test": "vitest run",
     "_test:dev": "vitest"
   },
   "dependencies": {
-    "@embroider/addon-shim": "catalog:frontend",
     "@theemo/theme": "workspace:*",
-    "decorator-transforms": "catalog:build"
+    "ember-strict-application-resolver": "catalog:frontend"
   },
   "devDependencies": {
-    "@babel/core": "catalog:build",
-    "@babel/plugin-transform-typescript": "catalog:build",
-    "@babel/runtime": "catalog:build",
+    "@arethetypeswrong/core": "catalog:build",
     "@ember/library-tsconfig": "catalog:frontend",
-    "@embroider/addon-dev": "catalog:frontend",
     "@glimmer/tracking": "catalog:frontend",
     "@gossi/config-oxfmt": "catalog:lint",
     "@gossi/config-oxlint": "catalog:lint",
-    "@rollup/plugin-babel": "catalog:build",
     "@theemo-config/tsconfig": "workspace:*",
+    "@theemo-config/tsdown": "workspace:*",
     "@theemo-config/typedoc": "workspace:*",
     "concurrently": "catalog:script",
     "ember-source": "catalog:frontend",
     "oxfmt": "catalog:lint",
     "oxlint": "catalog:lint",
-    "rollup": "catalog:build",
-    "tslib": "catalog:lib",
+    "publint": "catalog:build",
+    "tsdown": "catalog:build",
     "tsrs": "catalog:script",
     "typescript": "catalog:build"
   },
   "engines": {
     "node": "^20.11.0 || >=22"
-  },
-  "ember": {
-    "edition": "octane"
-  },
-  "ember-addon": {
-    "main": "addon-main.cjs",
-    "type": "addon",
-    "version": 2,
-    "app-js": {
-      "./services/theemo.js": "./dist/_app_/services/theemo.js"
-    }
   }
 }

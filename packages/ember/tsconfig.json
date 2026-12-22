@@ -2,7 +2,10 @@
   "extends": "@ember/library-tsconfig",
   "compilerOptions": {
     "rootDir": "./src",
-    "declarationDir": "declarations",
+    // Ember's classic decorators need class fields lowered to constructor
+    // assignments ([[Set]] through the prototype descriptor that @tracked
+    // installs). Native [[Define]] fields would shadow that descriptor.
+    "useDefineForClassFields": false,
     "types": ["ember-source/types"]
   },
   "include": ["src/**/*", "types/**/*"]
