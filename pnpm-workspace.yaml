@@ -129,3 +129,10 @@ catalogs:
     "release-plan": 0.20.1
     "tsrs": 7.1.0
     "turbo": 2.11.14
+minimumReleaseAgeExclude:
+  - "@gossi/config-oxlint@0.2.0"
+  - "@sveltejs/kit@3.6.0"
+  - svelte-check@4.8.2
+permissions:
+  tsdown:
+    skills: false
