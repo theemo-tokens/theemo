@@ -12,17 +12,17 @@
     "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
   },
   "devDependencies": {
-    "@sveltejs/adapter-auto": "^9.0.0",
-    "@sveltejs/kit": "^2.70.3",
-    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@sveltejs/adapter-auto": "catalog:frontend",
+    "@sveltejs/kit": "catalog:frontend",
+    "@sveltejs/vite-plugin-svelte": "catalog:frontend",
     "@theemo/svelte": "workspace:*",
     "@theemo/theme": "workspace:*",
     "@theemo/vite": "workspace:*",
     "@theemo-playground/forest-theme": "workspace:*",
     "@theemo-playground/ocean-theme": "workspace:*",
-    "svelte": "^5.60.2",
-    "svelte-check": "^4.7.9",
-    "typescript": "^6.0.3",
-    "vite": "^8.4.5"
+    "svelte": "catalog:frontend",
+    "svelte-check": "catalog:frontend",
+    "typescript": "catalog:build",
+    "vite": "catalog:build"
   }
 }

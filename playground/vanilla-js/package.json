@@ -15,13 +15,13 @@
     "@theemo-playground/ocean-theme": "workspace:*",
     "@theemo/theme": "workspace:*",
     "@theemo/vite": "workspace:*",
-    "@vitest/browser": "5.1.2",
-    "@vitest/browser-preview": "5.1.2",
+    "@vitest/browser": "catalog:test",
+    "@vitest/browser-preview": "catalog:test",
     "@vitest/browser-webdriverio": "5.0.0",
-    "@vitest/coverage-istanbul": "5.1.2",
-    "vite": "^8.4.5",
-    "vite-plugin-inspect": "^12.1.0",
-    "vitest": "5.1.2"
+    "@vitest/coverage-istanbul": "catalog:test",
+    "vite": "catalog:build",
+    "vite-plugin-inspect": "catalog:build",
+    "vitest": "catalog:test"
   },
   "engines": {
     "node": "^20.11.0 || >=22"
