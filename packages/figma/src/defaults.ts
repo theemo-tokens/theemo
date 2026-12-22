@@ -1,9 +1,8 @@
 import type { TokenType } from '@theemo/tokens';
 
-import { ColorAlphaFormat, ColorFormat, type FigmaParserConfig } from './config';
-
 import type { Node, Style } from './-figma-types.js';
 import type { FigmaVariable } from './-figma-variable-types.js';
+import type { FigmaParserConfig } from './config';
 import type { FigmaToken } from './token.js';
 
 // types for optional keys
@@ -161,7 +160,7 @@ export const DEFAULT_PARSER_CONFIG: DefaultFigmaParserConfig = {
   },
   skipTypeForReferences: false,
   formats: {
-    color: ColorFormat.Hex,
-    colorAlpha: ColorAlphaFormat.Rgb
+    color: 'hex',
+    colorAlpha: 'rgb'
   }
 };

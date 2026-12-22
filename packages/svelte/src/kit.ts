@@ -13,7 +13,7 @@ import {
 import { theemo as theemoVite } from '@theemo/vite';
 
 import type { Config, Handle } from '@sveltejs/kit';
-import type { LoggingFunction } from 'rollup';
+import type { LoggingFunction } from 'rolldown';
 import type { HtmlTagDescriptor, Plugin } from 'vite';
 
 type Options = Parameters<typeof theemoVite>[0];

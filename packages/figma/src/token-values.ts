@@ -2,8 +2,6 @@ import { colord } from 'colord';
 
 import type { ColorValue } from '@theemo/tokens';
 
-import { ColorAlphaFormat, ColorFormat } from './config.js';
-
 import type { RGB, RGBA } from './-figma-variable-types.js';
 import type { ColorConfig } from './config.js';
 
@@ -21,27 +19,27 @@ export function parseColorValue(value: string | RGB | RGBA, config: ColorConfig)
 
   if (color.alpha() === 1) {
     switch (config.color) {
-      case ColorFormat.Hsl: {
+      case 'hsl': {
         return color.toHslString();
       }
 
-      case ColorFormat.Rgb: {
+      case 'rgb': {
         return color.toRgbString();
       }
 
       default:
-      case ColorFormat.Hex: {
+      case 'hex': {
         return color.toHex();
       }
     }
   } else {
     switch (config.colorAlpha) {
-      case ColorAlphaFormat.Hsl: {
+      case 'hsl': {
         return color.toHslString();
       }
 
       default:
-      case ColorAlphaFormat.Rgb: {
+      case 'rgb': {
         return color.toRgbString();
       }
     }

@@ -12,7 +12,10 @@
   "bugs": "https://github.com/theemo-tokens/theemo/issues",
   "license": "MIT",
   "author": "Thomas Gossmann",
-  "repository": "https://github.com/theemo-tokens/theemo",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/theemo-tokens/theemo.git"
+  },
   "files": [
     "addon-main.cjs",
     "declarations",
@@ -70,7 +73,7 @@
     "rollup": "^4.70.0",
     "tslib": "^2.9.1",
     "tsrs": "7.1.0",
-    "typescript": "5.9.3"
+    "typescript": "6.0.3"
   },
   "engines": {
     "node": "^20.11.0 || >=22"
