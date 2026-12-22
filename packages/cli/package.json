@@ -56,7 +56,7 @@
     "commander": "^15.0.0",
     "cosmiconfig": "^10.0.0",
     "dotenv": "^18.0.0",
-    "read-pkg-up": "^11.0.0"
+    "read-package-up": "^11.0.0"
   },
   "devDependencies": {
     "@arethetypeswrong/core": "^0.18.5",
