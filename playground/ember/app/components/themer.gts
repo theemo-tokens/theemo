@@ -1,25 +1,15 @@
 import Component from '@glimmer/component';
-import { fn } from '@ember/helper';
-import { on } from '@ember/modifier';
 import { service } from '@ember/service';
 
 import { isBrowserFeature, Principal } from '@theemo/theme';
 
 import type { TheemoService } from '@theemo/ember';
-import type { Feature } from '@theemo/theme';
-
-const eq = (a: unknown, b: unknown) => {
-  return a === b;
-};
-
-const and = (a: boolean, b: boolean) => {
-  return a && b;
-};
+import type { FeatureWithValue } from '@theemo/theme';
 
 export default class ThemeManager extends Component {
   @service declare theemo: TheemoService;
 
-  canUnset = (feature: Feature) => {
+  canUnset = (feature: FeatureWithValue) => {
     return isBrowserFeature(feature) && feature.principal === Principal.User;
   };
 
