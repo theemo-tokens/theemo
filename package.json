@@ -25,6 +25,7 @@
   },
   "devDependencies": {
     "@shikijs/vitepress-twoslash": "catalog:workshop",
+    "@theemo-config/typedoc": "workspace:*",
     "@theemo/build": "workspace:*",
     "@theemo/cli": "workspace:*",
     "@theemo/core": "workspace:*",
@@ -35,7 +36,6 @@
     "@theemo/theme": "workspace:*",
     "@theemo/tokens": "workspace:*",
     "@theemo/vite": "workspace:*",
-    "@theemo-config/typedoc": "workspace:*",
     "@vitest/coverage-v8": "catalog:test",
     "@vitest/ui": "catalog:test",
     "@zvitek/vitepress-plugin-matomo": "catalog:workshop",
@@ -60,8 +60,8 @@
     "vitest": "catalog:test",
     "vue": "catalog:frontend"
   },
-  "packageManager": "pnpm@10.34.9",
   "engines": {
-    "node": ">=22.18.0"
-  }
+    "node": ">=24.22.1"
+  },
+  "packageManager": "pnpm@12.30.1"
 }

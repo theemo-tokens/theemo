@@ -5,6 +5,22 @@ packages:
   - testing/**
   - playground/*
 
+allowBuilds:
+  edgedriver: false
+  esbuild: false
+  geckodriver: false
+  unrs-resolver: false
+
+# Moved from .npmrc. Since pnpm 11 the .npmrc file is only read for
+# auth and registry settings, everything else lives here.
+publicHoistPattern:
+  - "*prettier*"
+  - "*eslint*"
+  - "*ember-template-lint*"
+  - "*stylelint*"
+strictPeerDependencies: false
+engineStrict: true
+
 catalogs:
   build:
     "@arethetypeswrong/core": ^0.18.5
