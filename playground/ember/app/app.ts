@@ -1,15 +1,21 @@
-import Application from '@ember/application';
+import './styles/app.css';
 
-import compatModules from '@embroider/virtual/compat-modules';
-import loadInitializers from 'ember-load-initializers';
-import Resolver from 'ember-resolver';
+import { theemoRegistry } from '@theemo/ember/registry';
+import { entries as pageTitleEntries } from 'ember-page-title/service-registry';
+import EmberApp from 'ember-strict-application-resolver';
 
-import config from './config/environment';
+import Router from './router';
 
-export default class App extends Application {
-  modulePrefix = config.modulePrefix;
-  podModulePrefix = config.podModulePrefix;
-  Resolver = Resolver.withModules(compatModules);
+export default class App extends EmberApp {
+  modules = {
+    './router': { default: Router },
+
+    ...import.meta.glob('./templates/**/*', { eager: true }),
+
+    // theemo
+    ...theemoRegistry(),
+
+    // external addons
+    ...pageTitleEntries()
+  };
 }
-
-loadInitializers(App, config.modulePrefix, compatModules);

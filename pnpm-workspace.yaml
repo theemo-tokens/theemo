@@ -26,42 +26,28 @@ catalogs:
     "vite": ^8.4.5
     "vite-plugin-inspect": ^12.1.0
   frontend:
+    "@ember/app-tsconfig": ^2.1.0
     "@ember/library-tsconfig": ^3.0.0
-    "@ember/optional-features": ^2.3.0
-    "@ember/string": ^4.0.1
-    "@embroider/addon-dev": ^8.1.2
-    "@embroider/addon-shim": ^1.8.6
-    "@embroider/compat": ^4.1.11
-    "@embroider/config-meta-loader": ^1.0.0
-    "@embroider/core": ^4.3.0
-    "@embroider/macros": ^1.19.5
-    "@embroider/vite": ^1.4.3
-    "@glimmer/component": ^2.0.0
+    "@embroider/core": ^4.6.11
+    "@embroider/macros": ^1.21.4
+    "@embroider/router": ^3.0.6
+    "@embroider/vite": ^1.8.6
+    "@glimmer/component": ^2.2.1
     "@glimmer/tracking": ^1.1.2
-    "@glint/core": 1.5.2
-    "@glint/environment-ember-loose": 1.5.2
-    "@glint/environment-ember-template-imports": 1.5.2
+    "@glint/ember-tsc": ^1.15.0
     "@glint/template": 1.11.2
+    "@glint/tsserver-plugin": ^2.7.17
     "@sveltejs/adapter-auto": ^10.0.0
     "@sveltejs/kit": ^3.6.0
     "@sveltejs/vite-plugin-svelte": ^7.4.0
-    "@tsconfig/ember": ^3.0.12
     "@tsconfig/svelte": ^5.0.9
     "@vitejs/plugin-vue": ^6.1.2
     "@vue/tsconfig": ^0.9.1
-    "ember-auto-import": ^2.13.1
-    "ember-cli": ~7.4.0
-    "ember-cli-babel": ^8.3.2
-    "ember-cli-htmlbars": ^7.0.1
-    "ember-load-initializers": ^3.0.1
-    "ember-page-title": ^9.0.3
-    "ember-resolver": ^13.1.1
-    "ember-route-template": ^1.0.3
-    "ember-source": ~6.12.0
-    "ember-template-imports": ^4.4.0
+    "ember-page-title": ^9.1.0
+    "ember-source": ~7.5.0
+    "ember-strict-application-resolver": ^0.2.0
     "svelte": ^5.63.0
     "svelte-check": ^4.8.2
-    "tracked-built-ins": ^4.1.2
     "unplugin-vue-components": ^32.1.0
     "vue": ^3.5.48
     "vue-tsc": ^3.4.4
@@ -71,26 +57,19 @@ catalogs:
     "@gossi/config-oxlint": ^0.2.0
     "@gossi/config-prettier": ^1.2.3
     "@gossi/config-stylelint": ^1.1.5
-    "@gossi/config-template-lint": ^1.2.4
-    "ember-template-lint": ^7.9.4
     "eslint": ^10.17.0
     "eslint-plugin-ember": ^13.11.13
-    "eslint-plugin-qunit": ^8.2.6
     "globals": ^17.15.0
     "oxfmt": ^0.84.0
     "oxlint": ^1.99.0
     "prettier": ^3.10.3
     "stylelint": ^17.16.0
   test:
-    "@ember/test-helpers": ^5.8.1
     "@vitest/browser": 5.1.2
     "@vitest/browser-preview": 5.1.2
     "@vitest/coverage-istanbul": 5.1.2
     "@vitest/coverage-v8": 5.1.2
     "@vitest/ui": 5.1.2
-    "ember-qunit": ^9.2.1
-    "qunit": ^3.0.0
-    "qunit-dom": ^3.6.0
     "vitest": 5.1.2
     "webdriverio": ^10.2.0
   workshop:
@@ -109,8 +88,6 @@ catalogs:
     "@types/lodash.isempty": ^4.4.9
     "@types/lodash.merge": ^4.6.9
     "@types/node": ^26.6.11
-    "@types/qunit": ^2.19.14
-    "@types/rsvp": ^4.0.9
   icons:
     "iconify-icon": ^3.0.5
     "unplugin-icons": ^24.0.0

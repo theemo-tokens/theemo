@@ -1,57 +1,33 @@
 # @theemo-playground/ember
 
-This README outlines the details of collaborating on this Ember application.
-A short introduction of this app could easily go here.
+Ember playground app for `@theemo/ember` and `@theemo/vite`. Built with Vite and
+Embroider (no ember-cli), resolved through `ember-strict-application-resolver`.
 
 ## Prerequisites
 
-You will need the following things properly installed on your computer.
-
-- [Git](https://git-scm.com/)
-- [Node.js](https://nodejs.org/)
+- [Node.js](https://nodejs.org/) (>= 20.19)
 - [pnpm](https://pnpm.io/)
-- [Ember CLI](https://cli.emberjs.com/release/)
 - [Google Chrome](https://google.com/chrome/)
 
 ## Installation
 
 - `git clone <repository-url>` this repository
-- `cd @theemo-playground/ember`
-- `pnpm install`
+- `pnpm install` at the repo root
 
 ## Running / Development
 
-- `pnpm start`
-- Visit your app at [http://localhost:4200](http://localhost:4200).
-- Visit your tests at [http://localhost:4200/tests](http://localhost:4200/tests).
+- `pnpm start` (from this directory)
+- Visit your app at [http://localhost:5173](http://localhost:5173).
 
-### Code Generators
+The app registers its modules explicitly in `app/app.ts`. Add templates under
+`app/templates/` (picked up by `import.meta.glob`) and services to the `modules`
+map when new addons need them.
 
-Make use of the many generators for code, try `ember help generate` for more details
+### Building
 
-### Running Tests
-
-- `pnpm test`
-- `pnpm test:ember --server`
+- `pnpm build`
 
 ### Linting
 
 - `pnpm lint`
 - `pnpm lint:fix`
-
-### Building
-
-- `pnpm ember build` (development)
-- `pnpm build` (production)
-
-### Deploying
-
-Specify what it takes to deploy your app.
-
-## Further Reading / Useful Links
-
-- [ember.js](https://emberjs.com/)
-- [ember-cli](https://cli.emberjs.com/release/)
-- Development Browser Extensions
-  - [ember inspector for chrome](https://chrome.google.com/webstore/detail/ember-inspector/bmdblncegkenkacieihfhpjfppoconhi)
-  - [ember inspector for firefox](https://addons.mozilla.org/en-US/firefox/addon/ember-inspector/)
