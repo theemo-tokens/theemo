@@ -47,7 +47,7 @@
   },
   "devDependencies": {
     "@arethetypeswrong/core": "^0.18.5",
-    "@babel/core": "7.29.17",
+    "@babel/core": "8.1.7",
     "@gossi/config-oxfmt": "^0.0.1",
     "@gossi/config-oxlint": "^0.2.0",
     "@theemo-config/tsconfig": "workspace:*",
