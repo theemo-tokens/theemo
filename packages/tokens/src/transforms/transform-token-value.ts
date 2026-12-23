@@ -12,7 +12,11 @@ import type { Token } from '../token';
  */
 export function transformTokenValue(token: Token): Token {
   if (isColor(token) && token.$value && isComputedValue(token.$value)) {
-    token.$value = transformColorValue(token.$value);
+    const value = token.$value;
+
+    token.$value = Array.isArray(value)
+      ? value.map((computed) => ({ value: transformColorValue(computed) }))
+      : transformColorValue(value);
   }
 
   return token;

@@ -1,4 +1,4 @@
-import type { Token } from '../token';
+import type { TypographyToken, Token } from '../token';
 
 /**
  * Checks whether the token is a typography
@@ -6,6 +6,6 @@ import type { Token } from '../token';
  * @param token the token
  * @returns `true` if the token is a typography or `false` if not
  */
-export function isTypography(token: Token): boolean {
+export function isTypography(token: Token): token is TypographyToken {
   return token.$type === 'typography';
 }

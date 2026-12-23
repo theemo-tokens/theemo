@@ -10,7 +10,7 @@ import type { TokenValue, TokenType } from '../token';
  */
 export function isComputedValue<T extends TokenType>(
   value: TokenValue<T>
-): value is ComputedValue<T> {
+): value is ComputedValue<T> | ComputedValue<T>[] {
   return (
     // check for an object
     (typeof value === 'object' && Object.hasOwn(value, 'transforms')) ||

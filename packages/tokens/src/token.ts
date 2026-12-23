@@ -1,4 +1,4 @@
-import type { ConstrainedValue } from './constraints';
+import type { ComputedValue, ConstrainedValue } from './constraints';
 import type { THEEMO_EXTENSION, TheemoExtension } from './theemo-extension';
 import type {
   BooleanValue,
@@ -42,7 +42,12 @@ export type TokenValueRegistry = {
 export type TokenType = keyof TokenValueRegistry;
 export type ValueFor<Type extends TokenType> = TokenValueRegistry[Type];
 
-export type TokenValue<T extends TokenType> = ValueFor<T> | ConstrainedValue<T> | ReferenceValue;
+export type TokenValue<T extends TokenType> =
+  | ValueFor<T>
+  | ComputedValue<T>
+  | ComputedValue<T>[]
+  | ConstrainedValue<T>
+  | ReferenceValue;
 
 /**
  * Token, with all properties shared amongst various token types used
@@ -112,22 +117,22 @@ interface BaseToken<Type extends TokenType> {
   $deprecated?: boolean | string;
 }
 
-type BooleanToken = BaseToken<'boolean'>;
-type BorderToken = BaseToken<'border'>;
-type ColorToken = BaseToken<'color'>;
-type CubicBezierToken = BaseToken<'cubicBezier'>;
-type DimensionToken = BaseToken<'dimension'>;
-type DurationToken = BaseToken<'duration'>;
-type FontFamilyToken = BaseToken<'fontFamily'>;
-type FontWeightToken = BaseToken<'fontWeight'>;
-type GradientToken = BaseToken<'gradient'>;
-type LinkToken = BaseToken<'link'>;
-type NumberToken = BaseToken<'number'>;
-type ShadowToken = BaseToken<'shadow'>;
-type StringToken = BaseToken<'string'>;
-type StrokeStyleToken = BaseToken<'strokeStyle'>;
-type TransitionToken = BaseToken<'transition'>;
-type TypographyToken = BaseToken<'typography'>;
+export type BooleanToken = BaseToken<'boolean'>;
+export type BorderToken = BaseToken<'border'>;
+export type ColorToken = BaseToken<'color'>;
+export type CubicBezierToken = BaseToken<'cubicBezier'>;
+export type DimensionToken = BaseToken<'dimension'>;
+export type DurationToken = BaseToken<'duration'>;
+export type FontFamilyToken = BaseToken<'fontFamily'>;
+export type FontWeightToken = BaseToken<'fontWeight'>;
+export type GradientToken = BaseToken<'gradient'>;
+export type LinkToken = BaseToken<'link'>;
+export type NumberToken = BaseToken<'number'>;
+export type ShadowToken = BaseToken<'shadow'>;
+export type StringToken = BaseToken<'string'>;
+export type StrokeStyleToken = BaseToken<'strokeStyle'>;
+export type TransitionToken = BaseToken<'transition'>;
+export type TypographyToken = BaseToken<'typography'>;
 
 export type Token =
   | BooleanToken

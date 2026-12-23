@@ -28,7 +28,7 @@ export type StringValue = string;
 
 export type BooleanValue = boolean;
 
-type ColorSpace =
+export type ColorSpace =
   | 'a98-rgb'
   | 'display-p3'
   | 'hsl'

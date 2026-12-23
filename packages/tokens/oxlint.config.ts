@@ -5,8 +5,15 @@ const config = node(import.meta.dirname);
 
 export default {
   ...config,
-  rules: {
-    ...config.rules,
-    'typescript/no-redundant-type-constituents': 'off'
-  }
+  // the base config registers the typescript rules inside overrides for
+  // **/*.ts, so the rule has to be turned off there as well
+  overrides: [
+    ...(config.overrides ?? []),
+    {
+      files: ['**/*.ts'],
+      rules: {
+        'typescript/no-redundant-type-constituents': 'off'
+      }
+    }
+  ]
 };
