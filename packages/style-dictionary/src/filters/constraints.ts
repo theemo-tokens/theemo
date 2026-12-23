@@ -1,5 +1,5 @@
 import { isConstrainedValue, matchesConstrainedValue } from '@theemo/tokens';
-import type { Constraints } from '@theemo/tokens';
+import type { Constraints, TokenType, TokenValue } from '@theemo/tokens';
 
 import type { TransformedToken } from 'style-dictionary';
 
@@ -41,7 +41,7 @@ import type { TransformedToken } from 'style-dictionary';
  * otherwise `false`
  */
 export function matchesConstraints(token: TransformedToken, constraints: Constraints): boolean {
-  return matchesConstrainedValue(token.original.value, constraints);
+  return matchesConstrainedValue(token.original.value as TokenValue<TokenType>, constraints);
 }
 
 /**
@@ -89,7 +89,7 @@ export function matchesConstraints(token: TransformedToken, constraints: Constra
  * @returns @returns `true` when the token has constraints, otherwise `false`
  */
 export function isConstrainedToken(token: TransformedToken): boolean {
-  return isConstrainedValue(token.value);
+  return isConstrainedValue(token.value as TokenValue<TokenType>);
 }
 
 /**

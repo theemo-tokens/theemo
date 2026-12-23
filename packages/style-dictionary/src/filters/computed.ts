@@ -1,3 +1,4 @@
+import type { TokenType, TokenValue } from '@theemo/tokens';
 import { isComputedValue } from '@theemo/tokens';
 
 import type { TransformedToken } from 'style-dictionary';
@@ -47,7 +48,7 @@ import type { TransformedToken } from 'style-dictionary';
  * @returns `true` when the token contains a transform, otherwise `false`
  */
 export function isComputedToken(token: TransformedToken): boolean {
-  return isComputedValue(token.value);
+  return isComputedValue(token.value as TokenValue<TokenType>);
 }
 
 /**

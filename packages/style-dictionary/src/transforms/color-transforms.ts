@@ -1,11 +1,11 @@
 import { isColor, isComputedValue, transformColorValue } from '@theemo/tokens';
-import type { ComputedValue, Token } from '@theemo/tokens';
+import type { ComputedValue, Token, TokenType, TokenValue } from '@theemo/tokens';
 
 import type { PlatformConfig } from 'style-dictionary';
 import type { Transform, TransformedToken } from 'style-dictionary/types';
 
 function isColorTransform(token: TransformedToken): boolean {
-  return isComputedValue(token.value) && isColor(token as Token);
+  return isComputedValue(token.value as TokenValue<TokenType>) && isColor(token as Token);
 }
 
 function calc(value: number) {
@@ -17,7 +17,7 @@ function calc(value: number) {
 }
 
 function applyCSSColorTransform(value: ComputedValue<'color'>) {
-  const from = value.value;
+  const from = value.value as string;
   const transforms = value.transforms;
 
   const h = transforms.hue ? `calc(h ${calc(transforms.hue)})` : 'h';

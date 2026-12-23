@@ -1,5 +1,5 @@
 import { findConstrainedValue, isComputedValue, isConstrainedValue } from '@theemo/tokens';
-import type { Constraints } from '@theemo/tokens';
+import type { Constraints, ConstrainedValue, TokenType, TokenValue } from '@theemo/tokens';
 
 import type { PlatformConfig, TransformedToken } from 'style-dictionary';
 import type { Transform } from 'style-dictionary/types';
@@ -15,7 +15,7 @@ export function resolveValueConstraint(
   }
 
   if (config.constraints) {
-    const match = findConstrainedValue(value, config.constraints);
+    const match = findConstrainedValue(value as ConstrainedValue<TokenType>, config.constraints);
 
     if (match) {
       if (isComputedValue(match)) {
@@ -98,9 +98,9 @@ export const valueResolveConstraintTransform: Transform = {
   name: 'value/resolve-constraint',
   type: 'value',
   transitive: true,
-  filter: (token) => isConstrainedValue(token.value),
+  filter: (token) => isConstrainedValue(token.value as TokenValue<TokenType>),
   // @ts-expect-error for backwards compatibility
-  matcher: (token: TransformedToken) => isConstrainedValue(token.value),
+  matcher: (token: TransformedToken) => isConstrainedValue(token.value as TokenValue<TokenType>),
   transformer: resolveValueConstraint,
   transform: resolveValueConstraint
 };

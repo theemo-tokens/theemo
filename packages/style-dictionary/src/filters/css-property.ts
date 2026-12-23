@@ -1,7 +1,7 @@
 import { usesReferences } from 'style-dictionary/utils';
 
 import { isComputedValue, isConstrainedValue } from '@theemo/tokens';
-import type { TokenType } from '@theemo/tokens';
+import type { TokenType, TokenValue } from '@theemo/tokens';
 
 import type { TransformedToken } from 'style-dictionary';
 
@@ -48,8 +48,8 @@ export function isCSSProperty(token: TransformedToken): boolean {
 
   return (
     !usesReferences(token.original.value) &&
-    !isConstrainedValue(token.original.value) &&
-    !isComputedValue(token.original.value) &&
+    !isConstrainedValue(token.original.value as TokenValue<TokenType>) &&
+    !isComputedValue(token.original.value as TokenValue<TokenType>) &&
     CSS_PROPERTY_TYPES.has(type)
   );
 }

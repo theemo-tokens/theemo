@@ -18,9 +18,8 @@ function copyDollarField(object: Record<string, PreprocessedTokens | DesignToken
  * which [token properties are prefixed with the `$`
  * sign](https://tr.designtokens.org/format/#additional-group-properties), eg.
  * `$value`.
- * Even in the parsed form, these persist as `TransformedToken.$value`. However,
- * that breaks compatibility with other token libraries, that work with
- * `Token.value`, such as our own `@theemo/tokens` package.
+ * Even in the parsed form, these persist as `TransformedToken.$value`. Other
+ * token libraries in the ecosystem, however, work with `Token.value`.
  *
  * For ecosystem compatibility, the `theemo/token` preprocessor copies all
  * fields starting with `$` to a non-`$` field.

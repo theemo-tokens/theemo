@@ -1,17 +1,17 @@
 import { findConstrainedValue, isColor, isConstrainedValue } from '@theemo/tokens';
-import type { ConstrainedValue, Token, TokenType } from '@theemo/tokens';
+import type { ConstrainedValue, Token, TokenType, TokenValue } from '@theemo/tokens';
 
 import type { TransformedToken } from 'style-dictionary';
 import type { Transform } from 'style-dictionary/types';
 
 function findValueByFeature(
-  value: ConstrainedValue<TokenType> | ConstrainedValue<TokenType>[],
+  value: ConstrainedValue<TokenType>,
   featureName: string,
   featureValue: string
 ): string | undefined {
   const val = findConstrainedValue(value, { features: { [featureName]: featureValue } });
 
-  if (val) {
+  if (val && !Array.isArray(val)) {
     return val.value as string;
   }
 
@@ -38,7 +38,10 @@ export function transformColorLightDark(token: TransformedToken): string {
 }
 
 function filter(token: TransformedToken) {
-  if (isColor(token as Token) && isConstrainedValue(token.original.value)) {
+  if (
+    isColor(token as Token) &&
+    isConstrainedValue(token.original.value as TokenValue<TokenType>)
+  ) {
     const { light, dark } = getColorSchemeValues(token);
 
     return Boolean(light && dark);

@@ -59,12 +59,12 @@ export default class StyleDictionaryWriter {
   private buildToken(token: Token, allTokens: TokenCollection): Record<string, unknown> {
     const data: Record<string, unknown> = {
       $value: this.getValue(token, allTokens),
-      $description: token.description,
+      $description: token.$description,
       ...this.getTokenData(token)
     };
 
-    if (token.type) {
-      data.$type = token.type;
+    if (token.$type) {
+      data.$type = token.$type;
     }
 
     return data;
@@ -79,7 +79,7 @@ export default class StyleDictionaryWriter {
   }
 
   private getValue(token: Token, allTokens: TokenCollection) {
-    return this.config.valueForToken?.(token, allTokens) ?? token.value;
+    return this.config.valueForToken?.(token, allTokens) ?? token.$value;
   }
 
   private getTokenData(token: Token) {

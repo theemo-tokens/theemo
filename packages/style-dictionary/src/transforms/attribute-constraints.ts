@@ -1,5 +1,5 @@
 import { isConstrainedValue } from '@theemo/tokens';
-import type { Constraints } from '@theemo/tokens';
+import type { Constraints, TokenType, TokenValue } from '@theemo/tokens';
 
 import type { PlatformConfig, TransformedToken } from 'style-dictionary';
 import type { Transform } from 'style-dictionary/types';
@@ -43,9 +43,9 @@ export function copyAttributeConstraints(
 export const attributeConstraintsTransform: Transform = {
   name: 'attribute/constraints',
   type: 'attribute',
-  filter: (token) => isConstrainedValue(token.value),
+  filter: (token) => isConstrainedValue(token.value as TokenValue<TokenType>),
   // @ts-expect-error for backwards compatibility
-  matcher: (token: TransformedToken) => isConstrainedValue(token.value),
+  matcher: (token: TransformedToken) => isConstrainedValue(token.value as TokenValue<TokenType>),
   transformer: copyAttributeConstraints,
   transform: copyAttributeConstraints
 };
