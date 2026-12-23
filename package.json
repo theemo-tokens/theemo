@@ -29,6 +29,7 @@
     "@theemo/build": "workspace:*",
     "@theemo/cli": "workspace:*",
     "@theemo/core": "workspace:*",
+    "@theemo/dtcg": "workspace:*",
     "@theemo/ember": "workspace:*",
     "@theemo/figma": "workspace:*",
     "@theemo/style-dictionary": "workspace:*",

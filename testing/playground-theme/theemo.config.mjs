@@ -1,6 +1,7 @@
+import { defineConfig } from '@theemo/cli';
+import { dtcgWriter } from '@theemo/dtcg';
 import { figmaReader, getNameFromStyle, theemoPlugin, isTokenByStyle } from '@theemo/figma';
 import { styleDictionaryWriter } from '@theemo/style-dictionary';
-import { defineConfig } from '@theemo/cli';
 
 const { FIGMA_FILE, FIGMA_SECRET } = process.env;
 
@@ -12,9 +13,7 @@ export default defineConfig({
 
         files: [FIGMA_FILE],
 
-        plugins: [
-          theemoPlugin()
-        ],
+        plugins: [theemoPlugin()],
 
         parser: {
           considerMode(mode) {
@@ -40,10 +39,6 @@ export default defineConfig({
           },
 
           getPropertiesForToken(token) {
-            // console.log(token.figma.variable);
-            // return {
-            //   collection: token.figms
-            // }
             return {
               topic: token.figma.variable?.collection?.name?.toLowerCase() ?? ''
             };
@@ -53,33 +48,59 @@ export default defineConfig({
     },
 
     writer: {
-      targets: styleDictionaryWriter({
-        pathForToken(token) {
-          return token.name.split('.');
-        },
+      targets: [
+        styleDictionaryWriter({
+          pathForToken(token) {
+            return token.name.split('.');
+          },
 
-        fileForToken(token) {
-          if (token.topic) {
-            return token.topic;
+          fileForToken(token) {
+            if (token.topic) {
+              return token.topic;
+            }
+
+            let fileName = 'misc';
+
+            const parts = token.name.split('.');
+
+            if (parts.length > 1) {
+              fileName = parts[0];
+            }
+
+            return fileName;
+          },
+
+          dataForToken(token) {
+            return {
+              transient: token.transient
+            };
           }
+        }),
 
-          let fileName = 'misc';
+        dtcgWriter({
+          directory: 'dtcg',
+          name: 'playground',
+          pathForToken(token) {
+            return token.name.split('.');
+          },
 
-          const parts = token.name.split('.');
+          fileForToken(token) {
+            if (token.topic) {
+              return token.topic;
+            }
 
-          if (parts.length > 1) {
-            fileName = parts[0];
+            const parts = token.name.split('.');
+
+            return parts.length > 1 ? parts[0] : 'misc';
+          },
+
+          dataForToken(token) {
+            return {
+              transient: token.transient
+            };
           }
-
-          return fileName;
-        },
-
-        dataForToken(token) {
-          return {
-            transient: token.transient
-          };
-        }
-      })
+        })
+      ]
     }
   },
   build: {
@@ -94,7 +115,7 @@ export default defineConfig({
       },
       dark: {
         auto: true,
-        manual: true,
+        manual: true
         // selector: 'html[data-theme="dark"]'
       }
     }

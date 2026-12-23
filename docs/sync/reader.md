@@ -22,6 +22,7 @@ your own, too.
 ## Available Readers
 
 - [Figma Reader](./figma/reader.md)
+- [DTCG Reader](./dtcg/reader.md)
 
 ## Write your own Reader
 

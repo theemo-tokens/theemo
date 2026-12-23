@@ -22,6 +22,7 @@ your own, too.
 ## Available Writers
 
 - [Style Dictionary Writer](./style-dictionary/writer.md)
+- [DTCG Writer](./dtcg/writer.md)
 
 ## Write your own Writer
 
@@ -33,7 +34,7 @@ Here is the minimal starter code:
 ::: code-group
 
 ```ts [index.ts]
-import YourWriter from './reader';
+import YourWriter from './writer';
 
 import type { YourWriterConfig } from './config';
 import type { TokenCollection } from '@theemo/tokens';
@@ -74,7 +75,7 @@ export interface YourWriterConfig {
 
 :::
 
-Use your reader aside to the figma reader:
+Use your writer alongside your other writers:
 
 ```js [theemo.config.js]
 import { styleDictionaryWriter } from '@theemo/style-dictionary';

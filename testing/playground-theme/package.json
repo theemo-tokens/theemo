@@ -3,11 +3,40 @@
   "version": "0.0.0",
   "private": true,
   "description": "Test theme for API",
-  "license": "MIT",
   "keywords": [
     "theemo-theme"
   ],
+  "license": "MIT",
   "type": "module",
+  "scripts": {
+    "sync": "theemo sync",
+    "build:css": "style-dictionary build",
+    "build:theme": "theemo build",
+    "lint": "concurrently -g 'npm:lint:*(!fix)'",
+    "lint:fix": "concurrently -g 'npm:lint:*:fix'",
+    "lint:js": "oxlint .",
+    "lint:js:fix": "oxlint . --fix",
+    "lint:fmt": "oxfmt --check .",
+    "fmt": "oxfmt ."
+  },
+  "devDependencies": {
+    "@gossi/config-oxfmt": "catalog:lint",
+    "@gossi/config-oxlint": "catalog:lint",
+    "@theemo/build": "workspace:*",
+    "@theemo/cli": "workspace:*",
+    "@theemo/dtcg": "workspace:*",
+    "@theemo/figma": "workspace:*",
+    "@theemo/style-dictionary": "workspace:*",
+    "@theemo/sync": "workspace:*",
+    "@theemo/tokens": "workspace:*",
+    "concurrently": "catalog:script",
+    "oxfmt": "catalog:lint",
+    "oxlint": "catalog:lint",
+    "style-dictionary": "catalog:lib"
+  },
+  "engines": {
+    "node": "^20.11.0 || >=22"
+  },
   "theemo": {
     "name": "theemo",
     "colorSchemes": [
@@ -15,22 +44,5 @@
       "dark"
     ],
     "file": "dist/theemo.css"
-  },
-  "scripts": {
-    "sync": "theemo sync",
-    "build:css": "style-dictionary build",
-    "build:theme": "theemo build"
-  },
-  "devDependencies": {
-    "@theemo/build": "workspace:*",
-    "@theemo/cli": "workspace:*",
-    "@theemo/figma": "workspace:*",
-    "@theemo/style-dictionary": "workspace:*",
-    "@theemo/sync": "workspace:*",
-    "@theemo/tokens": "workspace:*",
-    "style-dictionary": "catalog:lib"
-  },
-  "engines": {
-    "node": "^20.11.0 || >=22"
   }
 }

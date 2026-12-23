@@ -42,6 +42,12 @@
     "test": "vitest run",
     "test:dev": "vitest"
   },
+  "dependencies": {
+    "@terrazzo/parser": "catalog:lib",
+    "@theemo/sync": "workspace:*",
+    "@theemo/tokens": "workspace:*",
+    "colord": "catalog:lib"
+  },
   "devDependencies": {
     "@arethetypeswrong/core": "catalog:build",
     "@gossi/config-oxfmt": "catalog:lint",

@@ -1,11 +1,12 @@
-import { registerTheemo } from "@theemo/style-dictionary";
 import StyleDictionary from 'style-dictionary';
+
+import { registerTheemo } from '@theemo/style-dictionary';
 
 registerTheemo(StyleDictionary);
 
 export default {
   source: ['tokens/**/*.json'],
-  preprocessors: ["theemo/token"],
+  preprocessors: ['theemo/token'],
   platforms: {
     // base: {
     //   transformGroup: 'theemo',
@@ -28,8 +29,7 @@ export default {
       buildPath: 'dist/',
       constraints: {
         features: {
-          'color-scheme': 'dark',
-          'color-scheme': 'light',
+          'color-scheme': ['dark', 'light']
         }
       },
       files: [
@@ -43,7 +43,7 @@ export default {
           filter: 'theemo/constrained-tokens'
         }
       ]
-    },
+    }
     // dark: {
     //   transformGroup: 'theemo',
     //   buildPath: 'dist/',
