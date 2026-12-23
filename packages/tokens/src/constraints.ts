@@ -1,6 +1,6 @@
 import { matchesConstrainedValue } from './filters/matches-constrained-value';
 
-import type { TokenType, ValueFor } from './token';
+import type { TokenType, TokenValue, ValueFor } from './token';
 import type { TransformFor } from './transforms';
 
 /** Scope constraint */
@@ -41,11 +41,7 @@ export type ComputedValue<T extends TokenType> = StructuredValue<T> & {
   transforms: TransformFor<T>;
 };
 
-export type ConstrainedValueSingular<T extends TokenType> = StructuredValue<T> & Constraints;
-
-export type ConstrainedValue<T extends TokenType> =
-  | ConstrainedValueSingular<T>
-  | ConstrainedValueSingular<T>[];
+export type ConstrainedValue<T extends TokenType> = StructuredValue<T> & Constraints;
 
 /**
  * Finds the value matching the provided constraints
@@ -55,15 +51,17 @@ export type ConstrainedValue<T extends TokenType> =
  * @returns the matched token value or nothing
  */
 export function findConstrainedValue<T extends TokenType>(
-  value: ConstrainedValue<T>,
+  value: TokenValue<T>,
   constraints: Constraints
 ): ConstrainedValue<TokenType> | undefined {
   if (Array.isArray(value)) {
-    return value.find((val) => matchesConstrainedValue(val, constraints));
+    return value.find((val) => matchesConstrainedValue(val as TokenValue<T>, constraints)) as
+      | ConstrainedValue<TokenType>
+      | undefined;
   }
 
   if (matchesConstrainedValue(value, constraints)) {
-    return value;
+    return value as ConstrainedValue<TokenType>;
   }
 
   return void 0;

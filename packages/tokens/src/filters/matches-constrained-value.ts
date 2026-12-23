@@ -1,7 +1,7 @@
 import { isConstrainedValue } from './is-constrained-value';
 
 import type {
-  ConstrainedValueSingular,
+  ConstrainedValue,
   Constraints,
   FeatureConstraints,
   Features,
@@ -19,7 +19,7 @@ function usesScopeConstraint(constraints: Constraints): constraints is ScopeCons
 }
 
 function matchesFeatures<T extends TokenType>(
-  value: ConstrainedValueSingular<T>,
+  value: ConstrainedValue<T>,
   features: Features
 ): boolean {
   return Object.entries(features).every(
@@ -29,7 +29,7 @@ function matchesFeatures<T extends TokenType>(
   );
 }
 
-function matchesScope<T extends TokenType>(value: ConstrainedValueSingular<T>, scope: Scope) {
+function matchesScope<T extends TokenType>(value: ConstrainedValue<T>, scope: Scope) {
   return Boolean(value.scope && value.scope === scope);
 }
 

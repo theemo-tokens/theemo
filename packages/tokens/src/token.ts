@@ -20,7 +20,7 @@ import type {
   TypographyValue
 } from './values';
 
-export type TokenValueRegistry = {
+type TokenValueRegistry = {
   boolean: BooleanValue;
   border: BorderValue;
   color: ColorValue;
@@ -42,12 +42,13 @@ export type TokenValueRegistry = {
 export type TokenType = keyof TokenValueRegistry;
 export type ValueFor<Type extends TokenType> = TokenValueRegistry[Type];
 
-export type TokenValue<T extends TokenType> =
+type TokenValueSingular<T extends TokenType> =
   | ValueFor<T>
   | ComputedValue<T>
-  | ComputedValue<T>[]
   | ConstrainedValue<T>
   | ReferenceValue;
+
+export type TokenValue<T extends TokenType> = TokenValueSingular<T> | TokenValueSingular<T>[];
 
 /**
  * Token, with all properties shared amongst various token types used

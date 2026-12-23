@@ -17,7 +17,6 @@ export type {
   Token,
   TokenType,
   TokenValue,
-  TokenValueRegistry,
   TransitionToken,
   TypographyToken,
   ValueFor
@@ -27,7 +26,6 @@ export { TokenCollection } from './token-collection';
 export type {
   ComputedValue,
   ConstrainedValue,
-  ConstrainedValueSingular,
   Constraints,
   FeatureConstraints,
   Features,

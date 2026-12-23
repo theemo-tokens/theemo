@@ -60,9 +60,11 @@ function applyColorTransforms(value: ColorValue, transforms: ColorTransform): st
 /**
  * Apply color transformations on the token value
  *
+ * The result is always a CSS color string (`hex` or `rgba()`).
+ *
  * @param value the token value
  * @returns the transformed token value
  */
-export function transformColorValue(value: ComputedValue<'color'>): ColorValue {
+export function transformColorValue(value: ComputedValue<'color'>): string {
   return applyColorTransforms(value.value, value.transforms);
 }

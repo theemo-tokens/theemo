@@ -37,7 +37,6 @@ describe('isComputedValue', () => {
 
   test('mixed computed values are not considered computed', () => {
     expect(
-      // @ts-expect-error this is an invalid type
       isComputedValue([{ value: '#2a50d5' }, { value: '#2a50d5', transforms: { lightness: -30 } }])
     ).toBeFalsy();
   });
