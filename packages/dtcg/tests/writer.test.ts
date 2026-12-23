@@ -2,14 +2,12 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-import { afterEach, beforeEach, describe, expect, test } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import { TokenCollection } from '@theemo/tokens';
 import type { Token } from '@theemo/tokens';
 
-import { dtcgWriter } from '../src/index';
-
-const c = (n: number) => Math.round((n / 255) * 1e6) / 1e6;
+import { defaultGetModifier, dtcgWriter } from '../src/index';
 
 function tmpdir(): string {
   return fs.mkdtempSync(path.join(os.tmpdir(), 'theemo-dtcg-'));
@@ -37,48 +35,41 @@ describe('dtcgWriter', () => {
     >;
   }
 
-  test('writes spec compliant values', () => {
+  test('writes token values as they are', () => {
     const writer = dtcgWriter({ directory });
 
     writer.write(
       collection(
         {
           name: 'color.brand',
-          type: 'color',
-          value: '#2a50d5'
+          $type: 'color',
+          $value: '#2a50d5'
         },
         {
           name: 'color.border',
-          type: 'color',
-          value: '{color.brand}'
+          $type: 'color',
+          $value: '{color.brand}'
         },
         {
           name: 'size.base',
-          type: 'dimension',
-          value: '16px'
+          $type: 'dimension',
+          $value: { value: 16, unit: 'px' }
         },
         {
           name: 'label',
-          type: 'content',
-          value: 'hello'
+          $type: 'string',
+          $value: 'hello'
         },
         {
           name: 'shape.popover',
-          type: 'shadow',
-          value: [
+          $type: 'shadow',
+          $value: [
             {
-              color: 'rgba(0, 0, 0, 0.25)',
-              offsetX: '0px',
-              offsetY: '6px',
-              blur: '6px',
-              spread: '0px'
-            },
-            {
-              color: 'rgba(0, 0, 0, 0.25)',
-              offsetX: '0px',
-              offsetY: '3px',
-              blur: '6px',
-              spread: '0px'
+              color: { colorSpace: 'srgb', components: [0, 0, 0], alpha: 0.25, hex: '#000000' },
+              offsetX: { value: 0, unit: 'px' },
+              offsetY: { value: 6, unit: 'px' },
+              blur: { value: 6, unit: 'px' },
+              spread: { value: 0, unit: 'px' }
             }
           ]
         }
@@ -89,11 +80,8 @@ describe('dtcgWriter', () => {
     const color = file.brand as Record<string, unknown>;
 
     expect(color.$type).toBe('color');
-    expect(color.$value).toEqual({
-      colorSpace: 'srgb',
-      components: [c(42), c(80), c(213)],
-      hex: '#2a50d5'
-    });
+    expect(color.$value).toBe('#2a50d5');
+    expect(color.$extensions).toBeUndefined();
 
     const border = file.border as Record<string, unknown>;
 
@@ -123,15 +111,29 @@ describe('dtcgWriter', () => {
         offsetY: { value: 6, unit: 'px' },
         blur: { value: 6, unit: 'px' },
         spread: { value: 0, unit: 'px' }
-      },
-      {
-        color: { colorSpace: 'srgb', components: [0, 0, 0], alpha: 0.25, hex: '#000000' },
-        offsetX: { value: 0, unit: 'px' },
-        offsetY: { value: 3, unit: 'px' },
-        blur: { value: 6, unit: 'px' },
-        spread: { value: 0, unit: 'px' }
       }
     ]);
+  });
+
+  test('writes transforms of computed values into the theemo extensions, unapplied', () => {
+    const writer = dtcgWriter({ directory });
+
+    writer.write(
+      collection({
+        name: 'palette.derived',
+        $type: 'color',
+        $value: { value: '#112055', transforms: { lightness: -30 } }
+      })
+    );
+
+    const token = (read('palette.tokens.json').palette as Record<string, unknown>)
+      .derived as Record<string, unknown>;
+
+    // the base value is kept, the transforms describe how to compute from it
+    expect(token.$value).toBe('#112055');
+    expect(token.$extensions).toEqual({
+      'io.theemo': { transforms: { lightness: -30 } }
+    });
   });
 
   test('writes constrained values as modifier contexts', () => {
@@ -140,23 +142,23 @@ describe('dtcgWriter', () => {
     writer.write(
       collection({
         name: 'intent.action.background',
-        type: 'color',
-        value: [
+        $type: 'color',
+        $value: [
           { value: '#2a50d5', features: { 'color-scheme': 'light' } },
-          { value: '#80e5d6', features: { 'color-scheme': 'dark' } }
+          {
+            value: '#112055',
+            transforms: { lightness: -30 },
+            features: { 'color-scheme': 'dark' }
+          }
         ]
-      })
+      } as unknown as Token)
     );
 
     const base = read('intent.tokens.json').intent as Record<string, Record<string, unknown>>;
     const action = base.action as Record<string, Record<string, unknown>>;
 
-    expect(action.background.$value).toEqual({
-      colorSpace: 'srgb',
-      components: [c(42), c(80), c(213)],
-      hex: '#2a50d5'
-    });
-    // the features live in the modifier contexts, not in extensions
+    // the base value mirrors the first entry, transforms live with the entry
+    expect(action.background.$value).toBe('#2a50d5');
     expect(action.background.$extensions).toBeUndefined();
 
     const light = read('modifiers/color-scheme/light.tokens.json');
@@ -164,10 +166,15 @@ describe('dtcgWriter', () => {
 
     expect(
       ((light.intent as Record<string, unknown>).action as Record<string, unknown>).background
-    ).toBeDefined();
+    ).toStrictEqual({ $type: 'color', $value: '#2a50d5' });
+
     expect(
       ((dark.intent as Record<string, unknown>).action as Record<string, unknown>).background
-    ).toBeDefined();
+    ).toStrictEqual({
+      $type: 'color',
+      $value: '#112055',
+      $extensions: { 'io.theemo': { transforms: { lightness: -30 } } }
+    });
 
     const resolver = read('theemo.resolver.json');
 
@@ -187,42 +194,122 @@ describe('dtcgWriter', () => {
     ]);
   });
 
-  test('keeps constraints which cannot be mapped to modifiers in extensions', () => {
+  test('writes scope constraints as scope modifier contexts', () => {
+    const writer = dtcgWriter({ directory });
+
+    writer.write(
+      collection({
+        name: 'hero.background',
+        $type: 'color',
+        $value: [
+          { value: 'darkblue', scope: 'invert' },
+          { value: 'lightblue', scope: 'page' }
+        ]
+      } as unknown as Token)
+    );
+
+    const hero = read('hero.tokens.json').hero as Record<string, Record<string, unknown>>;
+
+    expect(hero.background.$value).toBe('darkblue');
+    expect(hero.background.$extensions).toBeUndefined();
+
+    const invert = read('modifiers/scope/invert.tokens.json').hero as Record<
+      string,
+      Record<string, unknown>
+    >;
+
+    expect(invert.background).toStrictEqual({ $type: 'color', $value: 'darkblue' });
+
+    const resolver = read('theemo.resolver.json');
+
+    expect(resolver.modifiers).toMatchObject({
+      scope: {
+        contexts: {
+          invert: [{ $ref: './modifiers/scope/invert.tokens.json' }],
+          page: [{ $ref: './modifiers/scope/page.tokens.json' }]
+        },
+        default: 'invert'
+      }
+    });
+  });
+
+  test('skips constrained values which have no modifier equivalent', () => {
+    // silence the expected warning
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {
+      // noop
+    });
     const writer = dtcgWriter({ directory });
 
     writer.write(
       collection({
         name: 'surface.background',
-        type: 'color',
-        value: [
-          { value: '#ffffff', features: { 'color-scheme': 'light', density: 'compact' } },
-          { value: '#333333', scope: 'card' }
-        ]
-      })
+        $type: 'color',
+        $value: [{ value: '#ffffff', features: { 'color-scheme': 'light', density: 'compact' } }]
+      } as unknown as Token)
     );
 
     const surface = (read('surface.tokens.json').surface as Record<string, unknown>)
       .background as Record<string, unknown>;
 
-    expect(surface.$extensions).toEqual({
-      'io.theemo': {
-        constraints: [
-          {
-            value: { colorSpace: 'srgb', components: [1, 1, 1], hex: '#ffffff' },
-            features: { 'color-scheme': 'light', density: 'compact' }
-          },
-          {
-            value: { colorSpace: 'srgb', components: [0.2, 0.2, 0.2], hex: '#333333' },
-            scope: 'card'
-          }
-        ]
+    expect(surface.$value).toBe('#ffffff');
+    expect(surface.$extensions).toBeUndefined();
+    expect(fs.existsSync(path.join(directory, 'modifiers'))).toBe(false);
+    expect(read('theemo.resolver.json').modifiers).toBeUndefined();
+    expect(warn).toHaveBeenCalled();
+    warn.mockRestore();
+  });
+
+  test('supports customizing how constraints map to modifiers', () => {
+    const writer = dtcgWriter({
+      directory,
+      getModifier(constraint) {
+        const features = constraint.features;
+
+        if (features?.['color-scheme'] === 'dark' && features.density === 'compact') {
+          return { modifier: 'theme', context: 'dark-compact' };
+        }
+
+        return defaultGetModifier(constraint);
       }
     });
-    expect(fs.existsSync(path.join(directory, 'modifiers'))).toBe(false);
 
-    const resolver = read('theemo.resolver.json');
+    writer.write(
+      collection({
+        name: 'surface.background',
+        $type: 'color',
+        $value: [
+          { value: '#ffffff', features: { 'color-scheme': 'light' } },
+          { value: '#000000', features: { 'color-scheme': 'dark', density: 'compact' } }
+        ]
+      } as unknown as Token)
+    );
 
-    expect(resolver.modifiers).toBeUndefined();
+    const theme = read('modifiers/theme/dark-compact.tokens.json').surface as Record<
+      string,
+      Record<string, unknown>
+    >;
+
+    expect(theme.background).toStrictEqual({ $type: 'color', $value: '#000000' });
+  });
+
+  test('keeps $description and $deprecated', () => {
+    const writer = dtcgWriter({ directory });
+
+    writer.write(
+      collection({
+        name: 'retired.token',
+        $type: 'color',
+        $value: '#d9d9d9',
+        $description: 'gone soon',
+        $deprecated: 'use color.brand'
+      })
+    );
+
+    const retired = read('retired.tokens.json').retired as Record<string, unknown>;
+    const token = retired.token as Record<string, unknown>;
+
+    expect(token.$description).toBe('gone soon');
+    expect(token.$deprecated).toBe('use color.brand');
   });
 
   test('supports customizing the layout', () => {
@@ -234,15 +321,16 @@ describe('dtcgWriter', () => {
       dataForToken: (token) => ({ topic: token.name.split('.')[0] })
     });
 
-    writer.write(collection({ name: 'color.brand', type: 'color', value: '#2a50d5' }));
+    writer.write(collection({ name: 'color.brand', $type: 'color', $value: '#2a50d5' }));
 
     const foundation = read('foundation/all.tokens.json');
 
     expect(
       (foundation.color as Record<string, Record<string, Record<string, unknown>>>).brand
-        .$extensions
-    ).toEqual({
-      'io.theemo': { data: { topic: 'color' } }
+    ).toStrictEqual({
+      $type: 'color',
+      $value: '#2a50d5',
+      topic: 'color'
     });
 
     const resolver = read('playground.resolver.json');

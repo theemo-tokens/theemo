@@ -1,4 +1,4 @@
-import type { ConstrainedValue, Constraints, Token, TokenType } from '@theemo/tokens';
+import type { Constraints, ConstrainedValue, Token, TokenType } from '@theemo/tokens';
 
 import type { LogLevel, TokenNormalized } from '@terrazzo/parser';
 
@@ -94,7 +94,8 @@ export interface DtcgModifierContext {
  * Configuration for DTCG as a `WriterTool`.
  *
  * Tokens with constrained values are written into modifier context files,
- * and a resolver file ties sets and modifiers together.
+ * and a resolver file ties sets and modifiers together. The transforms of
+ * computed values are stored unapplied in `$extensions["io.theemo"]`.
  */
 export interface DtcgWriterConfig {
   /**
@@ -160,8 +161,8 @@ export interface DtcgWriterConfig {
   /**
    * The modifier and context a constrained value is written to.
    *
-   * Return `undefined` to keep the value within the token's
-   * `$extensions["io.theemo"].constraints` instead.
+   * Return `undefined` when a value cannot be expressed as a modifier
+   * context; it is then skipped with a warning.
    *
    * @param constraint the constrained value
    * @param token the token the value belongs to
@@ -175,7 +176,7 @@ export interface DtcgWriterConfig {
   /**
    * Customize the data for a token.
    *
-   * The returned object is stored in `$extensions["io.theemo"].data`.
+   * The returned object is merged into the token object.
    *
    * @param token the Token
    * @returns additional properties for a token

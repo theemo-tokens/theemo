@@ -1,23 +1,34 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { isConstrainedValue } from '@theemo/tokens';
-import type { ConstrainedValue, Token, TokenCollection, TokenType } from '@theemo/tokens';
+import { isComputedValue, isConstrainedValue, THEEMO_EXTENSION } from '@theemo/tokens';
+import type {
+  ColorTransform,
+  ConstrainedValue,
+  Token,
+  TokenCollection,
+  TokenType,
+  TokenValue,
+  TheemoExtension
+} from '@theemo/tokens';
 
-import { defaultGetModifier, THEEMO_EXTENSIONS_KEY } from './constraints';
-import { toDtcgType, toDtcgValue } from './theemo-to-dtcg';
+import { defaultGetModifier } from './constraints';
 import { isObject } from './utils';
 
 import type { DtcgModifierContext, DtcgWriterConfig } from './config';
-import type { TheemoExtensions } from './utils';
 
 const FORMAT_SCHEMA = 'https://www.designtokens.org/schemas/2025.10/format.json';
 const RESOLVER_SCHEMA = 'https://www.designtokens.org/schemas/2025.10/resolver.json';
 
+/**
+ * A single variant of a theemo value: a plain or computed value, optionally
+ * bound to constraints (which become resolver modifier contexts).
+ */
 interface Entry {
   value?: unknown;
   features?: Record<string, string | string[]>;
   scope?: string;
+  transforms?: ColorTransform;
 }
 
 interface ModifierWalk {
@@ -31,26 +42,15 @@ function sanitize(context: string): string {
 }
 
 /**
- * Builds the `$extensions` document, or `undefined` when there is nothing to
- * store.
+ * Builds the `$extensions` document holding the transforms of a computed
+ * value, or `undefined` when there is nothing to store.
  */
-function buildExtensions(
-  extensions: TheemoExtensions,
-  keys: ('constraints' | 'computed' | 'typography' | 'data')[]
-) {
-  const extension: Record<string, unknown> = {};
-
-  for (const key of keys) {
-    if (extensions[key]) {
-      extension[key] = extensions[key];
-    }
-  }
-
-  if (Object.keys(extension).length === 0) {
+function buildExtensions(extension: TheemoExtension) {
+  if (!extension.transforms) {
     return void 0;
   }
 
-  return { [THEEMO_EXTENSIONS_KEY]: extension };
+  return { [THEEMO_EXTENSION]: { transforms: extension.transforms } };
 }
 
 /**
@@ -111,60 +111,61 @@ export default class DtcgWriter {
     const file = config.fileForToken?.(token) ?? this.#defaultFileForToken(token);
     const tokenPath = config.pathForToken?.(token) ?? token.name.split('.');
     const relative = set === 'base' ? `${file}.tokens.json` : `${set}/${file}.tokens.json`;
-    const extensions: TheemoExtensions = {};
+    const raw = token.$value as TokenValue<TokenType> | undefined;
 
-    if (config.dataForToken) {
-      const data = config.dataForToken(token);
-
-      if (Object.keys(data).length > 0) {
-        extensions.data = data;
-      }
-    }
-
-    if (isConstrainedValue(token.value as never)) {
+    // theemo tokens store DTCG values, the value is written as it is
+    if (raw !== undefined && isConstrainedValue(raw)) {
       this.#writeConstrainedToken(
         token,
-        token.value as Entry[],
+        Array.isArray(raw) ? raw : [raw],
         set,
         relative,
-        tokenPath,
-        extensions
+        tokenPath
       );
 
       return;
     }
 
-    const value = this.#convert(token, token.value, extensions);
+    // transforms of computed values are described in the theemo extensions,
+    // never applied to the written value
+    let value: unknown = raw;
+    const extension: TheemoExtension = {};
+
+    if (raw !== undefined && isComputedValue(raw) && !Array.isArray(raw)) {
+      extension.transforms = raw.transforms;
+      value = raw.value;
+    }
 
     this.#registerSet(set, relative);
-    setPath(this.#ensureFile(relative), tokenPath, this.#buildToken(token, value, extensions));
+    setPath(this.#ensureFile(relative), tokenPath, this.#buildToken(token, value, extension));
   }
 
   #writeConstrainedToken(
     token: Token,
-    constrained: Entry[],
+    constrained: ConstrainedValue<TokenType>[],
     set: string,
     relative: string,
-    tokenPath: string[],
-    extensions: TheemoExtensions
+    tokenPath: string[]
   ) {
-    // feature constraints are supported natively through resolver modifiers;
-    // only entries the resolver cannot express (scope, conjunctions of
-    // features) end up in the theemo extensions
+    // constrained values become resolver modifier contexts, entries without a
+    // modifier equivalent are skipped
     const targets = constrained.map((entry) => this.#modifierFor(entry, token));
-    const fallback = constrained.filter((_, index) => targets[index] === undefined);
 
-    if (fallback.length > 0) {
-      extensions.constraints = fallback.map((entry) => this.#buildConstraint(token, entry));
-    }
+    targets.forEach((target) => {
+      if (!target) {
+        console.warn(
+          `[dtcg] "${token.name}" has a constrained value which cannot be expressed as a modifier, it is skipped. Customize getModifier() to map it.`
+        );
+      }
+    });
 
     // the base value mirrors the first entry so the set files stay valid on
-    // their own; the default context's file carries the full entry, including
-    // its transforms, and wins when the resolver applies it
-    const value = this.#convert(token, constrained[0]?.value, {});
+    // their own; the context's file carries the entry's transforms, and wins
+    // when the resolver applies it
+    const baseEntry = constrained[0] as Entry | undefined;
 
     this.#registerSet(set, relative);
-    setPath(this.#ensureFile(relative), tokenPath, this.#buildToken(token, value, extensions));
+    setPath(this.#ensureFile(relative), tokenPath, this.#buildToken(token, baseEntry?.value, {}));
 
     constrained.forEach((entry, index) => {
       const target = targets[index];
@@ -179,68 +180,39 @@ export default class DtcgWriter {
     return token.name.includes('.') ? token.name.split('.')[0] : 'tokens';
   }
 
-  #modifierFor(entry: Entry, token: Token): DtcgModifierContext | undefined {
-    const constraint = { ...entry, features: entry.features } as ConstrainedValue<TokenType>;
-
+  #modifierFor(entry: ConstrainedValue<TokenType>, token: Token): DtcgModifierContext | undefined {
     return this.#config.getModifier
-      ? this.#config.getModifier(constraint, token)
-      : defaultGetModifier(constraint);
+      ? this.#config.getModifier(entry, token)
+      : defaultGetModifier(entry);
   }
 
-  #convert(token: Token, value: unknown, extensions: TheemoExtensions): unknown {
-    return toDtcgValue(token.type, value, extensions);
-  }
-
-  #buildConstraint(token: Token, entry: Entry): Record<string, unknown> {
-    const extensions: TheemoExtensions = {};
-    const value = this.#convert(token, entry.value, extensions);
-
+  #buildToken(token: Token, value: unknown, extension: TheemoExtension): Record<string, unknown> {
     const json: Record<string, unknown> = {};
 
-    if (extensions.computed) {
-      json.computed = extensions.computed;
+    if (token.$description) {
+      json.$description = token.$description;
     }
 
-    if (value !== undefined) {
-      json.value = value;
-    }
-
-    if (entry.features) {
-      json.features = entry.features;
-    }
-
-    if (entry.scope) {
-      json.scope = entry.scope;
-    }
-
-    return json;
-  }
-
-  #buildToken(token: Token, value: unknown, extensions: TheemoExtensions): Record<string, unknown> {
-    const json: Record<string, unknown> = {};
-
-    if (token.description) {
-      json.$description = token.description;
-    }
-
-    const type = toDtcgType(token.type);
-
-    if (type) {
-      json.$type = type;
+    if (token.$type) {
+      json.$type = token.$type;
     }
 
     json.$value = value;
 
-    const deprecated = (token as Token & { deprecated?: string | boolean }).deprecated;
-
-    if (deprecated !== undefined) {
-      json.$deprecated = deprecated;
+    // the same approach as the style-dictionary writer: custom data is merged
+    // into the token object
+    if (this.#config.dataForToken) {
+      Object.assign(json, this.#config.dataForToken(token));
     }
 
-    const extra = buildExtensions(extensions, ['constraints', 'computed', 'typography', 'data']);
+    if (token.$deprecated !== undefined) {
+      json.$deprecated = token.$deprecated;
+    }
 
-    if (extra) {
-      json.$extensions = extra;
+    const extensions = buildExtensions(extension);
+
+    if (extensions) {
+      json.$extensions = extensions;
     }
 
     return json;
@@ -268,23 +240,20 @@ export default class DtcgWriter {
       modifier.contexts.set(target.context, contextFile);
     }
 
-    const extensions: TheemoExtensions = {};
-    const value = this.#convert(token, entry.value, extensions);
     const json: Record<string, unknown> = {};
-    const type = toDtcgType(token.type);
 
-    if (type) {
-      json.$type = type;
+    if (token.$type) {
+      json.$type = token.$type;
     }
 
-    json.$value = value;
+    json.$value = entry.value;
 
-    // transforms and typography extras belong to the entry, they are stored
-    // right where the value lives
-    const extra = buildExtensions(extensions, ['computed', 'typography']);
+    // transforms belong to the entry, they are stored right where the value
+    // lives, and are never applied to the written value
+    const extensions = buildExtensions({ transforms: entry.transforms });
 
-    if (extra) {
-      json.$extensions = extra;
+    if (extensions) {
+      json.$extensions = extensions;
     }
 
     setPath(this.#ensureFile(contextFile), tokenPath, json);

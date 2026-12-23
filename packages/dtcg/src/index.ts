@@ -3,7 +3,5 @@ export type { DtcgModifierContext, DtcgReaderConfig, DtcgWriterConfig } from './
 export { defineReaderConfig, defineWriterConfig } from './config';
 export { dtcgReader, dtcgWriter } from './tool';
 
-// conversions
-export { defaultGetConstraints, defaultGetModifier, THEEMO_EXTENSIONS_KEY } from './constraints';
-export { toTheemoType, toTheemoValue } from './dtcg-to-theemo';
-export { toDtcgType, toDtcgValue } from './theemo-to-dtcg';
+// constraints and modifiers
+export { defaultGetConstraints, defaultGetModifier, SCOPE_MODIFIER } from './constraints';

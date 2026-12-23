@@ -4,15 +4,13 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { defineConfig, Logger, parse } from '@terrazzo/parser';
 
-import { TokenCollection } from '@theemo/tokens';
-import type { Token, TokenType } from '@theemo/tokens';
+import { THEEMO_EXTENSION, TokenCollection } from '@theemo/tokens';
+import type { Token, TokenType, TheemoExtension } from '@theemo/tokens';
 
-import { defaultGetConstraints, THEEMO_EXTENSIONS_KEY } from './constraints';
-import { toTheemoType, toTheemoValue } from './dtcg-to-theemo';
+import { defaultGetConstraints } from './constraints';
 import { isObject } from './utils';
 
 import type { DtcgReaderConfig } from './config';
-import type { TheemoExtensions, TheemoExtensionConstraint } from './utils';
 import type { Resolver, ResolverModifierNormalized, TokenNormalized } from '@terrazzo/parser';
 
 const PREFERRED_DEFAULT_CONTEXTS = new Set(['default', 'base', 'light', 'less', 'no-preference']);
@@ -199,49 +197,35 @@ function unRaw(raw: string): unknown {
   return JSON.parse(raw);
 }
 
-function theemoExtensionsOf(token: TokenNormalized): TheemoExtensions {
-  const entry = token.$extensions?.[THEEMO_EXTENSIONS_KEY];
+function theemoExtensionsOf(token: TokenNormalized): TheemoExtension {
+  const entry = token.$extensions?.[THEEMO_EXTENSION];
 
   return isObject(entry) ? entry : {};
 }
 
 /**
  * The authored value of a token, including the extension parts that belong to
- * it (transforms, and typography sub-values the spec drops). The raw `$value`
- * alone is not enough: the same value may come with different transforms.
+ * it (transforms). The raw `$value` alone is not enough: the same value may
+ * come with different transforms.
  */
 function permutationKey(token: TokenNormalized): string {
   const extensions = theemoExtensionsOf(token);
 
-  return JSON.stringify([rawValueOf(token), extensions.computed, extensions.typography]);
+  return JSON.stringify([rawValueOf(token), extensions.transforms]);
 }
 
 /**
- * The value of a constrained token within one permutation.
+ * The authored raw `$value` of a token.
  */
-function permutationValue(token: TokenNormalized, type: TokenType | undefined): unknown {
-  const extensions = theemoExtensionsOf(token);
-  const value = toTheemoValue(type, unRaw(rawValueOf(token)), extensions);
-
-  if (extensions.computed) {
-    return { value, transforms: extensions.computed.transforms };
-  }
-
-  return value;
+function permutationValue(token: TokenNormalized): unknown {
+  return unRaw(rawValueOf(token));
 }
 
-function constraintValue(
-  type: TokenType | undefined,
-  constraint: TheemoExtensionConstraint,
-  tokenExtensions: TheemoExtensions
-): unknown {
-  const value = toTheemoValue(type, constraint.value, tokenExtensions);
-
-  if (constraint.computed) {
-    return { value, transforms: constraint.computed.transforms };
-  }
-
-  return value;
+/**
+ * The transforms stored in the theemo extensions of a token, if any.
+ */
+function permutationTransforms(token: TokenNormalized): TheemoExtension['transforms'] {
+  return theemoExtensionsOf(token).transforms;
 }
 
 function walkModifiers(resolver: Resolver): ModifierWalk[] {
@@ -418,52 +402,33 @@ export default class DtcgReader {
 
       const token = reference;
       const present = keys.filter((key) => key !== undefined);
-      const extensions = theemoExtensionsOf(token);
-      const type = toTheemoType(token.$type);
-
-      // constraints the resolver cannot express, kept in the theemo extensions
-      const fallback = (extensions.constraints ?? []).map((constraint) => ({
-        ...(constraint.features ? { features: constraint.features } : {}),
-        ...(constraint.scope ? { scope: constraint.scope } : {}),
-        value: constraintValue(type, constraint, extensions)
-      }));
 
       // theming comes from the resolver modifiers; a token holding the same
       // value in every permutation is a plain value
       const isPlain =
-        keys[0] !== undefined &&
-        new Set(present).size === 1 &&
-        present.length === keys.length &&
-        fallback.length === 0;
+        keys[0] !== undefined && new Set(present).size === 1 && present.length === keys.length;
 
-      let value = permutationValue(token, type);
+      const transforms = permutationTransforms(token);
+      const baseValue = permutationValue(token);
+
+      let value: unknown = transforms ? { value: baseValue, transforms } : baseValue;
 
       if (!isPlain) {
-        const entries = [
-          ...this.#constrainedEntries(permutations, modifiers, permTokens, keys, type),
-          ...fallback
-        ];
+        const entries = this.#constrainedEntries(permutations, modifiers, permTokens, keys);
 
         if (entries.length > 0) {
           value = entries;
         }
       }
 
-      const theemoToken: Token = {
+      const theemoToken = {
         name: config.getNameFromToken?.(token) ?? token.id,
-        type,
-        value,
+        $type: token.$type as TokenType | undefined,
+        $value: value,
         ...config.getPropertiesForToken?.(token),
-        ...extensions.data
-      };
-
-      if (token.$description) {
-        theemoToken.description = token.$description;
-      }
-
-      if (token.$deprecated !== undefined) {
-        (theemoToken as Token & { deprecated?: string | boolean }).deprecated = token.$deprecated;
-      }
+        ...(token.$description ? { $description: token.$description } : {}),
+        ...(token.$deprecated === undefined ? {} : { $deprecated: token.$deprecated })
+      } as unknown as Token;
 
       tokens.add(theemoToken);
     }
@@ -475,9 +440,13 @@ export default class DtcgReader {
     permutations: Record<string, string>[],
     modifiers: ModifierWalk[],
     permTokens: (TokenNormalized | undefined)[],
-    keys: (string | undefined)[],
-    type: TokenType | undefined
-  ): { value?: unknown; features?: Record<string, string | string[]> }[] {
+    keys: (string | undefined)[]
+  ): {
+    value?: unknown;
+    features?: Record<string, string | string[]>;
+    scope?: string;
+    transforms?: TheemoExtension['transforms'];
+  }[] {
     const config = this.#config;
     const considerContext = config.considerContext ?? (() => true);
     const getConstraints = config.getConstraints ?? defaultGetConstraints;
@@ -492,7 +461,13 @@ export default class DtcgReader {
       return [];
     }
 
-    const entries: { value?: unknown; features?: Record<string, string | string[]> }[] = [];
+    const entries: {
+      value?: unknown;
+      features?: Record<string, string | string[]>;
+      scope?: string;
+      transforms?: TheemoExtension['transforms'];
+    }[] = [];
+    const seen = new Set<string>();
 
     permutations.forEach((permutation, index) => {
       const token = permTokens[index];
@@ -502,6 +477,7 @@ export default class DtcgReader {
       }
 
       const features: Record<string, string | string[]> = {};
+      let scope: string | undefined;
 
       for (const [modifier, context] of Object.entries(permutation)) {
         if (!differing.has(modifier) || !considerContext(modifier, context)) {
@@ -511,17 +487,36 @@ export default class DtcgReader {
         const constraints = getConstraints(modifier, context);
 
         // when a context is not mapped onto theemo constraints, it is skipped
-        if (!constraints?.features) {
+        if (!constraints || (!constraints.features && !constraints.scope)) {
           return;
         }
 
-        Object.assign(features, constraints.features);
+        if (constraints.features) {
+          Object.assign(features, constraints.features);
+        }
+
+        if (constraints.scope) {
+          scope = constraints.scope;
+        }
       }
 
-      entries.push({
-        value: permutationValue(token, type),
-        ...(Object.keys(features).length > 0 ? { features } : {})
-      });
+      const tokenTransforms = permutationTransforms(token);
+
+      const entry = {
+        value: permutationValue(token),
+        ...(tokenTransforms ? { transforms: tokenTransforms } : {}),
+        ...(Object.keys(features).length > 0 ? { features } : {}),
+        ...(scope ? { scope } : {})
+      };
+
+      // permutations of modifiers which do not change this token produce the
+      // same entry, they are not repeated
+      const serialized = JSON.stringify(entry);
+
+      if (!seen.has(serialized)) {
+        seen.add(serialized);
+        entries.push(entry);
+      }
     });
 
     return entries;

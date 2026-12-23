@@ -819,9 +819,6 @@ importers:
       '@theemo/tokens':
         specifier: workspace:*
         version: link:../tokens
-      colord:
-        specifier: catalog:lib
-        version: 2.14.1
     devDependencies:
       '@arethetypeswrong/core':
         specifier: catalog:build

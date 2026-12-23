@@ -34,7 +34,7 @@ describe('dtcgReader', () => {
     fs.writeFileSync(target, JSON.stringify(contents));
   }
 
-  test('reads plain spec files', async () => {
+  test('reads spec files, values pass through as authored', async () => {
     write('tokens/base.tokens.json', {
       color: {
         $type: 'color',
@@ -58,19 +58,23 @@ describe('dtcgReader', () => {
     const list = [...collection] as Token[];
 
     expect(list.find((token) => token.name === 'color.brand')).toMatchObject({
-      type: 'color',
-      value: '#2a50d5'
+      $type: 'color',
+      $value: {
+        colorSpace: 'srgb',
+        components: [0.16470588235294117, 0.3137254901960784, 0.8352941176470589],
+        hex: '#2a50d5'
+      }
     });
     expect(list.find((token) => token.name === 'color.border')).toMatchObject({
-      value: '{color.brand}'
+      $value: '{color.brand}'
     });
     expect(list.find((token) => token.name === 'size.base')).toMatchObject({
-      type: 'dimension',
-      value: '16px'
+      $type: 'dimension',
+      $value: { value: 16, unit: 'px' }
     });
     expect(list.find((token) => token.name === 'label')).toMatchObject({
-      type: 'content',
-      value: 'hello'
+      $type: 'string',
+      $value: 'hello'
     });
   });
 
@@ -80,11 +84,7 @@ describe('dtcgReader', () => {
         action: {
           background: {
             $type: 'color',
-            $value: {
-              colorSpace: 'srgb',
-              components: [0.16470588235294117, 0.3137254901960784, 0.8352941176470589],
-              hex: '#2a50d5'
-            }
+            $value: '#2a50d5'
           }
         }
       }
@@ -93,11 +93,7 @@ describe('dtcgReader', () => {
       intent: {
         action: {
           background: {
-            $value: {
-              colorSpace: 'srgb',
-              components: [0.5019607843137255, 0.8980392156862745, 0.8392156862745098],
-              hex: '#80e5d6'
-            }
+            $value: '#80e5d6'
           }
         }
       }
@@ -121,10 +117,33 @@ describe('dtcgReader', () => {
     const collection = await reader.read();
     const token = collection.find((each) => each.name === 'intent.action.background');
 
-    expect(token?.value).toEqual([
+    expect(token?.$value).toEqual([
       { value: '#2a50d5', features: { 'color-scheme': 'light' } },
       { value: '#80e5d6', features: { 'color-scheme': 'dark' } }
     ]);
+  });
+
+  test('restores transforms from the theemo extensions as computed values', async () => {
+    write('base.tokens.json', {
+      palette: {
+        derived: {
+          $type: 'color',
+          $value: '#112055',
+          $extensions: {
+            'io.theemo': {
+              transforms: { lightness: -30 }
+            }
+          }
+        }
+      }
+    });
+
+    const reader = dtcgReader({ files: '**/*.json' });
+    const collection = await reader.read();
+    const token = collection.find((each) => each.name === 'palette.derived');
+
+    // the transforms are read, never applied to the value
+    expect(token?.$value).toEqual({ value: '#112055', transforms: { lightness: -30 } });
   });
 
   test('interprets figma-style mode folders without a resolver', async () => {
@@ -133,7 +152,7 @@ describe('dtcgReader', () => {
       color: {
         surface: {
           $type: 'color',
-          $value: { colorSpace: 'srgb', components: [1, 1, 1], hex: '#ffffff' }
+          $value: '#ffffff'
         }
       }
     });
@@ -141,7 +160,7 @@ describe('dtcgReader', () => {
       color: {
         surface: {
           $type: 'color',
-          $value: { colorSpace: 'srgb', components: [0.2, 0.2, 0.2], hex: '#333333' }
+          $value: '#333333'
         }
       }
     });
@@ -150,9 +169,46 @@ describe('dtcgReader', () => {
     const collection = await reader.read();
     const token = collection.find((each) => each.name === 'color.surface');
 
-    expect(token?.value).toEqual([
+    expect(token?.$value).toEqual([
       { value: '#ffffff', features: { 'color-scheme': 'light' } },
       { value: '#333333', features: { 'color-scheme': 'dark' } }
+    ]);
+  });
+
+  test('reads scope modifier contexts as scope constraints', async () => {
+    write('base.tokens.json', {
+      hero: {
+        background: { $type: 'color', $value: 'darkblue' }
+      }
+    });
+    write('page.tokens.json', {
+      hero: {
+        background: { $value: 'lightblue' }
+      }
+    });
+    write('ds.resolver.json', {
+      name: 'DS',
+      version: '2025.10',
+      resolutionOrder: [{ $ref: '#/sets/base' }, { $ref: '#/modifiers/scope' }],
+      sets: { base: { sources: [{ $ref: './base.tokens.json' }] } },
+      modifiers: {
+        scope: {
+          contexts: {
+            invert: [],
+            page: [{ $ref: './page.tokens.json' }]
+          },
+          default: 'invert'
+        }
+      }
+    });
+
+    const reader = dtcgReader({ files: '**/*.json' });
+    const collection = await reader.read();
+    const token = collection.find((each) => each.name === 'hero.background');
+
+    expect(token?.$value).toEqual([
+      { value: 'darkblue', scope: 'invert' },
+      { value: 'lightblue', scope: 'page' }
     ]);
   });
 
@@ -161,13 +217,13 @@ describe('dtcgReader', () => {
       color: {
         surface: {
           $type: 'color',
-          $value: { colorSpace: 'srgb', components: [1, 1, 1], hex: '#ffffff' }
+          $value: '#ffffff'
         }
       }
     });
     write('dark.tokens.json', {
       color: {
-        surface: { $value: { colorSpace: 'srgb', components: [0.2, 0.2, 0.2], hex: '#333333' } }
+        surface: { $value: '#333333' }
       }
     });
     write('ds.resolver.json', {
@@ -198,6 +254,6 @@ describe('dtcgReader', () => {
     const collection = await reader.read();
     const token = collection.find((each) => each.name === 'color.surface');
 
-    expect(token?.value).toEqual([{ value: '#333333', features: { theme: 'dark' } }]);
+    expect(token?.$value).toEqual([{ value: '#333333', features: { theme: 'dark' } }]);
   });
 });
