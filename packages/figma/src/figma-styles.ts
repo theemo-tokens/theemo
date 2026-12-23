@@ -1,6 +1,7 @@
 import { EffectType } from 'figma-api';
 
 import type {
+  ColorValue,
   DimensionValue,
   ShadowValue,
   ShadowValueSingular,
@@ -49,15 +50,15 @@ export function getTypefromStyle(style: Style): TokenType | undefined {
   return undefined;
 }
 
-export function getDimension(value: number | string, unit: string): DimensionValue {
+export function getDimension(value: number | string, unit: 'px' | 'rem'): DimensionValue {
   // parseFloat is deliberate: strings may carry units ("12px") and Number() would yield NaN
   // eslint-disable-next-line unicorn/prefer-number-coercion
   const val = typeof value === 'string' ? Number.parseFloat(value) : value;
 
-  return val === 0 ? '0' : `${val.toString()}${unit}`;
+  return { value: val, unit };
 }
 
-export function parseColorFromStyle(color: StyleColor, config: ColorConfig): string {
+export function parseColorFromStyle(color: StyleColor, config: ColorConfig): ColorValue {
   if (!color.visible) {
     return 'transparent';
   }

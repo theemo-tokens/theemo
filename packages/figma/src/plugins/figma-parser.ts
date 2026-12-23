@@ -1,5 +1,4 @@
 import { TokenCollection } from '@theemo/tokens';
-import type { TokenType } from '@theemo/tokens';
 
 import {
   getTypefromStyle,
@@ -68,8 +67,8 @@ export default class FigmaParser implements Plugin {
 
     const token = this.createTokenFromNode(node, file);
 
-    token.value = this.config.getValueFromText(node);
-    token.type = 'content' as TokenType;
+    token.$value = this.config.getValueFromText(node);
+    token.$type = 'string';
 
     return token;
   }
@@ -116,8 +115,8 @@ export default class FigmaParser implements Plugin {
 
     token.figma.file = file;
     // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-    token.type = getTypefromStyle(style)!;
-    token.description = style.description;
+    token.$type = getTypefromStyle(style)!;
+    token.$description = style.description;
 
     // also look for the value
     // `type` can be for example: `stroke` _or_ `strokes`
@@ -129,7 +128,7 @@ export default class FigmaParser implements Plugin {
     // fill - color swatch
     // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
     if (key === 'fills' && node[key]) {
-      token.value = parseColorFromStyle(
+      token.$value = parseColorFromStyle(
         this.getColorFromPaint(node[key] as Paint[]),
         this.config.formats
       );
@@ -138,7 +137,7 @@ export default class FigmaParser implements Plugin {
     // stroke - somewhere used as border
     // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
     else if (key === 'strokes' && node[key]) {
-      token.value = parseColorFromStyle(
+      token.$value = parseColorFromStyle(
         this.getColorFromPaint(node[key] as Paint[]),
         this.config.formats
       );
@@ -149,7 +148,7 @@ export default class FigmaParser implements Plugin {
     else if (key === 'effects' && node[key]) {
       const shadows = parseShadowsFromStyle(node[key] as Effect[], this.config.formats);
 
-      token.value = shadows;
+      token.$value = shadows;
     }
 
     // typography
@@ -157,7 +156,7 @@ export default class FigmaParser implements Plugin {
     else if (key === 'texts' && node.style) {
       const typo = parseTypographyFromStyle(node.style);
 
-      token.value = typo;
+      token.$value = typo;
     }
 
     return token;

@@ -1,5 +1,11 @@
 import { TokenCollection } from '@theemo/tokens';
-import type { ComputedValue, TokenType, TokenValue } from '@theemo/tokens';
+import type {
+  ComputedValue,
+  ConstrainedValue,
+  TokenType,
+  TokenValue,
+  ValueFor
+} from '@theemo/tokens';
 
 import { parseColorValue } from './token-values.js';
 
@@ -13,7 +19,7 @@ import type {
   VariableValue
 } from './-figma-variable-types.js';
 import type { FigmaParserConfigWithDefaults } from './defaults.js';
-import type { FigmaToken } from './token.js';
+import type { FigmaToken, FigmaTokenDraft } from './token.js';
 import type { GetFileResult } from 'figma-api/lib/api-types.js';
 
 export function isAlias(value: VariableValue): value is VariableAlias {
@@ -67,7 +73,6 @@ function parseValue(
   variable: FigmaVariable,
   mode: string,
   config: FigmaParserConfigWithDefaults
-  // eslint-disable-next-line @typescript-eslint/no-redundant-type-constituents
 ): TokenValue<TokenType> | undefined {
   const value = variable.valuesByMode[mode];
 
@@ -78,11 +83,11 @@ function parseValue(
 
     case 'FLOAT':
     case 'STRING': {
-      return value;
+      return value as string | number;
     }
 
     default: {
-      return value;
+      return value as TokenValue<TokenType>;
     }
   }
 }
@@ -92,7 +97,6 @@ function parseValueOrReference(
   modeId: string,
   variables: FigmaVariable[],
   config: FigmaParserConfigWithDefaults
-  // eslint-disable-next-line @typescript-eslint/no-redundant-type-constituents
 ): TokenValue<TokenType> | undefined {
   const aliasOrValue = variable.valuesByMode[modeId];
 
@@ -133,9 +137,8 @@ function parseTokenValue(
   variable: FigmaVariable,
   variables: FigmaVariable[],
   config: FigmaParserConfigWithDefaults
-  // eslint-disable-next-line @typescript-eslint/no-redundant-type-constituents
 ): TokenValue<TokenType> | undefined {
-  const tokenValues: TokenValue<TokenType>[] = [];
+  const tokenValues: ConstrainedValue<TokenType>[] = [];
 
   // when constraints are needed and at least one of them is considered
   if (
@@ -148,9 +151,9 @@ function parseTokenValue(
 
       if (Object.keys(constraints).length === 0) {
         console.log('No Constraints found for', variable.name, 'with mode:', name);
-      } else {
+      } else if (value !== undefined) {
         tokenValues.push({
-          value,
+          value: value as ValueFor<TokenType>,
           ...constraints
         });
       }
@@ -159,15 +162,17 @@ function parseTokenValue(
 
   // ... if not, use default Mode
   else {
-    tokenValues.push(
-      parseValueOrReference(variable, variable.collection.defaultModeId, variables, config)
-    );
+    return parseValueOrReference(variable, variable.collection.defaultModeId, variables, config);
+  }
+
+  if (tokenValues.length === 0) {
+    return void 0;
   }
 
   return tokenValues.length === 1 ? tokenValues[0] : tokenValues;
 }
 
-function parseType(variable: Variable): TokenType {
+function parseType(variable: Variable): TokenType | undefined {
   switch (variable.resolvedType) {
     case 'COLOR': {
       return 'color';
@@ -178,11 +183,11 @@ function parseType(variable: Variable): TokenType {
     }
 
     case 'STRING': {
-      return 'content';
+      return 'string';
     }
 
-    default: {
-      return 'unknown';
+    case 'BOOLEAN': {
+      return 'boolean';
     }
   }
 }
@@ -197,7 +202,7 @@ function isReference(value: TokenValue<TokenType>): boolean {
 function isValueOnlyReferences(value: TokenValue<TokenType>) {
   const values = Array.isArray(value) ? value : [value];
 
-  return values.every((element) => isReference(element));
+  return values.every((element) => isReference(element as TokenValue<TokenType>));
 }
 
 function createTokenFromVariable(
@@ -206,9 +211,9 @@ function createTokenFromVariable(
   file: GetFileResult,
   config: FigmaParserConfigWithDefaults
 ): FigmaToken {
-  const token: FigmaToken = {
+  const draft: FigmaTokenDraft = {
     name: config.getNameFromVariable(variable),
-    description: variable.description,
+    $description: variable.description,
     figma: {
       file,
       variable
@@ -218,14 +223,14 @@ function createTokenFromVariable(
   const value = parseTokenValue(variable, variables, config);
 
   if (value !== undefined) {
-    token.value = value;
+    draft.$value = value;
 
     if (config.skipTypeForReferences ? !isValueOnlyReferences(value) : true) {
-      token.type = parseType(variable);
+      draft.$type = parseType(variable);
     }
   }
 
-  return token;
+  return draft as FigmaToken;
 }
 
 export function parseVariables(

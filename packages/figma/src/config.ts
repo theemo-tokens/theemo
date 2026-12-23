@@ -96,7 +96,7 @@ export interface FigmaParserConfig {
    * @param node Figma Text Node
    * @returns the token value of that text node
    */
-  getValueFromText?: (node: Node<'TEXT'>) => TokenValue<'unknown'>;
+  getValueFromText?: (node: Node<'TEXT'>) => TokenValue<'string'>;
 
   //
   // variable tokens
@@ -165,7 +165,7 @@ export interface FigmaParserConfig {
    * @param token Figma Token
    * @returns the type of a token
    */
-  getTypeFromToken?: (token: FigmaToken) => TokenType;
+  getTypeFromToken?: (token: FigmaToken) => TokenType | undefined;
 
   /**
    * Add properties relevant for you to the token.

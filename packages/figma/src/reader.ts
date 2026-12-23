@@ -105,7 +105,7 @@ export default class FigmaReader {
   }
 
   private classifyToken(token: FigmaToken): FigmaToken {
-    token.type = this.getTypeFromToken(token);
+    token.$type = this.getTypeFromToken(token);
 
     // console.log(token);
 
@@ -126,14 +126,14 @@ export default class FigmaReader {
         return merge(prev, actual);
       }, {});
 
-    const transformed: Token = {
+    const transformed = {
       name: token.name,
-      description: token.description,
-      type: token.type,
-      value: token.value,
+      $description: token.$description,
+      $type: token.$type,
+      $value: token.$value,
       ...pluginProperties,
       ...this.getPropertiesForToken(token)
-    };
+    } as Token;
 
     this.transformed.set(token.name, transformed);
 
