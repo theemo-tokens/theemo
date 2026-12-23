@@ -86,15 +86,15 @@ export default defineConfig({
         if (['sizing.base'].includes(token.name)) {
           return {
             ...token,
-            value: `${token.value}em`,
-            type: 'dimension'
+            $value: { value: Number(token.$value), unit: 'em' },
+            $type: 'dimension'
           };
         }
 
-        if (token.type === 'number') {
+        if (token.$type === 'number') {
           return {
             ...token,
-            value: fixNumberValue(token.value)
+            $value: fixNumberValue(token.$value)
           };
         }
 
