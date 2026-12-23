@@ -178,6 +178,14 @@ export default withMermaid(defineConfig({
             { text: 'Overview', link: '/sync/style-dictionary/overview' },
             { text: 'Writer', link: '/sync/style-dictionary/writer' }
           ]
+        },
+        {
+          text: 'DTCG',
+          items: [
+            { text: 'Overview', link: '/sync/dtcg/overview' },
+            { text: 'Reader', link: '/sync/dtcg/reader' },
+            { text: 'Writer', link: '/sync/dtcg/writer' }
+          ]
         }
       ],
       '/theming': [

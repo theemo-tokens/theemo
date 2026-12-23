@@ -5,6 +5,7 @@ export default defineConfig({
     projects: [
       'packages/figma',
       'packages/tokens',
+      'packages/dtcg',
       'packages/style-dictionary',
       'packages/theme'
     ],

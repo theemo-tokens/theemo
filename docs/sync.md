@@ -22,7 +22,8 @@ tool](https://www.designtokens.org/glossary/#design-token-translation-tool):
 ```mermaid
 flowchart LR
 
-    Figma --> Sync --> StyleDictionary["Style Dictionary"]
+    Figma --> Sync --> DTCG["DTCG"]
+    Sync --> StyleDictionary["Style Dictionary"]
 ```
 
 ## Architecture
@@ -55,9 +56,12 @@ flowchart LR
 - [Writer](./sync/writer.md) - Writes them to disc according to your generated
   knowledge in the format of your preferred token translation tool
 
-Theemo has support for a [Figma Reader](./sync/figma/reader.md) and [Style
-Dictionary Writer](./sync/style-dictionary/writer.md) but thanks to its
-pluggable architecture, you can [write your own
+Theemo has support for a [Figma Reader](./sync/figma/reader.md), and for writing
+tokens as [DTCG files](./sync/dtcg/writer.md) (the
+[Design Tokens Format Module](https://www.designtokens.org/tr/2025.10/)) or for a
+[Style Dictionary Writer](./sync/style-dictionary/writer.md). There is also a
+[DTCG Reader](./sync/dtcg/reader.md). Thanks to its pluggable architecture, you
+can [write your own
 reader](./sync/reader.md#write-your-own-reader-plugin) or [write your own
 writer](./sync/writer.md#write-your-own-writer-plugin) plugins.
 

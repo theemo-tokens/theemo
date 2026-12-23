@@ -108,6 +108,7 @@ catalogs:
     "iconify-icon": ^3.0.5
     "unplugin-icons": ^24.0.0
   lib:
+    "@terrazzo/parser": ^2.11.0
     "colord": ^2.9.3
     "commander": ^15.0.0
     "cosmiconfig": ^10.0.0
