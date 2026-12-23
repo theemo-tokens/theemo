@@ -1,6 +1,8 @@
 import { colord } from 'colord';
 
-import type { ColorTransform, ColorValue, ComputedValue } from '../token-types';
+import type { ComputedValue } from '../constraints';
+import type { ColorTransform } from '../transforms';
+import type { ColorValue } from '../values';
 
 function applyColorTransforms(value: string, transforms: ColorTransform): string {
   let color = colord(value);

@@ -1,4 +1,5 @@
-import type { ConstrainedValue, TokenType, TokenValue } from '../token-types';
+import type { ConstrainedValue } from '../constraints';
+import type { TokenValue, TokenType } from '../token';
 
 /**
  * Checks whether this token value has constraints
@@ -13,8 +14,8 @@ export function isConstrainedValue<T extends TokenType>(
   return (
     // check for an object
     (typeof value === 'object' &&
-      (Object.hasOwn(value as object, 'features') || Object.hasOwn(value as object, 'scope'))) ||
+      (Object.hasOwn(value, 'features') || Object.hasOwn(value, 'scope'))) ||
     // or the array
-    (Array.isArray(value) && value.every((element) => isConstrainedValue(element)))
+    (Array.isArray(value) && value.every((element) => isConstrainedValue(element as TokenValue<T>)))
   );
 }

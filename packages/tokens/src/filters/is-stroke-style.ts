@@ -1,4 +1,4 @@
-import type { Token } from '..';
+import type { Token } from '../token';
 
 /**
  * Checks whether the token is a stroke style
@@ -7,5 +7,5 @@ import type { Token } from '..';
  * @returns `true` if the token is a stroke style or `false` if not
  */
 export function isStrokeStyle(token: Token): boolean {
-  return token.type === 'strokeStyle';
+  return token.$type === 'strokeStyle';
 }

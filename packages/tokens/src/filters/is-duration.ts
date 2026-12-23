@@ -1,4 +1,4 @@
-import type { Token } from '..';
+import type { Token } from '../token';
 
 /**
  * Checks whether the token is a duration
@@ -7,5 +7,5 @@ import type { Token } from '..';
  * @returns `true` if the token is a duration or `false` if not
  */
 export function isDuration(token: Token): boolean {
-  return token.type === 'duration';
+  return token.$type === 'duration';
 }

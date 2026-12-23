@@ -1,4 +1,4 @@
-import type { Token } from '..';
+import type { Token } from '../token';
 
 /**
  * Checks whether the token is a font family
@@ -7,5 +7,5 @@ import type { Token } from '..';
  * @returns `true` if the token is a font family or `false` it not
  */
 export function isFontFamily(token: Token): boolean {
-  return token.type === 'fontFamily';
+  return token.$type === 'fontFamily';
 }

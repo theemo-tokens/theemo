@@ -1,4 +1,5 @@
-import type { ComputedValue, TokenType, TokenValue } from '../token-types';
+import type { ComputedValue } from '../constraints';
+import type { TokenValue, TokenType } from '../token';
 
 /**
  * Checks wether the token value is computed
@@ -12,8 +13,8 @@ export function isComputedValue<T extends TokenType>(
 ): value is ComputedValue<T> {
   return (
     // check for an object
-    (typeof value === 'object' && Object.hasOwn(value as object, 'transforms')) ||
+    (typeof value === 'object' && Object.hasOwn(value, 'transforms')) ||
     // or the array
-    (Array.isArray(value) && value.every((element) => isComputedValue(element)))
+    (Array.isArray(value) && value.every((element) => isComputedValue(element as TokenValue<T>)))
   );
 }

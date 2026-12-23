@@ -1,4 +1,4 @@
-import type { Token } from '..';
+import type { Token } from '../token';
 
 /**
  * Checks whether the token is a gradient
@@ -7,5 +7,5 @@ import type { Token } from '..';
  * @returns `true` if the token is a gradient or `false` if not
  */
 export function isGradient(token: Token): boolean {
-  return token.type === 'gradient';
+  return token.$type === 'gradient';
 }

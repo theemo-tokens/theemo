@@ -1,4 +1,4 @@
-import type { Token } from '..';
+import type { Token } from '../token';
 
 /**
  * Checks whether the token is a transition
@@ -7,5 +7,5 @@ import type { Token } from '..';
  * @returns `true` if the token is a transition or `false` if not
  */
 export function isTransition(token: Token): boolean {
-  return token.type === 'transition';
+  return token.$type === 'transition';
 }

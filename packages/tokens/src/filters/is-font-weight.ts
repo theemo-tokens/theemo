@@ -1,4 +1,4 @@
-import type { Token } from '..';
+import type { Token } from '../token';
 
 /**
  * Checks whether the token is a font weight
@@ -7,5 +7,5 @@ import type { Token } from '..';
  * @returns `true` if the token is a font weight or `false` if not
  */
 export function isFontWeight(token: Token): boolean {
-  return token.type === 'fontWeight';
+  return token.$type === 'fontWeight';
 }
