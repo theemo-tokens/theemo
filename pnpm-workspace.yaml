@@ -31,7 +31,7 @@ catalogs:
     "@babel/plugin-transform-typescript": ^8.1.7
     "@babel/runtime": ^8.1.7
     "@rollup/plugin-babel": ^7.2.0
-    "@tsconfig/node24": ^24.0.6
+    "@tsconfig/node26": ^26.0.0
     "babel-plugin-ember-template-compilation": ^4.0.2
     "decorator-transforms": ^2.4.0
     "publint": ^0.3.25
