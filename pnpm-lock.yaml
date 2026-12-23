@@ -325,8 +325,8 @@ catalogs:
       specifier: ^18.0.0
       version: 18.0.10
     figma-api:
-      specifier: ^1.11.0
-      version: 1.12.0
+      specifier: ^2.0.0
+      version: 2.4.0
     lightningcss:
       specifier: ^1.29.3
       version: 1.33.0
@@ -573,13 +573,13 @@ importers:
         version: 8.4.5(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
       vitepress:
         specifier: catalog:workshop
-        version: 1.6.4(@algolia/client-search@5.68.0)(@types/node@26.6.12)(change-case@5.4.4)(lightningcss@1.33.0)(postcss@8.5.35)(search-insights@2.17.3)(terser@5.51.4)(typescript@6.0.3)
+        version: 1.6.4(@algolia/client-search@5.68.0)(@types/node@26.6.12)(axios@1.22.0(debug@4.4.3(supports-color@11.0.0))(supports-color@11.0.0))(change-case@5.4.4)(lightningcss@1.33.0)(postcss@8.5.35)(search-insights@2.17.3)(terser@5.51.4)(typescript@6.0.3)
       vitepress-plugin-group-icons:
         specifier: catalog:workshop
         version: 1.8.2(vite@8.4.5(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
       vitepress-plugin-mermaid:
         specifier: catalog:workshop
-        version: 2.0.17(mermaid@12.4.1)(vitepress@1.6.4(@algolia/client-search@5.68.0)(@types/node@26.6.12)(change-case@5.4.4)(lightningcss@1.33.0)(postcss@8.5.35)(search-insights@2.17.3)(terser@5.51.4)(typescript@6.0.3))
+        version: 2.0.17(mermaid@12.4.1)(vitepress@1.6.4(@algolia/client-search@5.68.0)(@types/node@26.6.12)(axios@1.22.0(debug@4.4.3(supports-color@11.0.0))(supports-color@11.0.0))(change-case@5.4.4)(lightningcss@1.33.0)(postcss@8.5.35)(search-insights@2.17.3)(terser@5.51.4)(typescript@6.0.3))
       vitest:
         specifier: catalog:test
         version: 5.1.2(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/coverage-istanbul@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@25.0.1(supports-color@11.0.0))(vite@8.4.5(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
@@ -937,7 +937,7 @@ importers:
         version: 2.14.1
       figma-api:
         specifier: catalog:lib
-        version: 1.12.0(debug@4.4.3(supports-color@11.0.0))
+        version: 2.4.0(debug@4.4.3(supports-color@11.0.0))(supports-color@11.0.0)
       lodash.isempty:
         specifier: catalog:lib
         version: 4.4.0
@@ -2966,6 +2966,9 @@ packages:
   '@eslint/plugin-kit@0.7.3':
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
+
+  '@figma/rest-api-spec@0.47.0':
+    resolution: {integrity: sha512-gU1Z8kF+cXyMREA+0mHVkKF4d6641zsDR7rLxJXIxa4r60SJzrK+etSrumiSWmyoYe/xkkCgTmm7lk0R/KzKDg==}
 
   '@floating-ui/core@1.8.1':
     resolution: {integrity: sha512-ICELHXRERaMRzWhB8/3NbOyS+2C/bCmb1xblaZnXoI8Uv5L1vRLtw7ZHKKWC3OXstsWfBxQQRYFWnJbE4pR1lA==}
@@ -5068,6 +5071,10 @@ packages:
     engines: {node: '>=0.4.0'}
     hasBin: true
 
+  agent-base@6.0.2:
+    resolution: {integrity: sha512-RZNwNclF7+MS/8bDg70amg32dyeZGZxiDuQmZxKLAlQjr3jGyLx+4Kkk58UO7D2QdgFIQCovuSuZESne6RG6XQ==}
+    engines: {node: '>= 6.0.0'}
+
   agent-base@7.1.4:
     resolution: {integrity: sha512-MnA+YT8fwfJPgBx3m60MNqakm30XOkyIoH1y6huTQvC0PwZG7ki8NacLBcrPbNoo8vEZy7Jpuk7+jMO+CUovTQ==}
     engines: {node: '>= 14'}
@@ -5220,8 +5227,8 @@ packages:
     resolution: {integrity: sha512-wvUjBtSGN7+7SjNpq/9M2Tg350UZD3q62IFZLbRAR1bSMlCo1ZaeW+BJ+D090e4hIIZLBcTDWe4Mh4jvUDajzQ==}
     engines: {node: '>= 0.4'}
 
-  axios@0.27.2:
-    resolution: {integrity: sha512-t+yRIyySRTp/wua5xEr+z1q60QmLq8ABsS5O9Me1AsE5dfKqgnCFzwiCZZ/cGNd1lq4/7akDWMxdhVlucjmnOQ==}
+  axios@1.22.0:
+    resolution: {integrity: sha512-lVasoE0YvI6ep7jo1dAsukB7lV6VO7uqQZv03ylIc4g7Y2Vamnl0Fim+EBPgp24gUPgqbDXRAMvynAW4KK119g==}
 
   axobject-query@4.1.0:
     resolution: {integrity: sha512-qIj0G9wZbMGNLjLmg1PT6v2mE9AH2zlnADJD/2tC6E00hgmhUOfEB6greHPAfLRSufHqROIUTkw6E+M3lH0PTQ==}
@@ -6550,8 +6557,8 @@ packages:
   fflate@0.8.4:
     resolution: {integrity: sha512-31zLjOeUJqsPvFbeH42HtJbWsD1yuoqmx8qkBr34rC7FbWbN8R8wdFydoXLcT2zM+LjOdXZxUQ6e7lcub5vuoQ==}
 
-  figma-api@1.12.0:
-    resolution: {integrity: sha512-iRxy967LXJpkZUawXbxU2GVRVRZ1m5y7ZdBTxC2RcyUJc5fcUrrV4TqIQiFFaepLNF7jUmCZ7wnb8WjXVIiEDA==}
+  figma-api@2.4.0:
+    resolution: {integrity: sha512-j2mbjL3naygLCUvkNhRoV0amaSpbJ7FTdOntpRAZ2rRyqk4wIC7y7F+h7fikZKU+pdR/I0CLQiQOYfrNdwds6g==}
 
   figures@6.1.0:
     resolution: {integrity: sha512-d+l3qxjSesT4V7v2fh+QnmFnUWv9lSpjarhShNTgBOfA0ttejbQUAlHLitbjkoRiDulW0OPoQPYIGhIC8ohejg==}
@@ -6931,6 +6938,10 @@ packages:
   http-proxy-agent@7.0.2:
     resolution: {integrity: sha512-T1gkAiYYDWYx3V5Bmyu7HcfcvL7mUrTWiM6yOfa3PIphViJ/gFPbvidQ+veqSOHci/PxBcDabeUNCzpOODJZig==}
     engines: {node: '>= 14'}
+
+  https-proxy-agent@5.0.1:
+    resolution: {integrity: sha512-dFcAjpTQFgoLMzC2VwU+C/CbS7uRL0lWmxDITmqm7C+7F0Odmj6s9l6alZc6AELXhrnggM2CeWSXHGOdX2YtwA==}
+    engines: {node: '>= 6'}
 
   https-proxy-agent@7.0.6:
     resolution: {integrity: sha512-vK9P5/iUfdl95AI+JVyUuIcVtd4ofvtrOr3HNtM2yxC9bnMbEdp3x01OhQNnjb8IJYi38VlTE3mBXwcfvywuSw==}
@@ -11847,6 +11858,8 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
+  '@figma/rest-api-spec@0.47.0': {}
+
   '@floating-ui/core@1.8.1':
     dependencies:
       '@floating-ui/utils': 0.2.13
@@ -13800,12 +13813,13 @@ snapshots:
     transitivePeerDependencies:
       - typescript
 
-  '@vueuse/integrations@12.8.2(change-case@5.4.4)(focus-trap@7.8.0)(typescript@6.0.3)':
+  '@vueuse/integrations@12.8.2(axios@1.22.0(debug@4.4.3(supports-color@11.0.0))(supports-color@11.0.0))(change-case@5.4.4)(focus-trap@7.8.0)(typescript@6.0.3)':
     dependencies:
       '@vueuse/core': 12.8.2(typescript@6.0.3)
       '@vueuse/shared': 12.8.2(typescript@6.0.3)
       vue: 3.5.48(typescript@6.0.3)
     optionalDependencies:
+      axios: 1.22.0(debug@4.4.3(supports-color@11.0.0))(supports-color@11.0.0)
       change-case: 5.4.4
       focus-trap: 7.8.0
     transitivePeerDependencies:
@@ -13906,6 +13920,12 @@ snapshots:
       acorn: 8.19.2
 
   acorn@8.19.2: {}
+
+  agent-base@6.0.2(supports-color@11.0.0):
+    dependencies:
+      debug: 4.4.3(supports-color@11.0.0)
+    transitivePeerDependencies:
+      - supports-color
 
   agent-base@7.1.4: {}
 
@@ -14081,12 +14101,14 @@ snapshots:
     dependencies:
       possible-typed-array-names: 1.1.0
 
-  axios@0.27.2(debug@4.4.3(supports-color@11.0.0)):
+  axios@1.22.0(debug@4.4.3(supports-color@11.0.0))(supports-color@11.0.0):
     dependencies:
       follow-redirects: 1.16.3(debug@4.4.3(supports-color@11.0.0))
       form-data: 4.0.7
+      https-proxy-agent: 5.0.1(supports-color@11.0.0)
     transitivePeerDependencies:
       - debug
+      - supports-color
 
   axobject-query@4.1.0: {}
 
@@ -15686,12 +15708,13 @@ snapshots:
 
   fflate@0.8.4: {}
 
-  figma-api@1.12.0(debug@4.4.3(supports-color@11.0.0)):
+  figma-api@2.4.0(debug@4.4.3(supports-color@11.0.0))(supports-color@11.0.0):
     dependencies:
-      '@types/node': 22.20.8
-      axios: 0.27.2(debug@4.4.3(supports-color@11.0.0))
+      '@figma/rest-api-spec': 0.47.0
+      axios: 1.22.0(debug@4.4.3(supports-color@11.0.0))(supports-color@11.0.0)
     transitivePeerDependencies:
       - debug
+      - supports-color
 
   figures@6.1.0:
     dependencies:
@@ -16122,6 +16145,13 @@ snapshots:
   http-proxy-agent@7.0.2(supports-color@11.0.0):
     dependencies:
       agent-base: 7.1.4
+      debug: 4.4.3(supports-color@11.0.0)
+    transitivePeerDependencies:
+      - supports-color
+
+  https-proxy-agent@5.0.1(supports-color@11.0.0):
+    dependencies:
+      agent-base: 6.0.2(supports-color@11.0.0)
       debug: 4.4.3(supports-color@11.0.0)
     transitivePeerDependencies:
       - supports-color
@@ -18915,14 +18945,14 @@ snapshots:
     optionalDependencies:
       vite: 8.4.5(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
 
-  vitepress-plugin-mermaid@2.0.17(mermaid@12.4.1)(vitepress@1.6.4(@algolia/client-search@5.68.0)(@types/node@26.6.12)(change-case@5.4.4)(lightningcss@1.33.0)(postcss@8.5.35)(search-insights@2.17.3)(terser@5.51.4)(typescript@6.0.3)):
+  vitepress-plugin-mermaid@2.0.17(mermaid@12.4.1)(vitepress@1.6.4(@algolia/client-search@5.68.0)(@types/node@26.6.12)(axios@1.22.0(debug@4.4.3(supports-color@11.0.0))(supports-color@11.0.0))(change-case@5.4.4)(lightningcss@1.33.0)(postcss@8.5.35)(search-insights@2.17.3)(terser@5.51.4)(typescript@6.0.3)):
     dependencies:
       mermaid: 12.4.1
-      vitepress: 1.6.4(@algolia/client-search@5.68.0)(@types/node@26.6.12)(change-case@5.4.4)(lightningcss@1.33.0)(postcss@8.5.35)(search-insights@2.17.3)(terser@5.51.4)(typescript@6.0.3)
+      vitepress: 1.6.4(@algolia/client-search@5.68.0)(@types/node@26.6.12)(axios@1.22.0(debug@4.4.3(supports-color@11.0.0))(supports-color@11.0.0))(change-case@5.4.4)(lightningcss@1.33.0)(postcss@8.5.35)(search-insights@2.17.3)(terser@5.51.4)(typescript@6.0.3)
     optionalDependencies:
       '@mermaid-js/mermaid-mindmap': 9.3.0
 
-  vitepress@1.6.4(@algolia/client-search@5.68.0)(@types/node@26.6.12)(change-case@5.4.4)(lightningcss@1.33.0)(postcss@8.5.35)(search-insights@2.17.3)(terser@5.51.4)(typescript@6.0.3):
+  vitepress@1.6.4(@algolia/client-search@5.68.0)(@types/node@26.6.12)(axios@1.22.0(debug@4.4.3(supports-color@11.0.0))(supports-color@11.0.0))(change-case@5.4.4)(lightningcss@1.33.0)(postcss@8.5.35)(search-insights@2.17.3)(terser@5.51.4)(typescript@6.0.3):
     dependencies:
       '@docsearch/css': 3.8.2
       '@docsearch/js': 3.8.2(@algolia/client-search@5.68.0)(search-insights@2.17.3)
@@ -18935,7 +18965,7 @@ snapshots:
       '@vue/devtools-api': 7.7.10
       '@vue/shared': 3.5.48
       '@vueuse/core': 12.8.2(typescript@6.0.3)
-      '@vueuse/integrations': 12.8.2(change-case@5.4.4)(focus-trap@7.8.0)(typescript@6.0.3)
+      '@vueuse/integrations': 12.8.2(axios@1.22.0(debug@4.4.3(supports-color@11.0.0))(supports-color@11.0.0))(change-case@5.4.4)(focus-trap@7.8.0)(typescript@6.0.3)
       focus-trap: 7.8.0
       mark.js: 8.11.1
       minisearch: 7.2.0
