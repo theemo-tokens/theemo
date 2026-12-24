@@ -84,3 +84,27 @@ test('isNoCSSProperty()', () => {
     )
   ).toBeTruthy();
 });
+
+test('contextual token', () => {
+  expect(
+    isCSSProperty(
+      toTransformedToken({
+        value: [
+          {
+            value: 'black',
+            contexts: {
+              'color-scheme': 'light'
+            }
+          },
+          {
+            value: 'white',
+            contexts: {
+              'color-scheme': 'dark'
+            }
+          }
+        ],
+        type: 'color'
+      })
+    )
+  ).toBeFalsy();
+});

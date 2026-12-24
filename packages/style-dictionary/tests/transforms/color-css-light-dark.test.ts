@@ -40,3 +40,47 @@ test('transformColorLightDark()', () => {
     )
   ).toBe('');
 });
+
+test('transformColorLightDark() reads DTCG resolver contexts as well', () => {
+  expect(
+    transformColorLightDark(
+      toTransformedToken({
+        value: [
+          {
+            value: '{palette.letters.dark}',
+            contexts: {
+              'color-scheme': 'light'
+            }
+          },
+          {
+            value: '{palette.letters.light}',
+            contexts: {
+              'color-scheme': 'dark'
+            }
+          }
+        ]
+      })
+    )
+  ).toBe('light-dark({palette.letters.dark}, {palette.letters.light})');
+
+  expect(
+    transformColorLightDark(
+      toTransformedToken({
+        value: [
+          {
+            value: 'white',
+            contexts: {
+              theme: 'dark'
+            }
+          },
+          {
+            value: 'black',
+            contexts: {
+              theme: 'light'
+            }
+          }
+        ]
+      })
+    )
+  ).toBe('');
+});

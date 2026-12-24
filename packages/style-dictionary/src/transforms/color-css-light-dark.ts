@@ -1,6 +1,8 @@
 import { findConstrainedValue, isColor, isConstrainedValue } from '@theemo/tokens';
 import type { ConstrainedValue, Token, TokenType, TokenValue } from '@theemo/tokens';
 
+import { findContextValue, isContextualValue } from '../filters/context.js';
+
 import type { TransformedToken } from 'style-dictionary';
 import type { Transform } from 'style-dictionary/types';
 
@@ -9,10 +11,18 @@ function findValueByFeature(
   featureName: string,
   featureValue: string
 ): string | undefined {
+  // theemo constraints first
   const val = findConstrainedValue(value, { features: { [featureName]: featureValue } });
 
   if (val && !Array.isArray(val)) {
     return val.value as string;
+  }
+
+  // then DTCG resolver contexts, same key/value pairs, sibling field
+  const entry = findContextValue(value, { [featureName]: featureValue });
+
+  if (entry && !Array.isArray(entry)) {
+    return entry.value as string;
   }
 
   return undefined;
@@ -38,10 +48,9 @@ export function transformColorLightDark(token: TransformedToken): string {
 }
 
 function filter(token: TransformedToken) {
-  if (
-    isColor(token as Token) &&
-    isConstrainedValue(token.original.value as TokenValue<TokenType>)
-  ) {
+  const value = token.original.value as TokenValue<TokenType>;
+
+  if (isColor(token as Token) && (isConstrainedValue(value) || isContextualValue(value))) {
     const { light, dark } = getColorSchemeValues(token);
 
     return Boolean(light && dark);
