@@ -627,6 +627,9 @@ importers:
       typedoc:
         specifier: catalog:workshop
         version: 0.28.20(typescript@6.0.3)
+      typedoc-plugin-markdown:
+        specifier: catalog:workshop
+        version: 4.14.1(typedoc@0.28.20(typescript@6.0.3))
       typescript:
         specifier: catalog:build
         version: 6.0.3

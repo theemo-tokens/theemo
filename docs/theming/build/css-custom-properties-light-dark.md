@@ -7,12 +7,14 @@ be converted using the CSS `light-dark()` function.
 
 Uses (provided by [registering theemo extensions](./style-dictionary.md#register-theemo-extensions)):
 
-- [`matchesConstraints()` filter](./style-dictionary/filters.md#matchesconstraints)
+- [`matchesConstraints()`
+  filter](../../api/@theemo/style-dictionary/functions/matchesConstraints.md)
 - [`isCSSProperty()`
-  filter](./style-dictionary/filters.md#iscssproperty-isnocssproperty)
+  filter](../../api/@theemo/style-dictionary/functions/isCSSProperty.md)
 - [`isConstrainedToken()`
-  filter](./style-dictionary/filters.md#isconstrainedtoken-isnoconstrainedtoken)
-- [`color/css/light-dark` transform](./style-dictionary/transforms.md#color-css-light-dark)
+  filter](../../api/@theemo/style-dictionary/functions/isConstrainedToken.md)
+- [`color/css/light-dark`
+  transform](../../api/@theemo/style-dictionary/variables/colorCssLightDarkTransform.md)
 
 ## Input
 

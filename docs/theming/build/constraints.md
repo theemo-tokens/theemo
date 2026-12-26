@@ -1,14 +1,31 @@
 # Constraints
 
-Conversion for tokens with [constrained
-values](../../design-tokens/internals.md#constrained-values) will be explained
-here. The idea is to use a Style Dictionary platform for each constraint, which
-also means, there will be one CSS generated per such platform.
+For converting tokens with multiple values (Theemo calls them [_constrained
+values_](../../design-tokens/internals.md#constrained-values)) two practices
+have been established for Style Dictionary: Multiple files (one for each
+constraint) or single file tokens (with multiple values). The idea for multiple
+files has been adopted by DTCG spec.
 
-Uses:
+Here is a comparison:
 
-- [`isConstrainedByPlatform`
-  filter](./style-dictionary/filters.md#isconstrainedbyplatform)
+| Criteria | Multi File | Single File |
+| -------- | ---------- | ----------- |
+| Knowledge | Knowledge is with the file itself (filename?) or the resolver | Knowledge stays with the token |
+| Reading | You see all tokens for one constraint | You see all constrained values for one token |
+| Authoring | Better at changing values for one constraint | Better changing on a token-by-token basis |
+| Building | Not all conversion of token into CSS are possible (knowledge is somewhere else) | All knowledge is available, every conversion is possible |
+
+For most of the time multi vs. single file is a choice of personal flavor and
+technology can greatly assisst here (using Figma, PenPot or Token Studio).
+When it comes to token conversion into platform (eg CSS) values, the single file
+approach shows its advantage, as all the knowledge needed to transform a token
+already is present on the token. Some conversions, such as
+[`light-dark()`](./css-custom-properties-light-dark.md) are only possible when
+knowledge is at the token.
+
+Theemo extends [Style Dictionary](./style-dictionary.md) and
+[Terrazzo](./terrazzo.md) with interpreters to transfer knowledge from resolvers
+to the token itself to allow for modern, platform-native transforms.
 
 ## Input
 

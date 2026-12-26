@@ -16,11 +16,15 @@ const CSS_PROPERTY_TYPES = new Set<TokenType>(['color', 'number', 'dimension', '
  * Checks whether a token can be formatted into a CSS `@property`. Use it in
  * combination with the `css/properties` formatter.
  *
+ * Tokens with references, theemo constraints, computed values, or the
+ * modifier contexts written by the `dtcgInterpreter` preprocessor are
+ * excluded, only plain static values can become a single `@property`.
+ *
  * @example
  *
  * Usage:
  *
- * ```js
+ * ```js [config.js]
  * import StyleDictionary from 'style-dictionary';
  * import { isCSSProperty, cssPropertiesFormater } from '@theemo/style-dictionary';
  *
@@ -42,6 +46,8 @@ const CSS_PROPERTY_TYPES = new Set<TokenType>(['color', 'number', 'dimension', '
  * };
  * ```
  *
+ * @see {@link dtcgInterpreter | Why contextual values are excluded}
+ * @see {@link cssPropertiesFormater | Format: `css/properties`}
  * @param token the token in question
  * @returns `true` when the token can be formatted as `@property`, otherwise `false`
  */
@@ -65,7 +71,7 @@ export function isCSSProperty(token: TransformedToken): boolean {
  *
  * Usage:
  *
- * ```js
+ * ```js [config.js]
  * import StyleDictionary from 'style-dictionary';
  * import { isNoCSSProperty, cssPropertiesFormater } from '@theemo/style-dictionary';
  *

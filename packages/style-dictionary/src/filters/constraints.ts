@@ -11,7 +11,7 @@ import type { TransformedToken } from 'style-dictionary';
  *
  * Usage:
  *
- * ```js
+ * ```js [config.js]
  * import StyleDictionary from 'style-dictionary';
  * import { matchesConstraints } from '@theemo/style-dictionary';
  *
@@ -45,11 +45,11 @@ export function matchesConstraints(token: TransformedToken, constraints: Constra
 }
 
 /**
- * Checks whether a token has containts.
+ * Checks whether a token has constraints.
  *
  * A constrained token:
  *
- * ```json
+ * ```json [tokens.json]
  * {
  *   "$value": {
  *     "value": "#ff0088",
@@ -65,7 +65,7 @@ export function matchesConstraints(token: TransformedToken, constraints: Constra
  *
  * Usage:
  *
- * ```js
+ * ```js [config.js]
  * import StyleDictionary from 'style-dictionary';
  * import { isConstrainedToken } from '@theemo/style-dictionary';
  *
@@ -85,19 +85,20 @@ export function matchesConstraints(token: TransformedToken, constraints: Constra
  * };
  * ```
  *
+ * @see {@link "@theemo/tokens".isConstrainedValue}
  * @param token the token in question
- * @returns @returns `true` when the token has constraints, otherwise `false`
+ * @returns `true` when the token has constraints, otherwise `false`
  */
 export function isConstrainedToken(token: TransformedToken): boolean {
   return isConstrainedValue(token.value as TokenValue<TokenType>);
 }
 
 /**
- * Checks whether a token has NO containts.
+ * Checks whether a token has NO constraints.
  *
  * A constrained token:
  *
- * ```json
+ * ```json [tokens.json]
  * {
  *   "$value": {
  *     "value": "#ff0088",
@@ -113,7 +114,7 @@ export function isConstrainedToken(token: TransformedToken): boolean {
  *
  * Usage:
  *
- * ```js
+ * ```js [config.js]
  * import StyleDictionary from 'style-dictionary';
  * import { isNoConstrainedToken } from '@theemo/style-dictionary';
  *
@@ -150,7 +151,7 @@ export function isNoConstrainedToken(token: TransformedToken): boolean {
  *
  * Usage:
  *
- * ```js
+ * ```js [config.js]
  * import StyleDictionary from 'style-dictionary';
  * import { isConstrainedByPlatform } from '@theemo/style-dictionary';
  *
@@ -175,7 +176,7 @@ export function isNoConstrainedToken(token: TransformedToken): boolean {
  * };
  * ```
  *
- * @see attributeConstraintsTransform
+ * @see {@link attributeConstraintsTransform | Transform: `attribute/constraints`}
  * @param token the token in question
  * @returns `true` when the token matches platform constraints, otherwise `false`
  */

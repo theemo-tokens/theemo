@@ -24,11 +24,15 @@ function copyDollarField(object: Record<string, PreprocessedTokens | DesignToken
  * For ecosystem compatibility, the `theemo/token` preprocessor copies all
  * fields starting with `$` to a non-`$` field.
  *
+ * It is registered by {@link registerTheemo | registerTheemo()} and required
+ * by the contextual hooks (`value/resolve-context`, `color/css/light-dark`),
+ * they read `token.value`.
+ *
  * @example
  *
  * Usage:
  *
- * ```js
+ * ```js [config.js]
  * import StyleDictionary from 'style-dictionary';
  * import { theemoTokenPreprocessor } from '@theemo/style-dictionary';
  *
@@ -39,6 +43,9 @@ function copyDollarField(object: Record<string, PreprocessedTokens | DesignToken
  *   preprocessors: ['theemo/token']
  * };
  * ```
+ *
+ * @see {@link registerTheemo | `registerTheemo()`}
+ * @see {@link https://styledictionary.com/reference/hooks/preprocessors/ | Style Dictionary: Preprocessor}
  */
 export const theemoTokenPreprocessor: Preprocessor = {
   name: 'theemo/token',

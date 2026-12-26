@@ -4,10 +4,9 @@ export { styleDictionaryWriter } from './tool';
 
 // dtcg
 export { dtcgInterpreter, dtcgParser, dtcgResolver } from './dtcg';
-export type { DtcgResolverDocument } from './dtcg';
 
 // style dictionary
-export { registerTheemo } from './extend';
+export { registerTheemo, theemoTransformGroup } from './extend';
 
 // filters
 export { isComputedToken, isNoComputedToken } from './filters/computed';
@@ -26,7 +25,6 @@ export {
   isNoContextualToken,
   matchesContexts
 } from './filters/context';
-export type { Contexts } from './filters/context';
 export { isNoReferenceToken, isReferenceToken } from './filters/reference';
 
 // formatters

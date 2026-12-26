@@ -9,7 +9,7 @@ import type { TransformedToken } from 'style-dictionary';
  *
  * Usage:
  *
- * ```js
+ * ```js [config.js]
  * import StyleDictionary from 'style-dictionary';
  * import { isReferenceToken } from '@theemo/style-dictionary';
  *
@@ -43,7 +43,7 @@ export function isReferenceToken(token: TransformedToken): boolean {
  *
  * Usage:
  *
- * ```js
+ * ```js [config.js]
  * import StyleDictionary from 'style-dictionary';
  * import { isNoReferenceToken } from '@theemo/style-dictionary';
  *

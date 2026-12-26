@@ -6,7 +6,7 @@ generating CSS color transform functions.
 Uses (provided by [registering theemo extensions](./style-dictionary.md#register-theemo-extensions)):
 
 - [`color/transforms`
-  transform](./style-dictionary/transforms.md#color-transforms)
+  transform](../../api/@theemo/style-dictionary/variables/colorTransform.md)
 
 ::: warning
 
@@ -128,7 +128,7 @@ references.
 
 In addition to the config used at [CSS custom properties & CSS `light-dark()`] token
 conversions, this will add the `useCSSColorTransform` flag to tell the
-[`color/transforms`](./style-dictionary/transforms.md#color-transforms) to output using CSS color functions.
+[`color/transforms`](../../api/@theemo/style-dictionary/variables/colorTransform.md) to output using CSS color functions.
 
 ```js [config.js] {24} twoslash
 import StyleDictionary from 'style-dictionary';

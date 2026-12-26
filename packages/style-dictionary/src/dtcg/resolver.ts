@@ -3,24 +3,54 @@ import path from 'node:path';
 
 import { CONTEXT_FILE, RESOLVER_FILE } from './parser.js';
 
+/**
+ * A single source step of a resolver document, the polyfill supports file
+ * references only, no inline token objects.
+ *
+ * @see {@link dtcgResolver | Reads these documents}
+ */
 export interface DtcgResolverSource {
+  /** JSON pointer into the document (`#/sets/*`, `#/modifiers/*`) or a path to a `*.tokens.json` file */
   $ref?: string;
 }
 
+/**
+ * A named group of token files applied together, resolved in `sources` order.
+ */
 export interface DtcgResolverSet {
+  /** token files making up the set, later ones win */
   sources?: DtcgResolverSource[];
 }
 
+/**
+ * A modifier with one or more named contexts, each pointing at its own token
+ * files. Contexts vary the same tokens, they are not layered like sets.
+ *
+ * @see [Resolver module modifiers](https://www.designtokens.org/tr/2025.10/resolver/#modifiers)
+ */
 export interface DtcgResolverModifier {
+  /** context name to token files, must live at `modifiers/<modifier>/<context>.tokens.json` */
   contexts?: Record<string, DtcgResolverSource[] | undefined>;
+  /** context applied when an output declares none, defaults to the first one */
   default?: string;
 }
 
+/**
+ * Shape of a `*.resolver.json` DTCG Resolver Module document.
+ *
+ * @see {@link dtcgResolver | Reads this document and lists the token files}
+ * @see {@link dtcgInterpreter | Folds the modifier contexts into token values}
+ */
 export interface DtcgResolverDocument {
+  /** human readable name of the resolved theme */
   name?: string;
+  /** document version, not interpreted by the polyfill */
   version?: string;
+  /** named sets, each a group of token files applied together */
   sets?: Record<string, DtcgResolverSet>;
+  /** named modifiers, each varying tokens across its contexts */
   modifiers?: Record<string, DtcgResolverModifier>;
+  /** steps (`#/sets/*` or `#/modifiers/*`) applied in order, later ones win */
   resolutionOrder?: DtcgResolverSource[];
 }
 
@@ -38,7 +68,7 @@ const STEP_REF = /^#\/(sets|modifiers)\/(.+)$/u;
  *
  * @example
  *
- * ```js
+ * ```js [config.js]
  * export default {
  *   source: dtcgResolver('dtcg/super-theemo.resolver.json'),
  *   parsers: ['theemo/dtcg/resolver'],
@@ -46,6 +76,8 @@ const STEP_REF = /^#\/(sets|modifiers)\/(.+)$/u;
  * };
  * ```
  *
+ * @see {@link dtcgParser | Routes these files away from the token tree}
+ * @see {@link dtcgInterpreter | Folds the modifier contexts into token values}
  * @param resolverFile path to a `*.resolver.json` document
  * @returns file paths to use as Style Dictionary `source`
  */

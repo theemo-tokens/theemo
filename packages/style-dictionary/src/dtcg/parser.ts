@@ -26,7 +26,8 @@ const readTree = (contents: string): Record<string, unknown> => {
  * `theemo/dtcg/interpreter` preprocessor picks them up and folds the context
  * values into contextual token values.
  *
- * @see dtcgResolver
+ * @see {@link dtcgResolver | Lists the files this parser receives}
+ * @see {@link https://styledictionary.com/reference/hooks/parsers/ | Style Dictionary: Parsers}
  */
 export const dtcgParser: Parser = {
   name: 'theemo/dtcg/resolver',

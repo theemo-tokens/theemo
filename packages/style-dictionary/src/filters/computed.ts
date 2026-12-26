@@ -8,7 +8,7 @@ import type { TransformedToken } from 'style-dictionary';
  *
  * A computed token:
  *
- * ```json
+ * ```json [tokens.json]
  * {
  *   "$value": {
  *     "value": "#ee00aa",
@@ -24,7 +24,7 @@ import type { TransformedToken } from 'style-dictionary';
  *
  * Usage:
  *
- * ```js
+ * ```js [config.js]
  * import StyleDictionary from 'style-dictionary';
  * import { isComputedToken } from '@theemo/style-dictionary';
  *
@@ -56,7 +56,7 @@ export function isComputedToken(token: TransformedToken): boolean {
  *
  * A computed token:
  *
- * ```json
+ * ```json [tokens.json]
  * {
  *   "$value": {
  *     "value": "#ee00aa",
@@ -72,7 +72,7 @@ export function isComputedToken(token: TransformedToken): boolean {
  *
  * Usage:
  *
- * ```js
+ * ```js [config.js]
  * import StyleDictionary from 'style-dictionary';
  * import { isNoComputedToken } from '@theemo/style-dictionary';
  *

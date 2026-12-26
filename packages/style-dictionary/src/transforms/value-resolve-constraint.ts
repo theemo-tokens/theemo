@@ -40,7 +40,7 @@ export function resolveValueConstraint(
  *
  * Usage:
  *
- * ```js
+ * ```js [config.js]
  * import StyleDictionary from 'style-dictionary';
  * import { valueResolveConstraintTransform } from '@theemo/style-dictionary';
  *
@@ -65,7 +65,7 @@ export function resolveValueConstraint(
  *
  * Turning this:
  *
- * ```json
+ * ```json [token]
  * {
  *   "$value": [
  *     {
@@ -87,12 +87,16 @@ export function resolveValueConstraint(
  *
  * Into:
  *
- * ```json
+ * ```json [resolved]
  * {
  *   "$value": "#12544a",
  *   "$type": "color"
  * }
  * ```
+ *
+ * @see {@link registerTheemo | `registerTheemo()`}
+ * @see {@link theemoTransformGroup | `transformGroup: theemo` }
+ * @see {@link https://styledictionary.com/reference/hooks/transforms/ | Style Dictionary: Transforms}
  */
 export const valueResolveConstraintTransform: Transform = {
   name: 'value/resolve-constraint',

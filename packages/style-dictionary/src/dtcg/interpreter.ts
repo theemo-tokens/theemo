@@ -114,7 +114,8 @@ function findToken(
 }
 
 /**
- * Preprocessor hook registered as `theemo/dtcg/interpreter`.
+ * Preprocessor hook registered as `theemo/dtcg/interpreter`, this is the
+ * source of every contextual value in this package.
  *
  * Turns the namespaced modifier contexts of `theemo/dtcg/resolver` into
  * contextual values on the base tokens: `$value` becomes an array of
@@ -129,6 +130,24 @@ function findToken(
  * stay intact within the entries. Style Dictionary resolves references deep
  * inside token properties at transform time, so the entries must be complete
  * before that stage, this is why interpretation happens in a preprocessor.
+ *
+ * @example
+ *
+ * Wired up in your style dictionary config:
+ *
+ * ```js [config.js]
+ * import { dtcgResolver } from '@theemo/style-dictionary';
+ *
+ * export default {
+ *   source: dtcgResolver('dtcg/super-theemo.resolver.json'),
+ *   parsers: ['theemo/dtcg/resolver'],
+ *   preprocessors: ['theemo/dtcg/interpreter', 'theemo/token']
+ * };
+ * ```
+ *
+ * @see {@link dtcgResolver | Reads the resolver document and lists the files}
+ * @see {@link dtcgParser | Routes those files into this preprocessor}
+ * @see {@link https://styledictionary.com/reference/hooks/preprocessors/ | Style Dictionary: Preprocessor}
  */
 export const dtcgInterpreter: Preprocessor = {
   name: 'theemo/dtcg/interpreter',

@@ -42,11 +42,9 @@ export function transformColor(token: TransformedToken, config: PlatformConfig =
  * Apply color transformations. Either during build time - or - at runtime using
  * CSS color functions.
  *
- * @example
- *
  * Usage:
  *
- * ```js
+ * ```js [config.js]
  * import StyleDictionary from 'style-dictionary';
  * import { colorTransform } from '@theemo/style-dictionary';
  *
@@ -71,7 +69,7 @@ export function transformColor(token: TransformedToken, config: PlatformConfig =
  *
  * Computing this formula:
  *
- * ```json
+ * ```json [token]
  * {
  *   "$value": {
  *     "value": "#f00",
@@ -96,12 +94,16 @@ export function transformColor(token: TransformedToken, config: PlatformConfig =
  *
  * When using `useCSSColorTransform` the output looks like this:
  *
- * ```json
+ * ```json [token]
  * {
  *   "$value": "hsl(from red calc(h + 180) s l)",
  *   "$type": "color"
  * }
  * ```
+ *
+ * @see {@link registerTheemo | `registerTheemo()`}
+ * @see {@link theemoTransformGroup | `transformGroup: theemo` }
+ * @see {@link https://styledictionary.com/reference/hooks/transforms/ | Style Dictionary: Transforms}
  */
 export const colorTransform: Transform = {
   name: 'color/transforms',

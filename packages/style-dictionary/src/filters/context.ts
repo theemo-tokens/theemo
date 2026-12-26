@@ -8,18 +8,31 @@ import type { TransformedToken } from 'style-dictionary';
  */
 export type Contexts = Record<string, string | string[]>;
 
-interface ContextualEntry {
+/**
+ * A contextual value entry as written by the `dtcgInterpreter` preprocessor:
+ * a raw value with the modifier contexts it belongs to, plus optional color
+ * transforms.
+ *
+ * @see {@link dtcgInterpreter | `theemo/dtcg/interpreter` - Interpreting tokens with contexts}
+ * @see {@link findContextValue}
+ */
+export interface ContextualEntry {
+  /** the value authored for these contexts, references may still be pending */
+  value?: unknown;
+  /** color transforms applied to the value, keyed by name */
+  transforms?: Record<string, number>;
+  /** modifier name to context name, tags the entry for filtering */
   contexts?: Record<string, string>;
 }
 
 /**
  * Checks whether a token value carries modifier contexts.
  *
- * A contextual value is an entry (or array of entries) tagged with the
- * `contexts` object the `theemo/dtcg/interpreter` preprocessor writes from the
- * resolver document's modifiers:
+ * Contextual values are produced by the `dtcgInterpreter` preprocessor, it
+ * turns the modifier contexts of a DTCG resolver document into entries (or
+ * arrays of entries) tagged with a `contexts` object:
  *
- * ```json
+ * ```json [tokens.json]
  * {
  *   "$value": [
  *     {
@@ -39,6 +52,7 @@ interface ContextualEntry {
  * ```
  *
  * @see [Resolver module contexts](https://www.designtokens.org/tr/2025.10/resolver/#modifiers)
+ * @see {@link dtcgInterpreter | `theemo/dtcg/interpreter` - Interpreting tokens with contexts}
  * @param value the token value
  * @returns `true` if contexts are present or `false` if not
  */
@@ -64,8 +78,13 @@ function matchesContextsEntry(entry: ContextualEntry, contexts: Contexts): boole
 }
 
 /**
- * Checks whether a token value matches the given modifier contexts
+ * Checks whether a token value matches the given modifier contexts.
  *
+ * Works on the contextual values written by the `dtcgInterpreter`
+ * preprocessor, on a single entry or on any entry of an array.
+ *
+ * @see {@link dtcgInterpreter | `theemo/dtcg/interpreter` - Interpreting tokens with contexts}
+ * @see {@link isContextualValue | The contextual value shape}
  * @param value the token value
  * @param contexts the contexts for lookup
  * @returns `true` if any entry matches, otherwise `false`
@@ -83,8 +102,22 @@ export function matchesContextsValue(value: unknown, contexts: Contexts): boolea
 }
 
 /**
- * Finds the entry matching the provided modifier contexts
+ * Finds the entry matching the provided modifier contexts.
  *
+ * Works on the contextual values written by the `dtcgInterpreter`
+ * preprocessor, this is how the build picks the one entry for a given output.
+ *
+ * @example
+ *
+ * ```js
+ * import { findContextValue } from '@theemo/style-dictionary';
+ *
+ * const entry = findContextValue(token.value, { 'color-scheme': 'dark' });
+ * // -> { value: '#80e5d6', contexts: { 'color-scheme': 'dark' } }
+ * ```
+ *
+ * @see {@link dtcgInterpreter | `theemo/dtcg/interpreter` - Interpreting tokens with contexts}
+ * @see {@link valueResolveContextTransform | The transform resolving a token to one context}
  * @param value the token value
  * @param contexts the contexts for lookup
  * @returns the matched entry or nothing
@@ -110,10 +143,12 @@ export function findContextValue(
  * Matches the token against modifier contexts.
  *
  * Contextual sibling of `matchesConstraints`, reading the `contexts` entries
- * written by the `theemo/dtcg/interpreter` preprocessor instead of theemo
- * `features` constraints.
+ * written by the `dtcgInterpreter` preprocessor instead of theemo `features`
+ * constraints.
  *
  * @example
+ *
+ * Usage:
  *
  * ```js
  * import { matchesContexts } from '@theemo/style-dictionary';
@@ -121,6 +156,7 @@ export function findContextValue(
  * matchesContexts(token, { 'color-scheme': ['light', 'dark'] });
  * ```
  *
+ * @see {@link dtcgInterpreter | `theemo/dtcg/interpreter` - Interpreting tokens with contexts}
  * @param token the token in question
  * @param contexts the modifier contexts to check against
  * @returns `true` when the token matches, otherwise `false`
@@ -132,6 +168,55 @@ export function matchesContexts(token: TransformedToken, contexts: Contexts): bo
 /**
  * Checks whether a token has modifier contexts.
  *
+ * A contextual token, as written by the `dtcgInterpreter` preprocessor:
+ *
+ * ```json [tokens.json]
+ * {
+ *   "$value": [
+ *     {
+ *       "value": "#12544a",
+ *       "contexts": {
+ *         "color-scheme": "light"
+ *       }
+ *     },
+ *     {
+ *       "value": "#80e5d6",
+ *       "contexts": {
+ *         "color-scheme": "dark"
+ *       }
+ *     }
+ *   ],
+ *   "$type": "color"
+ * }
+ * ```
+ *
+ * :::
+ *
+ * @example
+ *
+ * Usage:
+ *
+ * ```js [config.js]
+ * import StyleDictionary from 'style-dictionary';
+ * import { isContextualToken } from '@theemo/style-dictionary';
+ *
+ * export default {
+ *   source: ['tokens/**\/*.json'],
+ *   platforms: {
+ *     css: {
+ *       files: [
+ *         {
+ *           format: 'css/variables',
+ *           destination: 'contextual-tokens.css',
+ *           filter: isContextualToken
+ *         }
+ *       ]
+ *     }
+ *   }
+ * };
+ * ```
+ *
+ * @see {@link dtcgInterpreter | `theemo/dtcg/interpreter` - Interpreting tokens with contexts}
  * @param token the token in question
  * @returns `true` when the token is contextual, otherwise `false`
  */
@@ -142,6 +227,8 @@ export function isContextualToken(token: TransformedToken): boolean {
 /**
  * Checks whether a token has NO modifier contexts.
  *
+ * @see {@link dtcgInterpreter | `theemo/dtcg/interpreter` - Interpreting tokens with contexts}
+ * @see {@link isContextualToken}
  * @param token the token in question
  * @returns `true` when the token is not contextual, otherwise `false`
  */
@@ -152,10 +239,40 @@ export function isNoContextualToken(token: TransformedToken): boolean {
 /**
  * Matches the token against the modifier contexts given for the platform.
  *
- * When `attribute/contexts` copied platform contexts to the token, this filter
- * selects the tokens varied within those contexts.
+ * When `attribute/contexts` copied the platform `contexts` declaration to the
+ * token, this filter selects the tokens varied within those contexts, as
+ * written by the `dtcgInterpreter` preprocessor.
  *
- * @see attributeContextsTransform
+ * @example
+ *
+ * Usage:
+ *
+ * ```js [config.js]
+ * import StyleDictionary from 'style-dictionary';
+ * import { isContextualByPlatform } from '@theemo/style-dictionary';
+ *
+ * export default {
+ *   source: ['tokens/**\/*.json'],
+ *   platforms: {
+ *     css: {
+ *       contexts: {
+ *         'color-scheme': 'dark'
+ *       },
+ *       transforms: ['attribute/contexts'],
+ *       files: [
+ *         {
+ *           format: 'css/variables',
+ *           destination: 'dark-tokens.css',
+ *           filter: isContextualByPlatform
+ *         }
+ *       ]
+ *     }
+ *   }
+ * };
+ * ```
+ *
+ * @see {@link attributeContextsTransform | Transform: `attribute/contexts` - Copies the platform contexts onto the token}
+ * @see {@link dtcgInterpreter | `theemo/dtcg/interpreter` - Interpreting tokens with contexts}
  * @param token the token in question
  * @returns `true` when the token matches platform contexts, otherwise `false`
  */

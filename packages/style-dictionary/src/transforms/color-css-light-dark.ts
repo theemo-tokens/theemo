@@ -61,13 +61,15 @@ function filter(token: TransformedToken) {
 
 /**
  * Will turn your token into the CSS `light-dark()` function, when a token
- * supports `light` and `dark` `color-scheme` constraint.
+ * supports `light` and `dark` values for `color-scheme` feature rsp. context.
  *
  * @example
  *
  * Turning this:
  *
- * ```json
+ * ::: code-group
+ *
+ * ```json [Constrained token]
  * {
  *   "$value": [
  *     {
@@ -87,6 +89,28 @@ function filter(token: TransformedToken) {
  * }
  * ```
  *
+ * ```json [Contextual token]
+ * {
+ *   "$value": [
+ *     {
+ *       "value": "#12544a",
+ *       "contexts": {
+ *         "color-scheme": "light"
+ *       }
+ *     },
+ *     {
+ *       "value": "#80e5d6",
+ *       "contexts": {
+ *         "color-scheme": "dark"
+ *       }
+ *     }
+ *   ],
+ *   "$type": "color"
+ * }
+ * ```
+ *
+ * :::
+ *
  * Into:
  *
  * ```css
@@ -94,6 +118,10 @@ function filter(token: TransformedToken) {
  *   --token-name: light-dark(#12544a, #80e5d6);
  * }
  * ```
+ *
+ * @see {@link registerTheemo | `registerTheemo()`}
+ * @see {@link theemoTransformGroup | `transformGroup: theemo` }
+ * @see {@link https://styledictionary.com/reference/hooks/transforms/ | Style Dictionary: Transforms}
  */
 export const colorCssLightDarkTransform: Transform = {
   name: 'color/css/light-dark',

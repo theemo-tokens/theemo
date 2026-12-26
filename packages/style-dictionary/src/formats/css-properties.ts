@@ -71,7 +71,7 @@ export function formatTokenIntoCSSProperty(token: TransformedToken): string {
  *
  * Usage:
  *
- * ```js
+ * ```js [config.js]
  * import StyleDictionary from 'style-dictionary';
  * import { isCSSProperty, cssPropertiesFormater } from '@theemo/style-dictionary';
  *
@@ -116,6 +116,9 @@ export function formatTokenIntoCSSProperty(token: TransformedToken): string {
  *   initial-value: 1.3;
  * }
  * ```
+ *
+ * @see {@link registerTheemo | `registerTheemo()`}
+ * @see {@link https://styledictionary.com/reference/hooks/formats/ | Style Dictionary: Formats}
  */
 export const cssPropertiesFormater: Format = {
   name: 'css/properties',

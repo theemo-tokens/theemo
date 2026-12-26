@@ -8,8 +8,8 @@ properties, which then CSS can better understand and use much more appropriately
 
 Uses (provided by [registering theemo extensions](./style-dictionary.md#register-theemo-extensions)):
 
-- [`css/properties` formatter](./style-dictionary/formats.md#css-properties)
-- [`isCSSProperty` filter](./style-dictionary/filters.md#iscssproperty-isnocssproperty)
+- [`css/properties` formatter](../../api/@theemo/style-dictionary/variables/cssPropertiesFormater.md)
+- [`isCSSProperty` filter](../../api/@theemo/style-dictionary/functions/isCSSProperty.md)
 
 ## Input
 
