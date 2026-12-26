@@ -79,7 +79,6 @@ export default defineConfig({
 
         dtcgWriter({
           directory: 'dtcg',
-          name: 'playground',
           pathForToken(token) {
             return token.name.split('.');
           },

@@ -19,12 +19,21 @@ function collection(...tokens: Token[]): TokenCollection {
 
 describe('dtcgWriter', () => {
   let directory: string;
+  let previousCwd: string;
+
+  function setPackage(pkg: Record<string, unknown>) {
+    fs.writeFileSync(path.join(directory, 'package.json'), JSON.stringify(pkg));
+  }
 
   beforeEach(() => {
+    previousCwd = process.cwd();
     directory = tmpdir();
+    setPackage({ theemo: { name: 'theemo' } });
+    process.chdir(directory);
   });
 
   afterEach(() => {
+    process.chdir(previousCwd);
     fs.rmSync(directory, { force: true, recursive: true });
   });
 
@@ -313,9 +322,9 @@ describe('dtcgWriter', () => {
   });
 
   test('supports customizing the layout', () => {
+    setPackage({ theemo: { name: 'playground' } });
     const writer = dtcgWriter({
       directory,
-      name: 'playground',
       setForToken: () => 'foundation',
       fileForToken: () => 'all',
       dataForToken: (token) => ({ topic: token.name.split('.')[0] })
@@ -340,5 +349,33 @@ describe('dtcgWriter', () => {
 
     expect(sets.foundation.sources).toEqual([{ $ref: './foundation/all.tokens.json' }]);
     expect(resolver.resolutionOrder).toEqual([{ $ref: '#/sets/foundation' }]);
+  });
+
+  test('takes the name from package.json theemo field', () => {
+    setPackage({ name: 'my-theme', theemo: { name: 'aurora' } });
+
+    const writer = dtcgWriter({ directory });
+
+    writer.write(collection({ name: 'color.brand', $type: 'color', $value: '#2a50d5' }));
+
+    expect(read('aurora.resolver.json').name).toBe('aurora');
+  });
+
+  test('falls back to theemo and hints how to change it', () => {
+    setPackage({ name: 'my-theme' });
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {
+      // noop
+    });
+
+    const writer = dtcgWriter({ directory });
+
+    writer.write(collection({ name: 'color.brand', $type: 'color', $value: '#2a50d5' }));
+
+    const resolver = read('theemo.resolver.json');
+
+    expect(resolver.name).toBe('theemo');
+    expect(warn).toHaveBeenCalledTimes(1);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('package.json'));
+    warn.mockRestore();
   });
 });

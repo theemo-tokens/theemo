@@ -38,6 +38,10 @@ describe('round trip', () => {
   beforeEach(() => {
     previousCwd = process.cwd();
     directory = tmpdir();
+    fs.writeFileSync(
+      path.join(directory, 'package.json'),
+      JSON.stringify({ name: 'roundtrip', theemo: { name: 'roundtrip' } })
+    );
     process.chdir(directory);
   });
 

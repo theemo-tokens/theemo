@@ -116,7 +116,6 @@ export default defineConfig({
     writer: {
       targets: dtcgWriter({
         directory: 'tokens',
-        name: 'super-theemo',
         fileForToken(token) {
           let fileName = token.collection;
 

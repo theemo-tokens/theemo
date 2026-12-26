@@ -96,6 +96,10 @@ export interface DtcgModifierContext {
  * Tokens with constrained values are written into modifier context files,
  * and a resolver file ties sets and modifiers together. The transforms of
  * computed values are stored unapplied in `$extensions["io.theemo"]`.
+ *
+ * The design system name (resolver file name and `name` of the resolver) is
+ * read from `theemo.name` in the `package.json` of the current working
+ * directory, falling back to `theemo`.
  */
 export interface DtcgWriterConfig {
   /**
@@ -106,17 +110,11 @@ export interface DtcgWriterConfig {
   directory?: string;
 
   /**
-   * The name of the design system, used for the resolver.
-   *
-   * @defaultValue `theemo`
-   */
-  name?: string;
-
-  /**
    * The file name of the resolver, relative to
    * {@link DtcgWriterConfig.directory}.
    *
-   * @defaultValue `${name}.resolver.json`
+   * Defaults to the design system name plus `.resolver.json`, the name being
+   * read from `theemo.name` in `package.json` (fallback `theemo`).
    */
   resolverFile?: string;
 

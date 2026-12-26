@@ -21,6 +21,37 @@ const FORMAT_SCHEMA = 'https://www.designtokens.org/schemas/2025.10/format.json'
 const RESOLVER_SCHEMA = 'https://www.designtokens.org/schemas/2025.10/resolver.json';
 
 /**
+ * The design system name, read from `theemo.name` in the `package.json` of the
+ * current working directory. Falls back to `theemo` with a hint on how to
+ * change it.
+ */
+function findSystemName(): string {
+  const fallback = 'theemo';
+
+  try {
+    const file = path.join(process.cwd(), 'package.json');
+    const contents = fs.readFileSync(file, 'utf8');
+    const pkg: unknown = JSON.parse(contents);
+
+    if (isObject(pkg) && isObject(pkg.theemo) && typeof pkg.theemo.name === 'string') {
+      const name = pkg.theemo.name.trim();
+
+      if (name !== '') {
+        return name;
+      }
+    }
+  } catch {
+    // no readable package.json, the fallback below applies
+  }
+
+  console.warn(
+    `[dtcg] package.json has no "theemo.name", falling back to "${fallback}". Add { "theemo": { "name": "your-design-system" } } to package.json to change it.`
+  );
+
+  return fallback;
+}
+
+/**
  * A single variant of a theemo value: a plain or computed value, optionally
  * bound to constraints (which become resolver modifier contexts).
  */
@@ -75,6 +106,7 @@ export default class DtcgWriter {
   #files = new Map<string, Record<string, unknown>>();
   #sets = new Map<string, string[]>();
   #modifiers = new Map<string, ModifierWalk>();
+  #name?: string;
 
   constructor(config: DtcgWriterConfig = {}) {
     this.#config = config;
@@ -98,10 +130,16 @@ export default class DtcgWriter {
     return this.#config.directory ?? 'tokens';
   }
 
+  #systemName() {
+    this.#name ??= findSystemName();
+
+    return this.#name;
+  }
+
   #resolverFile() {
     return path.join(
       this.#directory(),
-      this.#config.resolverFile ?? `${this.#config.name ?? 'theemo'}.resolver.json`
+      this.#config.resolverFile ?? `${this.#systemName()}.resolver.json`
     );
   }
 
@@ -289,7 +327,7 @@ export default class DtcgWriter {
 
     const document: Record<string, unknown> = {
       ...((this.#config.schema ?? true) ? { $schema: RESOLVER_SCHEMA } : {}),
-      name: this.#config.name ?? 'theemo',
+      name: this.#systemName(),
       version: '2025.10',
       resolutionOrder: [
         ...[...this.#sets.keys()].map((set) => ({ $ref: `#/sets/${set}` })),

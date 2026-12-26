@@ -49,8 +49,11 @@ value and on the entry inside the context file for a constrained one.
 
 ## Configuration
 
+The design system name (the resolver file name and its `name`) is read from
+`theemo.name` in your `package.json`. If it is empty, the writer falls back to
+`theemo` and prints how to set it.
+
 - `directory` - output directory, defaults to `tokens`
-- `name` - design system name, also the resolver file name, defaults to `theemo`
 - `resolverFile` - resolver file name, defaults to `${name}.resolver.json`
 - `writeResolver` - write a resolver at all, defaults to `true`
 - `schema` - add `$schema` references to the files, defaults to `true`
