@@ -7,6 +7,7 @@ export default defineConfig({
       'packages/tokens',
       'packages/dtcg',
       'packages/style-dictionary',
+      'packages/terrazzo',
       'packages/theme'
     ],
     coverage: {
