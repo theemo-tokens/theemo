@@ -16,6 +16,7 @@ export default defineConfig({
     groupIconVitePlugin({
       customIcon: {
         "tokens.json": localIconLoader(import.meta.url, "../assets/icons/design-token.svg"),
+        "resolver.json": localIconLoader(import.meta.url, "../assets/icons/design-token.svg"),
         token: localIconLoader(import.meta.url, "../assets/icons/design-token.svg"),
         "tokens/**/*": localIconLoader(import.meta.url, "../assets/icons/design-token.svg"),
         "terrazzo.config.js": localIconLoader(import.meta.url, "../assets/icons/terrazzo.svg"),

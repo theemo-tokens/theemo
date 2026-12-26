@@ -1,7 +1,9 @@
 # Features
 
 Features encode user preferences, inherit behavior(s) and are communicated by
-several [principals through agents](./traits.md#principals-and-agents).
+several [principals through agents](./traits.md#principals-and-agents). Features
+can be represented through [Modifiers in the DTCG Resolver
+Module](https://www.designtokens.org/tr/2025.10/resolver/#modifiers).
 
 ## Ambience Features
 
@@ -31,7 +33,7 @@ History can help here: When the first services offered dark color schemes, they 
 
 For me _dark mode_ is the marketing term of what we call color schemes. When speaking about implementation we must be clear whether we speak about _mode_ or _adaptive_ option.
 
-| **Color Scheme Feature** ||
+| **Color Scheme Feature** | |
 | --- | --- |
 | Behavior | mode / adaptive |
 | Agent | Product, Tech Platform, OS |
@@ -44,7 +46,7 @@ For me _dark mode_ is the marketing term of what we call color schemes. When spe
 
 For color contrast the same mechanics are available as for color schemes. Unlike color schemes, there is no strong marketing term behind to give this feature a mandate for implementation.
 
-| **Color Contrast Feature** ||
+| **Color Contrast Feature** | |
 | --- | --- |
 | Behavior | mode / adaptive |
 | Agent | Product, Tech Platform, OS |
@@ -61,7 +63,7 @@ Supporting visually impaired people with different chromatic versions of your de
 
 Unfortunately this is not available as an adaptive option. There is no dedicated CSS media query to it, it needs to be provided as _mode_.
 
-| **Color Correction / Chroma Feature** ||
+| **Color Correction / Chroma Feature** | |
 | --- | --- |
 | Behavior | mode |
 | Agent | Product, OS |
@@ -81,7 +83,7 @@ This is seen when a certain product like to color multiple _areas_, such as the 
 The area of effect for the skin mechanic can differ. From highlights and cues to entire ambience including surfaces; choice is in the hands and creativity of designers.
 Products may provide this customization options to their users as an aesthetic preference or a product itself sets the context for a particular skin.
 
-| **Skin Feature** ||
+| **Skin Feature** | |
 | --- | --- |
 | Behavior | mode |
 | Agent | Product |
@@ -98,12 +100,12 @@ Moving things around can be helpful, explaining, entertaining and joyful, but fo
 
 For preferred motion, the same mechanics are available as for color schemes and contrast.
 
-| **Motion Feature** ||
+| **Motion Feature** | |
 | --- | --- |
 | Behavior | mode / adaptive |
 | Agent | Product, Tech Platform, OS |
 | Principal | User, Product |
-| Defaults | Platform Vendor, OS Vendor |
+| Defaults |  Platform Vendor, OS Vendor |
 
 - [`@media (prefers-reduced-motion)`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion)
 
@@ -152,7 +154,7 @@ Here is sample CSS code:
 
 Now let everything in your design be based on this root value and you have a design that respects users preference and is responsive. Use [relative lengths](https://web.dev/learn/css/sizing/#relative-lengths) over absolute lengths for propagation through your system.
 
-| **Sizing Feature** ||
+| **Sizing Feature** | |
 | --- | --- |
 | Behavior | mode / (responsive) |
 | Agent | Product, Tech Platform |
@@ -204,7 +206,7 @@ Bonus points to connect it to font-size, to have everything controllable through
 }
 ```
 
-| **Density** ||
+| **Density** | |
 | --- | --- |
 | Behavior | mode |
 | Agent | Product, OS |
