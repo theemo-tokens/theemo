@@ -1,0 +1,71 @@
+{
+  "name": "@theemo/terrazzo",
+  "version": "0.0.0",
+  "description": "Theemo plugin for Terrazzo",
+  "keywords": [
+    "design system",
+    "design tokens",
+    "terrazzo",
+    "theemo"
+  ],
+  "homepage": "https://theemo.io",
+  "bugs": "https://github.com/theemo-tokens/theemo/issues",
+  "license": "MIT",
+  "author": "Thomas Gossmann",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/theemo-tokens/theemo.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint": "concurrently -g 'npm:lint:*(!fix)'",
+    "lint:fix": "concurrently -g 'npm:lint:*:fix'",
+    "lint:js": "oxlint .",
+    "lint:js:fix": "oxlint . --fix",
+    "lint:fmt": "oxfmt --check .",
+    "fmt": "oxfmt .",
+    "lint:types": "tsc --noEmit",
+    "start": "tsdown --watch",
+    "test": "vitest run",
+    "test:dev": "vitest"
+  },
+  "dependencies": {
+    "@terrazzo/parser": "catalog:lib",
+    "@theemo/tokens": "workspace:*"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/core": "catalog:build",
+    "@gossi/config-oxfmt": "catalog:lint",
+    "@gossi/config-oxlint": "catalog:lint",
+    "@terrazzo/plugin-css": "^2.11.0",
+    "@theemo-config/tsconfig": "workspace:*",
+    "@theemo-config/tsdown": "workspace:*",
+    "@theemo-config/typedoc": "workspace:*",
+    "@types/node": "catalog:types",
+    "concurrently": "catalog:script",
+    "oxfmt": "catalog:lint",
+    "oxlint": "catalog:lint",
+    "publint": "catalog:build",
+    "tsdown": "catalog:build",
+    "tsrs": "catalog:script",
+    "typescript": "catalog:build",
+    "vitest": "catalog:test"
+  },
+  "engines": {
+    "node": "^20.11.0 || >=22"
+  }
+}
