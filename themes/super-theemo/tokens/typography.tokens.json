@@ -1,0 +1,13 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "text": {
+    "normal": {
+      "$type": "color",
+      "$value": "{palette.letters.dark}"
+    },
+    "emphasize": {
+      "$type": "color",
+      "$value": "{palette.adjacent.300}"
+    }
+  }
+}

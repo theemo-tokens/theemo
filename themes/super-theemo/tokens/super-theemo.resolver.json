@@ -1,0 +1,86 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/resolver.json",
+  "name": "super-theemo",
+  "version": "2025.10",
+  "resolutionOrder": [
+    {
+      "$ref": "#/sets/base"
+    },
+    {
+      "$ref": "#/modifiers/color-scheme"
+    },
+    {
+      "$ref": "#/modifiers/density"
+    }
+  ],
+  "sets": {
+    "base": {
+      "sources": [
+        {
+          "$ref": "./palette.tokens.json"
+        },
+        {
+          "$ref": "./intents/action.tokens.json"
+        },
+        {
+          "$ref": "./intents/alternate.tokens.json"
+        },
+        {
+          "$ref": "./layout.tokens.json"
+        },
+        {
+          "$ref": "./typography.tokens.json"
+        },
+        {
+          "$ref": "./branding.tokens.json"
+        },
+        {
+          "$ref": "./components.tokens.json"
+        },
+        {
+          "$ref": "./sizing.tokens.json"
+        },
+        {
+          "$ref": "./density.tokens.json"
+        }
+      ]
+    }
+  },
+  "modifiers": {
+    "color-scheme": {
+      "contexts": {
+        "light": [
+          {
+            "$ref": "./modifiers/color-scheme/light.tokens.json"
+          }
+        ],
+        "dark": [
+          {
+            "$ref": "./modifiers/color-scheme/dark.tokens.json"
+          }
+        ]
+      },
+      "default": "light"
+    },
+    "density": {
+      "contexts": {
+        "comfortable": [
+          {
+            "$ref": "./modifiers/density/comfortable.tokens.json"
+          }
+        ],
+        "spacious": [
+          {
+            "$ref": "./modifiers/density/spacious.tokens.json"
+          }
+        ],
+        "compact": [
+          {
+            "$ref": "./modifiers/density/compact.tokens.json"
+          }
+        ]
+      },
+      "default": "comfortable"
+    }
+  }
+}

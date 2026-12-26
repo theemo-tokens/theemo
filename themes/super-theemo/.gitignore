@@ -1,2 +1,4 @@
 build/
+build-dtcg/
+dist-dtcg-tz/
 .env

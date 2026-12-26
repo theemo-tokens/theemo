@@ -1,0 +1,23 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "hero": {
+    "background": {
+      "$type": "color",
+      "$value": "{palette.neutral.900}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{text.normal}"
+    },
+    "heading": {
+      "background": {
+        "$type": "color",
+        "$value": "{brand.background}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{brand.text}"
+      }
+    }
+  }
+}

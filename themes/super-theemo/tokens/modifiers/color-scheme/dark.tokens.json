@@ -1,0 +1,23 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "layout": {
+    "background": {
+      "$type": "color",
+      "$value": "{palette.structure.200}"
+    },
+    "contrast": {
+      "$type": "color",
+      "$value": "{palette.structure.400}"
+    }
+  },
+  "text": {
+    "normal": {
+      "$type": "color",
+      "$value": "{palette.letters.light}"
+    },
+    "emphasize": {
+      "$type": "color",
+      "$value": "{palette.adjacent.900}"
+    }
+  }
+}

@@ -1,42 +1,43 @@
 import StyleDictionary from 'style-dictionary';
 
 import {
-  isConstrainedByPlatform,
-  isConstrainedToken,
+  dtcgResolver,
   isCSSProperty,
-  matchesConstraints,
+  isContextualByPlatform,
+  isContextualToken,
+  matchesContexts,
   registerTheemo
 } from '@theemo/style-dictionary';
 
 registerTheemo(StyleDictionary);
 
-function makeDensityPlatform(density) {
-  return {
-    transformGroup: 'theemo',
-    buildPath: 'build/',
-    constraints: {
-      features: {
-        density: density
-      }
-    },
-    options: {
-      outputReferences: true,
-      showFileHeader: false
-    },
-    files: [
-      {
-        format: 'css/variables',
-        destination: `density-${density}.css`,
-        filter: isConstrainedByPlatform
-      }
-    ]
-  };
-}
+const densityPlatform = (density) => ({
+  transformGroup: 'theemo',
+  buildPath: 'build/',
+  contexts: {
+    density
+  },
+  options: {
+    outputReferences: true,
+    showFileHeader: false
+  },
+  files: [
+    {
+      format: 'css/variables',
+      destination: `density-${density}.css`,
+      filter: isContextualByPlatform
+    }
+  ]
+});
 
 /** @type import("style-dictionary/types").Config */
 export default {
-  source: ['tokens/**/*.json'],
-  preprocessors: ['theemo/token'],
+  // reads dtcg/super-theemo.resolver.json and returns its token files in
+  // resolution order, the parser + interpreter pair tag tokens with the
+  // modifier contexts of the document
+  source: dtcgResolver('tokens/super-theemo.resolver.json'),
+  parsers: ['theemo/dtcg/resolver'],
+  preprocessors: ['theemo/dtcg/interpreter', 'theemo/token'],
   platforms: {
     css: {
       transformGroup: 'theemo',
@@ -58,20 +59,18 @@ export default {
           filter: (token) =>
             // when no CSS property
             !isCSSProperty(token) &&
-            // and matches color-scheme constraint
-            (matchesConstraints(token, {
-              features: {
-                'color-scheme': ['light', 'dark']
-              }
+            // and matches color-scheme contexts
+            (matchesContexts(token, {
+              'color-scheme': ['light', 'dark']
             }) ||
-              // but no other constraint
-              !isConstrainedToken(token))
+              // but no other context
+              !isContextualToken(token))
         }
       ]
     },
-    // constrained tokens (to combine them later under given selectors)
-    'density-comfortable': makeDensityPlatform('comfortable'),
-    'density-spacious': makeDensityPlatform('spacious'),
-    'density-compact': makeDensityPlatform('compact')
+    // context tokens (to combine them later under given selectors)
+    'density-comfortable': densityPlatform('comfortable'),
+    'density-spacious': densityPlatform('spacious'),
+    'density-compact': densityPlatform('compact')
   }
 };

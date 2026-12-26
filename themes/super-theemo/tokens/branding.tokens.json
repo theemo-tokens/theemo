@@ -1,0 +1,13 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "brand": {
+    "text": {
+      "$type": "color",
+      "$value": "{palette.brand.yellow}"
+    },
+    "background": {
+      "$type": "color",
+      "$value": "{palette.brand.red}"
+    }
+  }
+}
