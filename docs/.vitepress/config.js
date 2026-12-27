@@ -229,8 +229,8 @@ export default withMermaid(
                 items: [
                   { text: "CSS <code>@property</code>", link: "/theming/build/css-at-property" },
                   {
-                    text: "CSS Custom Properties &<br> CSS <code>light-dark()</code>",
-                    link: "/theming/build/css-custom-properties-light-dark",
+                    text: "CSS <code>light-dark()</code>",
+                    link: "/theming/build/css-light-dark",
                   },
                   {
                     text: "CSS <code>color()</code> Transforms",
@@ -238,7 +238,6 @@ export default withMermaid(
                   },
                 ],
               },
-
               { text: "Example", link: "/theming/build/example" },
             ],
           },

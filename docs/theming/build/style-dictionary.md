@@ -45,7 +45,7 @@ you have access to the following:
 - Preprocessors
   - [`theemo/token`](../../api/@theemo/style-dictionary/variables/theemoTokenPreprocessor.md)
     (Style Dictionary >= v4)
-  - [`theemo/dtcg/interpreter`](../../api/@theemo/style-dictionary/variables/dtcgInterpreter.md)
+  - [`theemo/token-interpreter`](../../api/@theemo/style-dictionary/variables/dtcgInterpreter.md)
 - Parsers
   - [W3C Parser](../../api/@theemo/style-dictionary/variables/w3cTokenJsonParser.md) (Style Dictionary < v4)
   - [`theemo/dtcg/parser`](../../api/@theemo/style-dictionary/variables/dtcgParser.md)
@@ -53,9 +53,7 @@ you have access to the following:
   - [`css/properties`](../../api/@theemo/style-dictionary/variables/cssPropertiesFormater.md)
 - Transforms
   - [`attribute/constraints`](../../api/@theemo/style-dictionary/variables/attributeConstraintsTransform.md)
-  - [`attribute/contexts`](../../api/@theemo/style-dictionary/variables/attributeContextsTransform.md)
   - [`value/resolve-constraint`](../../api/@theemo/style-dictionary/variables/valueResolveConstraintTransform.md)
-  - [`value/resolve-context`](../../api/@theemo/style-dictionary/variables/valueResolveContextTransform.md)
   - [`color/transforms`](../../api/@theemo/style-dictionary/variables/colorTransform.md)
   - [`color/css/light-dark`](../../api/@theemo/style-dictionary/variables/colorCssLightDarkTransform.md)
 - Transform Groups
@@ -63,4 +61,16 @@ you have access to the following:
 
 ## Filter
 
-.... tbd.
+Theemo provides its filters for advanced [filtering](../../guidelines.md#filtering) in Style
+Dictionary.
+
+- [`isConstrainedToken()`](../../api/@theemo/style-dictionary/functions/isConstrainedToken.md)
+- [`isNoConstrainedToken()`](../../api/@theemo/style-dictionary/functions/isNoConstrainedToken.md)
+- [`isConstrainedByPlatform()`](../../api/@theemo/style-dictionary/functions/isConstrainedByPlatform.md)
+- [`matchesConstraints()`](../../api/@theemo/style-dictionary/functions/matchesConstraints.md)
+- [`isComputedToken()`](../../api/@theemo/style-dictionary/functions/isComputedToken.md)
+- [`isNoComputedToken()`](../../api/@theemo/style-dictionary/functions/isNoComputedToken.md)
+- [`isCSSProperty()`](../../api/@theemo/style-dictionary/functions/isCSSProperty.md)
+- [`isNoCSSProperty()`](../../api/@theemo/style-dictionary/functions/isNoCSSProperty.md)
+- [`isReferenceToken()`](../../api/@theemo/style-dictionary/functions/isReferenceToken.md)
+- [`isNoReferenceToken()`](../../api/@theemo/style-dictionary/functions/isNoReferenceToken.md)

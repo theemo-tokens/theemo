@@ -6,11 +6,6 @@ introduced `@property` syntax for CSS, which basically are typed custom
 properties, which then CSS can better understand and use much more appropriately
 (eg. sound gradients).
 
-Uses (provided by [registering theemo extensions](./style-dictionary.md#register-theemo-extensions)):
-
-- [`css/properties` formatter](../../api/@theemo/style-dictionary/variables/cssPropertiesFormater.md)
-- [`isCSSProperty` filter](../../api/@theemo/style-dictionary/functions/isCSSProperty.md)
-
 ## Input
 
 ```json [tokens.json]

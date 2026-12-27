@@ -3,11 +3,6 @@
 Theemo supports color transformations, either at build time or at runtime by
 generating CSS color transform functions.
 
-Uses (provided by [registering theemo extensions](./style-dictionary.md#register-theemo-extensions)):
-
-- [`color/transforms`
-  transform](../../api/@theemo/style-dictionary/variables/colorTransform.md)
-
 ::: warning
 
 The output is using `hsl()` function. Meanwhile DTCG has added support for
@@ -20,13 +15,78 @@ landed earlier and does not support the new format yet.
 
 ## Input
 
-These tokens may have color schemes as feature constraints or regular
-references.
+The theme is authored the DTCG way: the resolver document lists the token
+files, and color transforms are stored in the `io.theemo` extension, the
+interpreter turns them into the computed value shape `{ value, transforms }`.
 
 ::: code-group
 
+```json [theme.resolver.json]
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/resolver.json",
+  "version": "2025.10",
+  "sets": {
+    "internal": {
+      "sources": [{ "$ref": "./palette.tokens.json" }]
+    },
+    "intents": {
+      "sources": [{ "$ref": "./intents/action.tokens.json" }]
+    }
+  },
+  "resolutionOrder": [
+    { "$ref": "#/sets/internal" },
+    { "$ref": "#/sets/intents" }
+  ]
+}s
+```
+
+```json [palette.tokens.json]
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "palette": {
+    "brand": {
+      "red": {
+        "$value": "#e41b1b",
+        "$description": "",
+        "$type": "color"
+      },
+      "400": {
+        "$value": "{palette.brand.500}",
+        "$description": "",
+        "$type": "color",
+        "$extensions": {
+          "io.theemo": {
+            "transforms": {
+              "lightness": -10
+            }
+          }
+        }
+      },
+      "500": {
+        "$value": "{palette.brand.red}",
+        "$description": "",
+        "$type": "color"
+      },
+      "600": {
+        "$value": "{palette.brand.500}",
+        "$description": "",
+        "$type": "color",
+        "$extensions": {
+          "io.theemo": {
+            "transforms": {
+              "lightness": 10
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```
+
 ```json [intents/action.tokens.json]
 {
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
   "intent": {
     "action": {
       "base": {
@@ -48,74 +108,41 @@ references.
       },
       "disabled": {
         "background": {
-          "$value": {
-            "value": "{intent.action.base.background}",
-            "transforms": {
-              "alpha": -35
-            }
-          },
+          "$value": "{intent.action.base.background}",
           "$description": "",
-          "$type": "color"
+          "$type": "color",
+          "$extensions": {
+            "io.theemo": {
+              "transforms": {
+                "alpha": -35
+              }
+            }
+          }
         },
         "border": {
-          "$value": {
-            "value": "{intent.action.base.border}",
-            "transforms": {
-              "alpha": -35
-            }
-          },
+          "$value": "{intent.action.base.border}",
           "$description": "",
-          "$type": "color"
+          "$type": "color",
+          "$extensions": {
+            "io.theemo": {
+              "transforms": {
+                "alpha": -35
+              }
+            }
+          }
         },
         "text": {
-          "$value": {
-            "value": "{intent.action.base.text}",
-            "transforms": {
-              "alpha": -35
-            }
-          },
+          "$value": "{intent.action.base.text}",
           "$description": "",
-          "$type": "color"
+          "$type": "color",
+          "$extensions": {
+            "io.theemo": {
+              "transforms": {
+                "alpha": -35
+              }
+            }
+          }
         }
-      }
-    }
-  }
-}
-```
-
-```json [palette.tokens.json]
-{
-  "palette": {
-    "brand": {
-      "red": {
-        "$value": "#e41b1b",
-        "$description": "",
-        "$type": "color"
-      },
-      "400": {
-        "$value": {
-          "value": "{palette.brand.500}",
-          "transforms": {
-            "lightness": -10
-          }
-        },
-        "$description": "",
-        "$type": "color"
-      },
-      "500": {
-        "$value": "{palette.brand.red}",
-        "$description": "",
-        "$type": "color"
-      },
-      "600": {
-        "$value": {
-          "value": "{palette.brand.500}",
-          "transforms": {
-            "lightness": 10
-          }
-        },
-        "$description": "",
-        "$type": "color"
       }
     }
   }
@@ -126,15 +153,24 @@ references.
 
 ## Configuration
 
-In addition to the config used at [CSS custom properties & CSS `light-dark()`] token
-conversions, this will add the `useCSSColorTransform` flag to tell the
-[`color/transforms`](../../api/@theemo/style-dictionary/variables/colorTransform.md) to output using CSS color functions.
+Both tools turn a token that carries `io.theemo` transforms into a runtime CSS
+color function, keeping the reference to the base color intact.
 
-```js [config.js] {24} twoslash
+In addition to the config used at [CSS custom properties & CSS
+`light-dark()`](./css-custom-properties-light-dark.md) token conversions, the
+Style Dictionary config adds the `useCSSColorTransform` flag to tell the
+[`color/transforms`](../../api/@theemo/style-dictionary/variables/colorTransform.md)
+transform to output using CSS color functions. Terrazzo has no such flag, the
+[`transformTheemoValue`](../../api/@theemo/terrazzo/functions/transformTheemoValue.md)
+always outputs the CSS color functions.
+
+::: code-group
+
+```js [config.js] {25} twoslash
 import StyleDictionary from 'style-dictionary';
 
 import {
-  isConstrainedByPlatform,
+  dtcgResolver,
   isConstrainedToken,
   isCSSProperty,
   matchesConstraints,
@@ -145,8 +181,9 @@ registerTheemo(StyleDictionary);
 
 /** @type import("style-dictionary/types").Config */
 export default {
-  source: ['tokens/**/*.json'],
-  preprocessors: ['theemo/token'],
+  source: dtcgResolver('theme.resolver.json'),
+  parsers: ['theemo/dtcg/resolver'],
+  preprocessors: ['theemo/token-interpreter', 'theemo/token'],
   platforms: {
     css: {
       transformGroup: 'theemo',
@@ -154,7 +191,7 @@ export default {
       options: {
         outputReferences: true,
         showFileHeader: false,
-        useCSSColorTransform: true // [!code focus]
+        useCSSColorTransform: true
       },
       files: [
         {
@@ -183,11 +220,32 @@ export default {
 };
 ```
 
+```js [terrazzo.config.js] twoslash
+import { defineConfig } from '@terrazzo/cli';
+import css from '@terrazzo/plugin-css';
+import { theemoTokenInterpreter, transformTheemoValue } from '@theemo/terrazzo';
+
+export default defineConfig({
+  tokens: ['theme.resolver.json'],
+  outDir: 'build/',
+  plugins: [
+    theemoTokenInterpreter(),
+    css({
+      filename: 'vars.css',
+      transform: transformTheemoValue
+    })
+  ]
+});
+```
+
+:::
+
 ## Output
 
-### `useCSSColorTransform: true`
+### Runtime CSS color functions
 
-When setting `useCSSColorTransform: true` it will output CSS using color functions.
+Terrazzo always, and Style Dictionary when setting `useCSSColorTransform: true`,
+output the color transforms as CSS color functions.
 
 ```css [vars.css]
 :root {
@@ -210,11 +268,11 @@ When setting `useCSSColorTransform: true` it will output CSS using color functio
 }
 ```
 
-### `useCSSColorTransform: false`
+### Build time conversion
 
-When setting `useCSSColorTransform: false` the color values are transformed at
-build time. Use this, when your browser support doesn't include CSS color
-functions yet.
+Only Style Dictionary can compute the colors at build time, when setting
+`useCSSColorTransform: false`. Use this, when your browser support doesn't
+include CSS color functions yet. Terrazzo has no equivalent.
 
 ```css [vars.css]
 :root {
