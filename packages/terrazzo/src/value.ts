@@ -1,8 +1,8 @@
 import { THEEMO_EXTENSION } from '@theemo/tokens';
 
-import { entriesOf } from './context.js';
+import { entriesOf } from './constraints.js';
 
-import type { ContextualEntry, TerrazzoTransformOptions } from './context.js';
+import type { ConstrainedValue, TerrazzoTransformOptions } from './constraints.js';
 import type { TokenNormalized } from '@terrazzo/parser';
 
 const COLOR_SCHEME = 'color-scheme';
@@ -21,7 +21,7 @@ function hsl(base: string, transforms: Record<string, number>): string {
 
 // turns an authored entry into a CSS value: alias references become var(),
 // dimensions join value and unit, transforms wrap in hsl()
-function renderEntry(entry: ContextualEntry, options: TerrazzoTransformOptions): string {
+function renderEntry(entry: ConstrainedValue, options: TerrazzoTransformOptions): string {
   let base: string;
 
   if (typeof entry.value === 'string' && /^\{[^{}]+\}$/u.test(entry.value)) {
@@ -52,8 +52,7 @@ function transformsOf(token: TokenNormalized): Record<string, number> | undefine
 }
 
 /**
- * The css `transform` callback for `@terrazzo/plugin-css`, the counterpart of
- * the `color/transforms` and `color/css/light-dark` transforms.
+ * The css `transform` callback for `@terrazzo/plugin-css`.
  *
  * - merges annotated `light`/`dark` entries of the `color-scheme` modifier
  *   into a single `light-dark(...)` declaration
@@ -62,7 +61,7 @@ function transformsOf(token: TokenNormalized): Record<string, number> | undefine
  * - returns `undefined` for everything else, letting plugin-css emit its own
  *   defaults (`var()` for aliases, hex colors, joined dimensions)
  *
- * @see theemoInterpreter
+ * @see theemoTokenInterpreter
  */
 export function transformTheemoValue(
   token: TokenNormalized,
@@ -71,8 +70,8 @@ export function transformTheemoValue(
   const entries = entriesOf(token.id);
 
   if (entries) {
-    const light = entries.find((entry) => entry.contexts?.[COLOR_SCHEME] === 'light');
-    const dark = entries.find((entry) => entry.contexts?.[COLOR_SCHEME] === 'dark');
+    const light = entries.find((entry) => entry.features?.[COLOR_SCHEME] === 'light');
+    const dark = entries.find((entry) => entry.features?.[COLOR_SCHEME] === 'dark');
 
     if (light && dark) {
       const sides = [renderEntry(light, options), renderEntry(dark, options)];

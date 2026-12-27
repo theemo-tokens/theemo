@@ -6,8 +6,8 @@ import { build, defineConfig, Logger, parse } from '@terrazzo/parser';
 import css from '@terrazzo/plugin-css';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 
-import { isContextualByPermutation, transformTheemoValue } from '../src/index.js';
-import { theemoInterpreter } from '../src/interpreter.js';
+import { matchesConstraints, transformTheemoValue } from '../src/index.js';
+import { theemoTokenInterpreter } from '../src/interpreter.js';
 
 function tmpdir(): string {
   return fs.mkdtempSync(path.join(os.tmpdir(), 'theemo-tz-'));
@@ -21,6 +21,8 @@ const write = (file: string, contents: unknown) => {
 };
 
 const DENSITY = 'density';
+const DENSITY_COMPACT = { [DENSITY]: 'compact' };
+const DENSITY_COMPACT_CONSTRAINTS = { features: DENSITY_COMPACT };
 
 describe('css generation', () => {
   let directory: string;
@@ -102,7 +104,7 @@ describe('css generation', () => {
       {
         tokens: [resolverPath],
         plugins: [
-          theemoInterpreter(),
+          theemoTokenInterpreter(),
           css({
             filename: 'theme.css',
             legacyHex: true,
@@ -115,9 +117,9 @@ describe('css generation', () => {
                   `:root {\n  ${contents}\n  color-scheme: light dark;\n}`
               },
               {
-                input: { [DENSITY]: 'compact' },
+                input: DENSITY_COMPACT,
                 transform: (token, options) =>
-                  isContextualByPermutation(token, options.permutation)
+                  matchesConstraints(token, DENSITY_COMPACT_CONSTRAINTS)
                     ? transformTheemoValue(token, options)
                     : '',
                 prepare: (contents: string) =>
@@ -144,7 +146,7 @@ describe('css generation', () => {
     expect(contents).toContain('initial-value: 1em');
     // references kept as var()
     expect(contents).toContain('--color-brand: var(--color-dark);');
-    // color-scheme contexts merged
+    // color-scheme light and dark merged
     expect(contents).toContain('--text-normal: light-dark(var(--color-dark), var(--color-light));');
     // io.theemo transforms as runtime functions
     expect(contents).toContain('--color-ramp: hsl(from var(--color-brand) h s calc(l - 40));');

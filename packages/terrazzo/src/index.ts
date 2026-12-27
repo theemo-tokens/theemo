@@ -1,15 +1,16 @@
-export { theemoInterpreter } from './interpreter';
+export { theemoTokenInterpreter } from './interpreter';
 export { transformTheemoValue } from './value';
 
 export {
-  findContextValue,
-  isContextualByPermutation,
-  isContextualToken,
-  isContextualValue,
+  isConstrainedToken,
   isCSSProperty,
-  isNoContextualToken,
+  isNoConstrainedToken,
   isNoCSSProperty,
-  matchesContexts
-} from './context';
+  matchesConstraints
+} from './constraints';
 
-export type { Contexts, ContextualEntry, Permutation, TerrazzoTransformOptions } from './context';
+export type {
+  ConstrainedValue as ConstrainedEntry,
+  Permutation,
+  TerrazzoTransformOptions
+} from './constraints';

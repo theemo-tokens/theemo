@@ -1,8 +1,8 @@
 import { THEEMO_EXTENSION } from '@theemo/tokens';
 
-import { clearAnnotations, annotate } from './context.js';
+import { clearAnnotations, annotate } from './constraints.js';
 
-import type { ContextualEntry, Permutation } from './context.js';
+import type { ConstrainedValue, Permutation } from './constraints.js';
 import type { Plugin, TokenNormalized } from '@terrazzo/parser';
 
 const rawValueOf = (token: TokenNormalized): unknown => {
@@ -19,7 +19,7 @@ const transformsOf = (token: TokenNormalized): Record<string, number> | undefine
   return theemo?.transforms;
 };
 
-const authored = (token: TokenNormalized | undefined): ContextualEntry | undefined => {
+const authored = (token: TokenNormalized | undefined): ConstrainedValue | undefined => {
   if (!token) {
     return void 0;
   }
@@ -32,7 +32,7 @@ const authored = (token: TokenNormalized | undefined): ContextualEntry | undefin
   };
 };
 
-const key = (entry: ContextualEntry): string => JSON.stringify([entry.value, entry.transforms]);
+const key = (entry: ConstrainedValue): string => JSON.stringify([entry.value, entry.transforms]);
 
 const product = (lists: { modifier: string; names: string[] }[]): Permutation[] => {
   let combos: Permutation[] = [{}];
@@ -47,18 +47,18 @@ const product = (lists: { modifier: string; names: string[] }[]): Permutation[] 
 /**
  * The theemo preprocessor plugin, place it first in the plugins array.
  *
- * Reads the resolver's modifiers, applies every context (terrazzo's native
+ * Reads the resolver's modifiers, applies every option (terrazzo's native
  * resolver engine doing the last-wins ordering), and annotates the affected
- * tokens with context entries
- * `[{ value, transforms?, contexts: { [modifier]: context } }]`.
+ * tokens with constrained entries
+ * `[{ value, transforms?, features: { [modifier]: option } }]`.
  *
- * The annotations power the filters (`isContextualToken`, `matchesContexts`,
- * `isContextualByPermutation`) and `transformTheemoValue` (the css
- * `transform` callback). Modifier and context names are taken verbatim from
- * the resolver document, no interpretation happens here, that is the job of
- * the permutation the config builds for a given output.
+ * The annotations power the filters (`isConstrainedToken`,
+ * `matchesConstraints`) and `transformTheemoValue` (the css `transform`
+ * callback). Modifier and option names are taken verbatim from the resolver
+ * document, no interpretation happens here, that is the job of the permutation
+ * the config builds for a given output.
  */
-export function theemoInterpreter(): Plugin {
+export function theemoTokenInterpreter(): Plugin {
   return {
     name: 'theemo',
     transform({ resolver }) {
@@ -77,10 +77,10 @@ export function theemoInterpreter(): Plugin {
       for (const modifier of modifiers) {
         applied[modifier.name] = {};
 
-        for (const context of Object.keys(modifier.contexts)) {
-          applied[modifier.name][context] = resolver.apply({ [modifier.name]: context });
+        for (const option of Object.keys(modifier.contexts)) {
+          applied[modifier.name][option] = resolver.apply({ [modifier.name]: option });
 
-          for (const id of Object.keys(applied[modifier.name][context])) {
+          for (const id of Object.keys(applied[modifier.name][option])) {
             ids.add(id);
           }
         }
@@ -90,8 +90,8 @@ export function theemoInterpreter(): Plugin {
         const baseEntry = authored(base[id]);
 
         const varied = modifiers.filter((modifier) => {
-          const entries = Object.keys(modifier.contexts).map((context) =>
-            authored(applied[modifier.name][context][id])
+          const entries = Object.keys(modifier.contexts).map((option) =>
+            authored(applied[modifier.name][option][id])
           );
 
           if (entries.every((each) => each === undefined)) {
@@ -115,18 +115,18 @@ export function theemoInterpreter(): Plugin {
             names: Object.keys(modifier.contexts)
           }))
         );
-        const entries: ContextualEntry[] = [];
+        const entries: ConstrainedValue[] = [];
         const seen = new Set<string>();
 
         for (const combo of combos) {
           let entry = baseEntry;
-          const contexts: Record<string, string> = {};
+          const features: Record<string, string> = {};
 
           for (const modifier of varied) {
-            const context = combo[modifier.name];
-            const declared = authored(applied[modifier.name][context][id]);
+            const option = combo[modifier.name];
+            const declared = authored(applied[modifier.name][option][id]);
 
-            contexts[modifier.name] = context;
+            features[modifier.name] = option;
 
             if (declared) {
               entry = declared;
@@ -137,8 +137,8 @@ export function theemoInterpreter(): Plugin {
             continue;
           }
 
-          const composed = { ...entry, contexts };
-          const signature = key(composed) + JSON.stringify(contexts);
+          const composed = { ...entry, features };
+          const signature = key(composed) + JSON.stringify(features);
 
           if (!seen.has(signature)) {
             seen.add(signature);

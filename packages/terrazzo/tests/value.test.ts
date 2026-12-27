@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'vitest';
 
-import { annotate, clearAnnotations } from '../src/context.js';
+import { annotate, clearAnnotations } from '../src/constraints.js';
 import { transformTheemoValue } from '../src/value.js';
 
-import type { TerrazzoTransformOptions } from '../src/context.js';
+import type { TerrazzoTransformOptions } from '../src/constraints.js';
 import type { TokenNormalized } from '@terrazzo/parser';
 
 const options = (overrides: Partial<TerrazzoTransformOptions> = {}): TerrazzoTransformOptions => ({
@@ -23,8 +23,8 @@ const token = (id: string, extra: Record<string, unknown> = {}): TokenNormalized
 describe('transformTheemoValue()', () => {
   test('merges color-scheme entries into light-dark()', () => {
     annotate('text.normal', [
-      { value: '{color.dark}', contexts: { 'color-scheme': 'light' } },
-      { value: '{color.light}', contexts: { 'color-scheme': 'dark' } }
+      { value: '{color.dark}', features: { 'color-scheme': 'light' } },
+      { value: '{color.light}', features: { 'color-scheme': 'dark' } }
     ]);
 
     expect(transformTheemoValue(token('text.normal'), options())).toBe(
@@ -36,8 +36,8 @@ describe('transformTheemoValue()', () => {
 
   test('does not merge when both sides render the same value', () => {
     annotate('text.normal', [
-      { value: '{color.dark}', contexts: { 'color-scheme': 'light' } },
-      { value: '{color.dark}', contexts: { 'color-scheme': 'dark' } }
+      { value: '{color.dark}', features: { 'color-scheme': 'light' } },
+      { value: '{color.dark}', features: { 'color-scheme': 'dark' } }
     ]);
 
     expect(transformTheemoValue(token('text.normal'), options())).toBeUndefined();
@@ -59,11 +59,11 @@ describe('transformTheemoValue()', () => {
 
   test('applies transforms of a merged side', () => {
     annotate('text.emphasize', [
-      { value: '{color.dark}', contexts: { 'color-scheme': 'light' } },
+      { value: '{color.dark}', features: { 'color-scheme': 'light' } },
       {
         value: '{color.light}',
         transforms: { alpha: -35 },
-        contexts: { 'color-scheme': 'dark' }
+        features: { 'color-scheme': 'dark' }
       }
     ]);
 

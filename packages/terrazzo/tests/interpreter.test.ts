@@ -5,13 +5,8 @@ import path from 'node:path';
 import { defineConfig, Logger, parse } from '@terrazzo/parser';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 
-import {
-  isContextualByPermutation,
-  isContextualToken,
-  isCSSProperty,
-  matchesContexts
-} from '../src/context.js';
-import { theemoInterpreter } from '../src/interpreter.js';
+import { isConstrainedToken, isCSSProperty, matchesConstraints } from '../src/constraints.js';
+import { theemoTokenInterpreter } from '../src/interpreter.js';
 
 import type { TokenNormalized } from '@terrazzo/parser';
 
@@ -99,7 +94,7 @@ async function setup() {
     { config, logger, skipLint: true }
   );
 
-  await theemoInterpreter().transform?.({
+  await theemoTokenInterpreter().transform?.({
     context: { logger },
     tokens: parsed.tokens,
     sources: parsed.sources,
@@ -111,7 +106,7 @@ async function setup() {
   return parsed.tokens;
 }
 
-describe('theemoInterpreter', () => {
+describe('theemoTokenInterpreter', () => {
   let directory: string;
   let previousCwd: string;
   let tokens: Record<string, TokenNormalized>;
@@ -128,34 +123,32 @@ describe('theemoInterpreter', () => {
     fs.rmSync(directory, { force: true, recursive: true });
   });
 
-  test('annotates tokens that change across contexts', () => {
-    expect(isContextualToken(tokens['text.normal'])).toBeTruthy();
-    expect(isContextualToken(tokens['size.step'])).toBeTruthy();
+  test('annotates tokens that change across modifiers', () => {
+    expect(isConstrainedToken(tokens['text.normal'])).toBeTruthy();
+    expect(isConstrainedToken(tokens['size.step'])).toBeTruthy();
   });
 
   test('leaves untouched tokens plain', () => {
-    expect(isContextualToken(tokens['color.dark'])).toBeFalsy();
-    expect(isContextualToken(tokens['color.ramp'])).toBeFalsy();
-    expect(isContextualToken(tokens['size.base'])).toBeFalsy();
+    expect(isConstrainedToken(tokens['color.dark'])).toBeFalsy();
+    expect(isConstrainedToken(tokens['color.ramp'])).toBeFalsy();
+    expect(isConstrainedToken(tokens['size.base'])).toBeFalsy();
   });
 
-  test('matchesContexts reads the annotated entries', () => {
+  test('matchesConstraints reads the annotated entries', () => {
     expect(
-      matchesContexts(tokens['text.normal'], { 'color-scheme': ['light', 'dark'] })
+      matchesConstraints(tokens['text.normal'], {
+        features: { 'color-scheme': ['light', 'dark'] }
+      })
     ).toBeTruthy();
-    expect(matchesContexts(tokens['text.normal'], { density: 'compact' })).toBeFalsy();
-    expect(matchesContexts(tokens['size.step'], { density: 'compact' })).toBeTruthy();
+    expect(
+      matchesConstraints(tokens['text.normal'], { features: { density: 'compact' } })
+    ).toBeFalsy();
+    expect(
+      matchesConstraints(tokens['size.step'], { features: { density: 'compact' } })
+    ).toBeTruthy();
   });
 
-  test('isContextualByPermutation ignores modifiers the permutation does not declare', () => {
-    const compact = { density: 'compact' };
-
-    expect(isContextualByPermutation(tokens['size.step'], compact)).toBeTruthy();
-    // the permutation names no color-scheme, the light/dark entries never apply
-    expect(isContextualByPermutation(tokens['text.normal'], compact)).toBeFalsy();
-  });
-
-  test('isCSSProperty selects literals without transforms or contexts', () => {
+  test('isCSSProperty selects literals without transforms or constraints', () => {
     expect(isCSSProperty(tokens['color.dark'])).toBeTruthy();
     expect(isCSSProperty(tokens['size.base'])).toBeTruthy();
     expect(isCSSProperty(tokens['color.brand'])).toBeFalsy();
