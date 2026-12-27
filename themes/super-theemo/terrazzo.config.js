@@ -2,11 +2,10 @@ import { defineConfig } from '@terrazzo/cli';
 import css from '@terrazzo/plugin-css';
 
 import {
+  isConstrainedToken,
   isCSSProperty,
-  isContextualByPermutation,
-  isContextualToken,
-  matchesContexts,
-  theemoInterpreter,
+  matchesConstraints,
+  theemoTokenInterpreter,
   transformTheemoValue
 } from '@theemo/terrazzo';
 
@@ -22,7 +21,7 @@ export default defineConfig({
   outDir: 'build/',
   lint: { build: { enabled: false } },
   plugins: [
-    theemoInterpreter(),
+    theemoTokenInterpreter(),
 
     // properties.css — default permutation registers literals into the
     // default slot that propertyDefinitions reads; no alias ever gets there,
@@ -51,9 +50,13 @@ export default defineConfig({
           input: DEFAULTS,
           transform: (token, options) =>
             !isCSSProperty(token) &&
-            (!isContextualToken(token) ||
-              matchesContexts(token, { [COLOR_SCHEME]: ['light', 'dark'] }) ||
-              matchesContexts(token, { [DENSITY]: DEFAULTS[DENSITY] }))
+            (!isConstrainedToken(token) ||
+              matchesConstraints(token, {
+                features: { [COLOR_SCHEME]: ['light', 'dark'] }
+              }) ||
+              matchesConstraints(token, {
+                features: { [DENSITY]: DEFAULTS[DENSITY] }
+              }))
               ? transformTheemoValue(token, options)
               : '',
           prepare: (contents) => `:root {\n  ${contents}\n  color-scheme: light dark;\n}`
@@ -61,24 +64,25 @@ export default defineConfig({
       ]
     }),
 
-    // density files — the permutation is the filter context
-    ...['compact', 'spacious'].map((context) =>
-      css({
+    // density files — the permutation declares the matching feature
+    ...['compact', 'spacious'].map((context) => {
+      const permutation = { [DENSITY]: context };
+      const constraints = { features: permutation };
+
+      return css({
         filename: `density-${context}.css`,
         legacyHex: true,
         transform: transformTheemoValue,
         permutations: [
           guard,
           {
-            input: { [DENSITY]: context },
+            input: permutation,
             transform: (token, options) =>
-              isContextualByPermutation(token, options.permutation)
-                ? transformTheemoValue(token, options)
-                : '',
+              matchesConstraints(token, constraints) ? transformTheemoValue(token, options) : '',
             prepare: (contents) => `:root {\n  ${contents}\n}`
           }
         ]
-      })
-    )
+      });
+    })
   ]
 });

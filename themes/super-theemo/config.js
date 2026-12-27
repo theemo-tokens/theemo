@@ -2,10 +2,10 @@ import StyleDictionary from 'style-dictionary';
 
 import {
   dtcgResolver,
+  isConstrainedByPlatform,
+  isConstrainedToken,
   isCSSProperty,
-  isContextualByPlatform,
-  isContextualToken,
-  matchesContexts,
+  matchesConstraints,
   registerTheemo
 } from '@theemo/style-dictionary';
 
@@ -14,8 +14,10 @@ registerTheemo(StyleDictionary);
 const densityPlatform = (density) => ({
   transformGroup: 'theemo',
   buildPath: 'build/',
-  contexts: {
-    density
+  constraints: {
+    features: {
+      density
+    }
   },
   options: {
     outputReferences: true,
@@ -25,7 +27,7 @@ const densityPlatform = (density) => ({
     {
       format: 'css/variables',
       destination: `density-${density}.css`,
-      filter: isContextualByPlatform
+      filter: isConstrainedByPlatform
     }
   ]
 });
@@ -33,11 +35,11 @@ const densityPlatform = (density) => ({
 /** @type import("style-dictionary/types").Config */
 export default {
   // reads dtcg/super-theemo.resolver.json and returns its token files in
-  // resolution order, the parser + interpreter pair tag tokens with the
-  // modifier contexts of the document
+  // resolution order, the parser + interpreter pair turns the modifier
+  // contexts of the document into constrained token values
   source: dtcgResolver('tokens/super-theemo.resolver.json'),
   parsers: ['theemo/dtcg/resolver'],
-  preprocessors: ['theemo/dtcg/interpreter', 'theemo/token'],
+  preprocessors: ['theemo/token-interpreter', 'theemo/token'],
   platforms: {
     css: {
       transformGroup: 'theemo',
@@ -59,16 +61,18 @@ export default {
           filter: (token) =>
             // when no CSS property
             !isCSSProperty(token) &&
-            // and matches color-scheme contexts
-            (matchesContexts(token, {
-              'color-scheme': ['light', 'dark']
+            // and matches color-scheme feature
+            (matchesConstraints(token, {
+              features: {
+                'color-scheme': ['light', 'dark']
+              }
             }) ||
-              // but no other context
-              !isContextualToken(token))
+              // but no other constraint
+              !isConstrainedToken(token))
         }
       ]
     },
-    // context tokens (to combine them later under given selectors)
+    // constrained tokens (to combine them later under given selectors)
     'density-comfortable': densityPlatform('comfortable'),
     'density-spacious': densityPlatform('spacious'),
     'density-compact': densityPlatform('compact')
