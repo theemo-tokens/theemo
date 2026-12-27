@@ -1,9 +1,9 @@
 import type { DesignTokens, Parser } from 'style-dictionary/types';
 
-export const CONTEXT_NAMESPACE = 'theemoDtcg';
+export const RESOLVER_NAMESPACE = 'theemoDtcg';
 
 // oxlint-disable-next-line typescript/no-inferrable-types -- required by isolatedDeclarations
-export const CONTEXT_FILE: RegExp =
+export const MODIFIER_FILE: RegExp =
   /(?:^|[\\/])modifiers[\\/]([^\\/]+)[\\/]([^\\/]+)\.tokens\.json$/u;
 // oxlint-disable-next-line typescript/no-inferrable-types -- required by isolatedDeclarations
 export const RESOLVER_FILE: RegExp = /\.resolver\.json$/u;
@@ -23,8 +23,8 @@ const readTree = (contents: string): Record<string, unknown> => {
  * on a token path wins, which would let modifier context files silently
  * overwrite base tokens. This parser reroutes those files (and the resolver
  * document itself) into the `theemoDtcg` namespace, where the
- * `theemo/dtcg/interpreter` preprocessor picks them up and folds the context
- * values into contextual token values.
+ * `theemo/token-interpreter` preprocessor picks them up and folds the modifier
+ * contexts into constrained token values.
  *
  * @see {@link dtcgResolver | Lists the files this parser receives}
  * @see {@link https://styledictionary.com/reference/hooks/parsers/ | Style Dictionary: Parsers}
@@ -33,20 +33,20 @@ export const dtcgParser: Parser = {
   name: 'theemo/dtcg/resolver',
   pattern: /(?:^|[\\/])modifiers[\\/].+[\\/].+\.tokens\.json$|\.resolver\.json$/u,
   parser: ({ contents, filePath }): DesignTokens => {
-    const context = filePath ? CONTEXT_FILE.exec(filePath) : undefined;
+    const modifier = filePath ? MODIFIER_FILE.exec(filePath) : undefined;
 
-    if (context) {
-      const [, modifier, name] = context;
+    if (modifier) {
+      const [, featureName, option] = modifier;
 
       return {
-        [CONTEXT_NAMESPACE]: {
-          $contexts: { [modifier]: { [name]: readTree(contents) as DesignTokens } }
+        [RESOLVER_NAMESPACE]: {
+          $modifiers: { [featureName]: { [option]: readTree(contents) as DesignTokens } }
         }
       };
     }
 
     return {
-      [CONTEXT_NAMESPACE]: {
+      [RESOLVER_NAMESPACE]: {
         $document: readTree(contents)
       }
     };

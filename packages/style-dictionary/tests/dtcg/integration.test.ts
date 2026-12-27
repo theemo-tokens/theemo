@@ -8,10 +8,10 @@ import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import { dtcgResolver } from '../../src/dtcg/resolver.js';
 import { registerTheemo } from '../../src/extend.js';
 import {
-  isContextualByPlatform,
-  isContextualToken,
+  isConstrainedByPlatform,
+  isConstrainedToken,
   isCSSProperty,
-  matchesContexts
+  matchesConstraints
 } from '../../src/index.js';
 
 import type StyleDictionaryInstance from 'style-dictionary';
@@ -30,7 +30,7 @@ async function build() {
   const dictionary = new StyleDictionary({
     source: dtcgResolver('theme.resolver.json'),
     parsers: ['theemo/dtcg/resolver'],
-    preprocessors: ['theemo/dtcg/interpreter', 'theemo/token'],
+    preprocessors: ['theemo/token-interpreter', 'theemo/token'],
     platforms: {
       css: {
         transformGroup: 'theemo',
@@ -51,21 +51,23 @@ async function build() {
             destination: 'vars.css',
             filter: (token) =>
               !isCSSProperty(token) &&
-              (matchesContexts(token, { 'color-scheme': ['light', 'dark'] }) ||
-                !isContextualToken(token))
+              (matchesConstraints(token, {
+                features: { 'color-scheme': ['light', 'dark'] }
+              }) ||
+                !isConstrainedToken(token))
           }
         ]
       },
       'density-compact': {
         transformGroup: 'theemo',
         buildPath: `${OUTPUT}/`,
-        contexts: { density: 'compact' },
+        constraints: { features: { density: 'compact' } },
         options: { outputReferences: true, showFileHeader: false },
         files: [
           {
             format: 'css/variables',
             destination: 'density-compact.css',
-            filter: isContextualByPlatform
+            filter: isConstrainedByPlatform
           }
         ]
       }
@@ -187,7 +189,7 @@ describe('dtcg css generation', () => {
     expect(css).not.toContain('--size-base:');
   });
 
-  test('density file contains only the varied tokens, resolved to the context value', () => {
+  test('density file contains only the varied tokens, resolved to the option value', () => {
     const css = fs.readFileSync(path.join(OUTPUT, 'density-compact.css'), 'utf8');
 
     expect(css).toContain('--size-step: 0.8;');

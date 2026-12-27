@@ -8,6 +8,9 @@ import { set } from './utils';
 
 import type { StyleDictionaryWriterConfig } from './config';
 
+/**
+ * @deprecated
+ */
 export default class StyleDictionaryWriter {
   private config: StyleDictionaryWriterConfig;
 

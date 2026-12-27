@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { CONTEXT_FILE, RESOLVER_FILE } from './parser.js';
+import { MODIFIER_FILE, RESOLVER_FILE } from './parser.js';
 
 /**
  * A single source step of a resolver document, the polyfill supports file
@@ -72,7 +72,7 @@ const STEP_REF = /^#\/(sets|modifiers)\/(.+)$/u;
  * export default {
  *   source: dtcgResolver('dtcg/super-theemo.resolver.json'),
  *   parsers: ['theemo/dtcg/resolver'],
- *   preprocessors: ['theemo/dtcg/interpreter', 'theemo/token']
+ *   preprocessors: ['theemo/token-interpreter', 'theemo/token']
  * };
  * ```
  *
@@ -134,17 +134,17 @@ export function dtcgResolver(resolverFile: string): string[] {
     }
 
     const modifier = document.modifiers?.[name];
-    const contexts = Object.entries(modifier?.contexts ?? {});
+    const options = Object.entries(modifier?.contexts ?? {});
 
     if (!modifier) {
       throw new Error(`[theemo/dtcg] modifier "${name}" of ${resolverFile} is not declared`);
     }
 
-    if (contexts.length === 0) {
+    if (options.length === 0) {
       throw new Error(`[theemo/dtcg] modifier "${name}" of ${resolverFile} declares no contexts`);
     }
 
-    if (contexts.length === 1) {
+    if (options.length === 1) {
       throw new Error(
         `[theemo/dtcg] modifier "${name}" of ${resolverFile} declares a single context, use a set`
       );
@@ -156,16 +156,17 @@ export function dtcgResolver(resolverFile: string): string[] {
       );
     }
 
-    for (const [context, sources] of contexts) {
+    for (const [option, sources] of options) {
       for (const source of sources ?? []) {
         const file = toFile(source);
-        const contextMatch = CONTEXT_FILE.exec(file);
+        const modifierMatch = MODIFIER_FILE.exec(file);
 
         // the parser namespaces files by their path, the document must not
-        // point somewhere else, otherwise contexts would silently mismatch
-        if (!contextMatch || contextMatch[1] !== name || contextMatch[2] !== context) {
+        // point somewhere else, otherwise modifier files would silently
+        // mismatch
+        if (!modifierMatch || modifierMatch[1] !== name || modifierMatch[2] !== option) {
           throw new Error(
-            `[theemo/dtcg] "${file}" must be located at modifiers/${name}/${context}.tokens.json to be interpreted by the resolver polyfill`
+            `[theemo/dtcg] "${file}" must be located at modifiers/${name}/${option}.tokens.json to be interpreted by the resolver polyfill`
           );
         }
 

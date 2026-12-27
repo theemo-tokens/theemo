@@ -85,20 +85,20 @@ test('isNoCSSProperty()', () => {
   ).toBeTruthy();
 });
 
-test('contextual token', () => {
+test('token with constrained entries (as the dtcg interpreter writes them)', () => {
   expect(
     isCSSProperty(
       toTransformedToken({
         value: [
           {
             value: 'black',
-            contexts: {
+            features: {
               'color-scheme': 'light'
             }
           },
           {
             value: 'white',
-            contexts: {
+            features: {
               'color-scheme': 'dark'
             }
           }

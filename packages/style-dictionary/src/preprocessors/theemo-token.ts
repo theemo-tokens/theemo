@@ -25,8 +25,8 @@ function copyDollarField(object: Record<string, PreprocessedTokens | DesignToken
  * fields starting with `$` to a non-`$` field.
  *
  * It is registered by {@link registerTheemo | registerTheemo()} and required
- * by the contextual hooks (`value/resolve-context`, `color/css/light-dark`),
- * they read `token.value`.
+ * by the hooks that read `token.value` (`value/resolve-constraint`,
+ * `color/css/light-dark`).
  *
  * @example
  *
@@ -44,6 +44,7 @@ function copyDollarField(object: Record<string, PreprocessedTokens | DesignToken
  * };
  * ```
  *
+ * @deprecated
  * @see {@link registerTheemo | `registerTheemo()`}
  * @see {@link https://styledictionary.com/reference/hooks/preprocessors/ | Style Dictionary: Preprocessor}
  */

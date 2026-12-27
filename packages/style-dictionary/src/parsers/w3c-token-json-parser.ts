@@ -33,6 +33,7 @@ function parse({ contents }: { contents: string }) {
  * StyleDictionary.registerParser(w3cTokenJsonParser);
  * ```
  *
+ * @deprecated
  * @see [Extending Style Dictionary](https://theemo.io/sync/style-dictionary/extensions)
  * @see {@link registerTheemo | `registerTheemo()`}
  * @see {@link https://styledictionary.com/reference/hooks/parsers/ | Style Dictionary: Parsers}

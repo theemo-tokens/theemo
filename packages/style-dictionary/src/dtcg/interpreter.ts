@@ -1,13 +1,13 @@
 import { THEEMO_EXTENSION } from '@theemo/tokens';
 
 import { set } from '../utils.js';
-import { CONTEXT_NAMESPACE } from './parser.js';
+import { RESOLVER_NAMESPACE } from './parser.js';
 
 import type { DtcgResolverDocument } from './resolver.js';
 import type { PreprocessedTokens } from 'style-dictionary';
 import type { DesignTokens, Preprocessor } from 'style-dictionary/types';
 
-interface ContextEntry {
+interface ComputedValue {
   value: unknown;
   transforms?: Record<string, number>;
 }
@@ -46,7 +46,7 @@ const walkTokens = (
   }
 };
 
-const authoredEntry = (token: Record<string, unknown>): ContextEntry => {
+const authoredEntry = (token: Record<string, unknown>): ComputedValue => {
   const extensions = token.$extensions as Record<string, unknown> | undefined;
   const theemo = extensions?.[THEEMO_EXTENSION] as Record<string, unknown> | undefined;
   const raw = token.$value;
@@ -67,10 +67,12 @@ const authoredEntry = (token: Record<string, unknown>): ContextEntry => {
   };
 };
 
-const entryKey = (entry: ContextEntry | undefined): string =>
+const entryKey = (entry: ComputedValue | undefined): string =>
   entry ? JSON.stringify([entry.value, entry.transforms]) : '\u0000';
 
-const contextNames = (
+// option names of a modifier, taken from the resolver document when it
+// declares them, otherwise from the modifier files seen by the parser
+const optionNames = (
   document: DtcgResolverDocument | undefined,
   modifier: string,
   fileNames: string[]
@@ -80,7 +82,7 @@ const contextNames = (
   return declared ? Object.keys(declared) : fileNames;
 };
 
-const defaultContext = (
+const defaultOption = (
   document: DtcgResolverDocument | undefined,
   modifier: string,
   names: string[]
@@ -114,17 +116,20 @@ function findToken(
 }
 
 /**
- * Preprocessor hook registered as `theemo/dtcg/interpreter`, this is the
- * source of every contextual value in this package.
+ * Preprocessor hook registered as `theemo/token-interpreter`, this is the
+ * source of every constrained value that this package interprets from a DTCG
+ * resolver document.
  *
  * Turns the namespaced modifier contexts of `theemo/dtcg/resolver` into
- * contextual values on the base tokens: `$value` becomes an array of
- * `{ value, transforms?, contexts: { [modifier]: context } }` entries, one per
- * modifier context. Modifier and context names are taken from the resolver
- * document verbatim, no interpretation happens here, that is the job of the
- * filters (`isContextualToken`, `matchesContexts`, `isContextualByPlatform`)
- * and transforms (`attribute/contexts`, `value/resolve-context`,
- * `color/css/light-dark`) at build time, where the output's context is known.
+ * constrained values on the base tokens: `$value` becomes an array of
+ * `{ value, transforms?, features: { [modifier]: option } }` entries, one per
+ * modifier option. This is the same shape theemo uses for its own constrained
+ * values, so the filters (`isConstrainedToken`, `matchesConstraints`) and
+ * transforms (`attribute/constraints`, `value/resolve-constraint`,
+ * `color/css/light-dark`) work on it. Feature and option names are taken from
+ * the resolver document verbatim, no interpretation happens here, that is the
+ * job of the platform `constraints` declaration at build time, where the
+ * output's feature values are known.
  *
  * Values are only compared, never resolved, references like `{palette.brand}`
  * stay intact within the entries. Style Dictionary resolves references deep
@@ -141,21 +146,22 @@ function findToken(
  * export default {
  *   source: dtcgResolver('dtcg/super-theemo.resolver.json'),
  *   parsers: ['theemo/dtcg/resolver'],
- *   preprocessors: ['theemo/dtcg/interpreter', 'theemo/token']
+ *   preprocessors: ['theemo/token-interpreter', 'theemo/token']
  * };
  * ```
  *
  * @see {@link dtcgResolver | Reads the resolver document and lists the files}
  * @see {@link dtcgParser | Routes those files into this preprocessor}
  * @see {@link https://styledictionary.com/reference/hooks/preprocessors/ | Style Dictionary: Preprocessor}
+ * @see {@link https://theemo.io/design-tokens/internals#constrained-values | Constrained values}
  */
-export const dtcgInterpreter: Preprocessor = {
-  name: 'theemo/dtcg/interpreter',
+export const theemoTokenInterpreter: Preprocessor = {
+  name: 'theemo/token-interpreter',
   preprocessor: (dictionary: PreprocessedTokens) => {
-    const namespace = (dictionary as Record<string, unknown>)[CONTEXT_NAMESPACE] as
+    const namespace = (dictionary as Record<string, unknown>)[RESOLVER_NAMESPACE] as
       | {
           $document?: DtcgResolverDocument;
-          $contexts?: Record<string, Record<string, DesignTokens>>;
+          $modifiers?: Record<string, Record<string, DesignTokens>>;
         }
       | undefined;
 
@@ -164,33 +170,33 @@ export const dtcgInterpreter: Preprocessor = {
     }
 
     // oxlint-disable-next-line no-dynamic-delete -- fixed hook namespace
-    delete (dictionary as Record<string, unknown>)[CONTEXT_NAMESPACE];
+    delete (dictionary as Record<string, unknown>)[RESOLVER_NAMESPACE];
 
     const document = namespace.$document;
-    const contexts = namespace.$contexts ?? {};
+    const modifiers = namespace.$modifiers ?? {};
 
-    // modifier -> context -> authored entries by token id, plus the modifier
+    // modifier -> option -> authored entries by token id, plus the modifier
     // order of the document for value precedence
-    const overrides: Record<string, Record<string, Record<string, ContextEntry | undefined>>> = {};
+    const overrides: Record<string, Record<string, Record<string, ComputedValue | undefined>>> = {};
     const modifierOrder: string[] = [];
-    // every context file seen per modifier, even when a token is not declared
-    // within it, those contexts still get entries falling back to the base
-    const fileContextNames: Record<string, string[]> = {};
+    // every option file seen per modifier, even when a token is not declared
+    // within it, those options still get entries falling back to the base
+    const fileOptionNames: Record<string, string[]> = {};
     // token type per id, only used to type tokens that must be seeded, taken
-    // from the first context file that mentions them
+    // from the first option file that mentions them
     const tokenTypes: Record<string, string | undefined> = {};
 
-    for (const [modifier, byContext] of Object.entries(contexts)) {
+    for (const [modifier, byOption] of Object.entries(modifiers)) {
       modifierOrder.push(modifier);
-      fileContextNames[modifier] = Object.keys(byContext);
+      fileOptionNames[modifier] = Object.keys(byOption);
 
-      for (const [context, tree] of Object.entries(byContext)) {
+      for (const [option, tree] of Object.entries(byOption)) {
         walkTokens(tree, [], (tokenPath, token, type) => {
           const id = tokenPath.join('.');
 
           overrides[id] ??= {};
           overrides[id][modifier] ??= {};
-          overrides[id][modifier][context] = authoredEntry(token);
+          overrides[id][modifier][option] = authoredEntry(token);
           tokenTypes[id] ??= type;
         });
       }
@@ -200,14 +206,14 @@ export const dtcgInterpreter: Preprocessor = {
       const tokenPath = id.split('.');
       const token = findToken(dictionary, tokenPath);
 
-      // tokens declared only in context files get their base token seeded from
-      // the default context values, so they land in the output
+      // tokens declared only in modifier files get their base token seeded
+      // from the default option values, so they land in the output
       if (!token) {
-        const [modifier, byContext] = Object.entries(byModifier)[0];
-        const names = contextNames(document, modifier, fileContextNames[modifier] ?? []);
+        const [modifier, options] = Object.entries(byModifier)[0];
+        const names = optionNames(document, modifier, fileOptionNames[modifier] ?? []);
         const seed =
-          byContext[defaultContext(document, modifier, names)] ??
-          Object.values(byContext).find((each) => each !== undefined);
+          options[defaultOption(document, modifier, names)] ??
+          Object.values(options).find((each) => each !== undefined);
 
         if (seed) {
           const type = tokenTypes[id];
@@ -230,7 +236,7 @@ export const dtcgInterpreter: Preprocessor = {
       const varied = modifierOrder.filter(
         (modifier) =>
           Object.hasOwn(byModifier, modifier) &&
-          contextNames(document, modifier, fileContextNames[modifier] ?? []).some(
+          optionNames(document, modifier, fileOptionNames[modifier] ?? []).some(
             (name) => entryKey(byModifier[modifier][name]) !== entryKey(base)
           )
       );
@@ -242,21 +248,21 @@ export const dtcgInterpreter: Preprocessor = {
       const combos = product(
         varied.map((modifier) => ({
           modifier,
-          names: contextNames(document, modifier, fileContextNames[modifier] ?? [])
+          names: optionNames(document, modifier, fileOptionNames[modifier] ?? [])
         }))
       );
-      const entries: (ContextEntry & { contexts: Record<string, string> })[] = [];
+      const entries: (ComputedValue & { features: Record<string, string> })[] = [];
       const seen = new Set<string>();
 
       for (const combo of combos) {
-        const contextTags: Record<string, string> = {};
-        let entry: ContextEntry = base;
+        const featureTags: Record<string, string> = {};
+        let entry: ComputedValue = base;
 
         for (const modifier of varied) {
-          const context = combo[modifier];
-          const declared = byModifier[modifier][context];
+          const option = combo[modifier];
+          const declared = byModifier[modifier][option];
 
-          contextTags[modifier] = context;
+          featureTags[modifier] = option;
 
           if (declared) {
             entry = declared;
@@ -266,7 +272,7 @@ export const dtcgInterpreter: Preprocessor = {
         const composed = {
           value: entry.value,
           ...(entry.transforms ? { transforms: entry.transforms } : {}),
-          contexts: contextTags
+          features: featureTags
         };
         const signature = JSON.stringify(composed);
 
@@ -279,7 +285,7 @@ export const dtcgInterpreter: Preprocessor = {
       target.$value = entries;
     }
 
-    // DTCG stores transforms in $extensions for plain values, the contextual
+    // DTCG stores transforms in $extensions for plain values, the constrained
     // model carries them on the value itself as { value, transforms }, the
     // shape 'color/transforms' consumes
     walkTokens(dictionary, [], (_tokenPath, token) => {

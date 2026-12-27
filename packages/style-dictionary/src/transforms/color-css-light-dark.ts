@@ -1,8 +1,6 @@
 import { findConstrainedValue, isColor, isConstrainedValue } from '@theemo/tokens';
 import type { ConstrainedValue, Token, TokenType, TokenValue } from '@theemo/tokens';
 
-import { findContextValue, isContextualValue } from '../filters/context.js';
-
 import type { TransformedToken } from 'style-dictionary';
 import type { Transform } from 'style-dictionary/types';
 
@@ -11,18 +9,10 @@ function findValueByFeature(
   featureName: string,
   featureValue: string
 ): string | undefined {
-  // theemo constraints first
   const val = findConstrainedValue(value, { features: { [featureName]: featureValue } });
 
   if (val && !Array.isArray(val)) {
     return val.value as string;
-  }
-
-  // then DTCG resolver contexts, same key/value pairs, sibling field
-  const entry = findContextValue(value, { [featureName]: featureValue });
-
-  if (entry && !Array.isArray(entry)) {
-    return entry.value as string;
   }
 
   return undefined;
@@ -50,7 +40,7 @@ export function transformColorLightDark(token: TransformedToken): string {
 function filter(token: TransformedToken) {
   const value = token.original.value as TokenValue<TokenType>;
 
-  if (isColor(token as Token) && (isConstrainedValue(value) || isContextualValue(value))) {
+  if (isColor(token as Token) && isConstrainedValue(value)) {
     const { light, dark } = getColorSchemeValues(token);
 
     return Boolean(light && dark);
@@ -61,15 +51,13 @@ function filter(token: TransformedToken) {
 
 /**
  * Will turn your token into the CSS `light-dark()` function, when a token
- * supports `light` and `dark` values for `color-scheme` feature rsp. context.
+ * supports `light` and `dark` values for the `color-scheme` feature.
  *
  * @example
  *
  * Turning this:
  *
- * ::: code-group
- *
- * ```json [Constrained token]
+ * ```json [tokens.json]
  * {
  *   "$value": [
  *     {
@@ -88,28 +76,6 @@ function filter(token: TransformedToken) {
  *   "$type": "color"
  * }
  * ```
- *
- * ```json [Contextual token]
- * {
- *   "$value": [
- *     {
- *       "value": "#12544a",
- *       "contexts": {
- *         "color-scheme": "light"
- *       }
- *     },
- *     {
- *       "value": "#80e5d6",
- *       "contexts": {
- *         "color-scheme": "dark"
- *       }
- *     }
- *   ],
- *   "$type": "color"
- * }
- * ```
- *
- * :::
  *
  * Into:
  *

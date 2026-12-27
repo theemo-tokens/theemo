@@ -19,7 +19,7 @@ describe('dtcgParser', () => {
     expect(pattern.test('dtcg/modifiers/density/notes.json')).toBeFalsy();
   });
 
-  test('namespaces modifier files by feature and context', () => {
+  test('namespaces modifier files by feature and option', () => {
     const result = parse('dtcg/modifiers/color-scheme/dark.tokens.json', {
       $schema: 'https://www.designtokens.org/schemas/2025.10/format.json',
       text: { normal: { $type: 'color', $value: '{palette.letters.light}' } }
@@ -27,7 +27,7 @@ describe('dtcgParser', () => {
 
     expect(result).toStrictEqual({
       theemoDtcg: {
-        $contexts: {
+        $modifiers: {
           'color-scheme': {
             dark: {
               text: { normal: { $type: 'color', $value: '{palette.letters.light}' } }
@@ -43,11 +43,11 @@ describe('dtcgParser', () => {
       spacing: { density: { $type: 'number', $value: 0.8 } }
     }) as {
       theemoDtcg: {
-        $contexts: Record<string, Record<string, { spacing: { density: { $value: unknown } } }>>;
+        $modifiers: Record<string, Record<string, { spacing: { density: { $value: unknown } } }>>;
       };
     };
 
-    expect(result.theemoDtcg.$contexts.density.compact.spacing.density.$value).toBe(0.8);
+    expect(result.theemoDtcg.$modifiers.density.compact.spacing.density.$value).toBe(0.8);
   });
 
   test('captures the resolver document', () => {
