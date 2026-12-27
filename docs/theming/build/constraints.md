@@ -27,7 +27,9 @@ Theemo extends [Style Dictionary](./style-dictionary.md) and
 [Terrazzo](./terrazzo.md) with interpreters to transfer knowledge from resolvers
 to the token itself to allow for modern, platform-native transforms.
 
-## Input
+## Interpreter
+
+### Input
 
 ```json [density.tokens.json]
 {
@@ -60,7 +62,9 @@ to the token itself to allow for modern, platform-native transforms.
 }
 ```
 
-## Configuration
+## Build
+
+### Configuration
 
 In order to filter for tokens, we will set the `constraints` on the platform
 itself and then use the `isConstrainedByPlatform()` to match tokens against them.
@@ -162,7 +166,7 @@ export default {
 };
 ```
 
-## Output
+### Output
 
 ::: code-group
 

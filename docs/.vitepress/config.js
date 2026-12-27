@@ -167,26 +167,31 @@ export default withMermaid(
             ],
           },
           {
-            text: "Figma",
+            text: "Tools",
             items: [
-              { text: "Overview", link: "/sync/figma/overview" },
-              { text: "Reader", link: "/sync/figma/reader" },
-              { text: "Plugins", link: "/sync/figma/plugins" },
-            ],
-          },
-          {
-            text: "Style Dictionary",
-            items: [
-              { text: "Overview", link: "/sync/style-dictionary/overview" },
-              { text: "Writer", link: "/sync/style-dictionary/writer" },
-            ],
-          },
-          {
-            text: "DTCG",
-            items: [
-              { text: "Overview", link: "/sync/dtcg/overview" },
-              { text: "Reader", link: "/sync/dtcg/reader" },
-              { text: "Writer", link: "/sync/dtcg/writer" },
+              {
+                text: "Figma",
+                items: [
+                  { text: "Overview", link: "/sync/figma/overview" },
+                  { text: "Reader", link: "/sync/figma/reader" },
+                  { text: "Plugins", link: "/sync/figma/plugins" },
+                ],
+              },
+              {
+                text: "Style Dictionary",
+                items: [
+                  { text: "Overview", link: "/sync/style-dictionary/overview" },
+                  { text: "Writer", link: "/sync/style-dictionary/writer" },
+                ],
+              },
+              {
+                text: "DTCG",
+                items: [
+                  { text: "Overview", link: "/sync/dtcg/overview" },
+                  { text: "Reader", link: "/sync/dtcg/reader" },
+                  { text: "Writer", link: "/sync/dtcg/writer" },
+                ],
+              },
             ],
           },
         ],
@@ -290,6 +295,12 @@ export default withMermaid(
               { text: "Getting Started", link: "/getting-started" },
               { text: "Usage Scenarios", link: "/usage-scenarios" },
               { text: "Token Pipeline", link: "/token-pipeline" },
+            ],
+          },
+          {
+            items: [
+              { text: "Guidelines", link: "/guidelines" },
+              { text: "DTCG & Theemo", link: "/dtcg" },
             ],
           },
         ],
