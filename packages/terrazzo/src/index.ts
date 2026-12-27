@@ -8,9 +8,3 @@ export {
   isNoCSSProperty,
   matchesConstraints
 } from './constraints';
-
-export type {
-  ConstrainedValue as ConstrainedEntry,
-  Permutation,
-  TerrazzoTransformOptions
-} from './constraints';
