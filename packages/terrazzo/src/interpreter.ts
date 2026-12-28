@@ -1,6 +1,4 @@
-import { THEEMO_EXTENSION } from '@theemo/tokens';
-
-import { clearAnnotations, annotate } from './constraints.js';
+import { annotate, clearAnnotations, transformsOf } from './constraints.js';
 
 import type { ConstrainedValue, Permutation } from './constraints.js';
 import type { Plugin, TokenNormalized } from '@terrazzo/parser';
@@ -9,14 +7,6 @@ const rawValueOf = (token: TokenNormalized): unknown => {
   const original = token.originalValue as { $value?: unknown } | undefined;
 
   return original?.$value ?? token.$value;
-};
-
-const transformsOf = (token: TokenNormalized): Record<string, number> | undefined => {
-  const theemo = token.$extensions?.[THEEMO_EXTENSION] as
-    | { transforms?: Record<string, number> }
-    | undefined;
-
-  return theemo?.transforms;
 };
 
 const authored = (token: TokenNormalized | undefined): ConstrainedValue | undefined => {

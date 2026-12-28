@@ -1,6 +1,4 @@
-import { THEEMO_EXTENSION } from '@theemo/tokens';
-
-import { entriesOf } from './constraints.js';
+import { entriesOf, transformsOf } from './constraints.js';
 
 import type { ConstrainedValue, TerrazzoTransformOptions } from './constraints.js';
 import type { TokenNormalized } from '@terrazzo/parser';
@@ -41,14 +39,6 @@ function renderEntry(entry: ConstrainedValue, options: TerrazzoTransformOptions)
   }
 
   return entry.transforms ? hsl(base, entry.transforms) : base;
-}
-
-function transformsOf(token: TokenNormalized): Record<string, number> | undefined {
-  const theemo = token.$extensions?.[THEEMO_EXTENSION] as
-    | { transforms?: Record<string, number> }
-    | undefined;
-
-  return theemo?.transforms;
 }
 
 /**

@@ -31,6 +31,14 @@ const hasReference = (value: unknown): boolean => {
   return false;
 };
 
+export const transformsOf = (token: TokenNormalized): Record<string, number> | undefined => {
+  const theemo = token.$extensions?.[THEEMO_EXTENSION] as
+    | { transforms?: Record<string, number> }
+    | undefined;
+
+  return theemo?.transforms;
+};
+
 /** A resolved permutation, what `options.permutation` carries. */
 export type Permutation = Record<string, string>;
 
@@ -90,18 +98,36 @@ export function matchesConstraints(token: TokenNormalized, constraints: Constrai
   );
 }
 
+/** Checks whether a token contains a transform. */
+export function isComputedToken(token: TokenNormalized): boolean {
+  return (
+    transformsOf(token) !== undefined ||
+    (entriesOf(token.id) ?? []).some((entry) => entry.transforms !== undefined)
+  );
+}
+
+/** Checks whether a token contains NO transforms. */
+export function isNoComputedToken(token: TokenNormalized): boolean {
+  return !isComputedToken(token);
+}
+
+/** Check whether a token references another token. */
+export function isReferenceToken(token: TokenNormalized): boolean {
+  return hasReference(authoredValueOf(token));
+}
+
+/** Check whether a token has NO reference to another token. */
+export function isNoReferenceToken(token: TokenNormalized): boolean {
+  return !isReferenceToken(token);
+}
+
 /**
  * Checks whether a token can be formatted into a CSS `@property`.
  */
 export function isCSSProperty(token: TokenNormalized): boolean {
-  const authored = authoredValueOf(token);
-  const theemo = token.$extensions?.[THEEMO_EXTENSION] as
-    | { transforms?: Record<string, number> }
-    | undefined;
-
   return (
-    !hasReference(authored) &&
-    theemo?.transforms === undefined &&
+    !hasReference(authoredValueOf(token)) &&
+    transformsOf(token) === undefined &&
     !isConstrainedToken(token) &&
     CSS_PROPERTY_TYPES.has(token.$type)
   );

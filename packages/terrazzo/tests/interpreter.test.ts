@@ -5,7 +5,15 @@ import path from 'node:path';
 import { defineConfig, Logger, parse } from '@terrazzo/parser';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 
-import { isConstrainedToken, isCSSProperty, matchesConstraints } from '../src/constraints.js';
+import {
+  isComputedToken,
+  isConstrainedToken,
+  isCSSProperty,
+  isNoComputedToken,
+  isNoReferenceToken,
+  isReferenceToken,
+  matchesConstraints
+} from '../src/constraints.js';
 import { theemoTokenInterpreter } from '../src/interpreter.js';
 
 import type { TokenNormalized } from '@terrazzo/parser';
@@ -154,5 +162,19 @@ describe('theemoTokenInterpreter', () => {
     expect(isCSSProperty(tokens['color.brand'])).toBeFalsy();
     expect(isCSSProperty(tokens['color.ramp'])).toBeFalsy();
     expect(isCSSProperty(tokens['text.normal'])).toBeFalsy();
+  });
+
+  test('isComputedToken detects theemo transforms', () => {
+    expect(isComputedToken(tokens['color.ramp'])).toBeTruthy();
+    expect(isComputedToken(tokens['color.dark'])).toBeFalsy();
+    expect(isNoComputedToken(tokens['color.dark'])).toBeTruthy();
+    expect(isNoComputedToken(tokens['color.ramp'])).toBeFalsy();
+  });
+
+  test('isReferenceToken detects aliases', () => {
+    expect(isReferenceToken(tokens['color.brand'])).toBeTruthy();
+    expect(isReferenceToken(tokens['text.normal'])).toBeTruthy();
+    expect(isReferenceToken(tokens['color.dark'])).toBeFalsy();
+    expect(isNoReferenceToken(tokens['size.base'])).toBeTruthy();
   });
 });
