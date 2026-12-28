@@ -1,0 +1,77 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "intent": {
+    "alternate": {
+      "base": {
+        "background": {
+          "$type": "color",
+          "$value": "{palette.adjacent.500}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{palette.letters.light}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{intent.alternate.base.background}"
+        }
+      },
+      "hover": {
+        "background": {
+          "$type": "color",
+          "$value": "{palette.adjacent.400}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{intent.alternate.hover.background}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{intent.alternate.base.text}"
+        }
+      },
+      "active": {
+        "background": {
+          "$type": "color",
+          "$value": "{palette.adjacent.300}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{intent.alternate.active.background}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{intent.alternate.base.text}"
+        }
+      },
+      "disabled": {
+        "background": {
+          "$type": "color",
+          "$value": "{intent.alternate.base.background}",
+          "$extensions": {
+            "io.theemo": {
+              "transforms": {
+                "alpha": -35
+              }
+            }
+          }
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{intent.alternate.base.text}",
+          "$extensions": {
+            "io.theemo": {
+              "transforms": {
+                "alpha": -35
+              }
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{intent.alternate.disabled.background}"
+        }
+      }
+    }
+  }
+}

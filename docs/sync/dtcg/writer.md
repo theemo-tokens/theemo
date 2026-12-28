@@ -14,7 +14,7 @@ export default defineConfig({
   sync: {
     writer: {
       targets: dtcgWriter({
-        directory: 'dtcg'
+        directory: 'tokens'
       })
     }
   }
@@ -26,7 +26,7 @@ export default defineConfig({
 Given a token `intent.action.background` constrained by the `color-scheme`
 feature, the writer produces:
 
-```
+```txt
 dtcg/
   intent.tokens.json                 # the base value (first constrained entry)
   modifiers/color-scheme/light.tokens.json
@@ -44,22 +44,27 @@ usable on their own), but carries no constraint data itself.
 
 Computed values (`{ value, transforms }`) are the one theemo concept which needs
 an extension slot, as the spec has no notion of derived values. The transforms
-are written to `$extensions["io.theemo"].computed`, on the token for a plain
+are written to `$extensions["io.theemo"].transforms`, on the token for a plain
 value and on the entry inside the context file for a constrained one.
 
 ## Configuration
 
-- `directory` - output directory, defaults to `tokens`
-- `name` - design system name, also the resolver file name, defaults to `theemo`
-- `resolverFile` - resolver file name, defaults to `${name}.resolver.json`
-- `writeResolver` - write a resolver at all, defaults to `true`
-- `schema` - add `$schema` references to the files, defaults to `true`
-- `setForToken(token)` - the resolver set a token belongs to, defaults to `base`
-- `fileForToken(token)` - file (no extension) for a token, defaults to the first
-  name segment
-- `pathForToken(token)` - path within the file, defaults to the dotted name split
-- `getModifier(constraint, token)` - where a constrained value is written, see below
-- `dataForToken(token)` - extra properties stored in `$extensions["io.theemo"].data`
+The design system name (the resolver file name and its `name`) is read from
+`theemo.name` in your `package.json`. If it is empty, the writer falls back to
+`theemo` and prints how to set it.
+
+Customize where and how tokens are written. Full types, defaults and examples
+live in the [DTCG Writer Options](../../config/sync/dtcg-writer.md):
+
+- [`directory`](../../config/sync/dtcg-writer.md#directory)
+- [`resolverFile`](../../config/sync/dtcg-writer.md#resolverfile)
+- [`writeResolver`](../../config/sync/dtcg-writer.md#writeresolver)
+- [`schema`](../../config/sync/dtcg-writer.md#schema)
+- [`setForToken()`](../../config/sync/dtcg-writer.md#setfortoken)
+- [`fileForToken()`](../../config/sync/dtcg-writer.md#filefortoken)
+- [`pathForToken()`](../../config/sync/dtcg-writer.md#pathfortoken)
+- [`getModifier()`](../../config/sync/dtcg-writer.md#getmodifier)
+- [`dataForToken()`](../../config/sync/dtcg-writer.md#datafortoken)
 
 ## Constraints onto modifiers
 
@@ -68,22 +73,11 @@ named after that feature, using the feature value as the context. So a value
 constrained by `{ 'color-scheme': 'dark' }` lands in
 `modifiers/color-scheme/dark.tokens.json`.
 
-Values that the resolver cannot express - a `scope` constraint, or several
-features at once - stay on the base token in `$extensions["io.theemo"].constraints`.
-The reader restores them, so a write followed by a read keeps them intact.
+A value constrained by `scope` alone goes to a `scope` modifier, which the reader
+maps back onto a scope constraint. Values the resolver cannot express - a scope
+combined with features, or several features at once - have no modifier equivalent,
+so the writer skips them with a warning.
 
-Override `getModifier()` to route values differently, for example to fold a
-density feature into the theme modifier:
-
-```ts
-dtcgWriter({
-  getModifier(constraint) {
-    const scheme = constraint.features?.['color-scheme'];
-    const density = constraint.features?.density;
-
-    if (scheme) {
-      return { modifier: 'theme', context: density ? `${scheme}-${density}` : scheme };
-    }
-  }
-})
-```
+Override
+[`getModifier()`](../../config/sync/dtcg-writer.md#getmodifier) to route values
+differently, for example to fold a density feature into the theme modifier.

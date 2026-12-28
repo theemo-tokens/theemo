@@ -2,10 +2,12 @@
 
 Tokens not only have a name and a value, they carry on a lot more data, which when given proper meaning is a knowledgeable resource.
 
-The [Design Tokens W3C Community Group](https://www.designtokens.org) is working on [Design Token Format Module](https://design-tokens.github.io/community-group/format/), a specification that contains a schema to catalog design tokens with their respective data. At the time of writing, the spec is available as draft and they requesting feedback from the community for improvements - head over to their [Github repository](https://github.com/design-tokens/community-group) to provide a helping hand.
-They have done a fantastic job in formulating a grammar for token related fields (prefixed with a `$` sigil, e.g. `$value`) and allowing custom fields (everything not prefixed with a `$` - some exceptions such as groups). The defined token related fields convey the details of tokens, e.g. typed values.
+The [Design Tokens W3C Community Group](https://www.designtokens.org) has
+published the [Design Tokens Technical Reports 2025.10](https://www.designtokens.org/tr/2025.10/), a
+specification that contains a schema to catalog design tokens with their
+respective data. The grammar uses `$` prefixed fields (e.g. `$value`) and allows custom fields (everything not prefixed with a `$` - some exceptions such as groups). The defined token related fields convey the details of tokens, e.g. typed values.
 
-This series uncovered more details describing a token. More data helps for informed decision on filtering, sorting or mapping tokens, when translating them from one tool/format into another. Following is an explanation of additional properties, and when needed can be added as custom fields in your tokens. They may or may not be included in the specification - depending whether the need arises.
+More data helps for informed decision on filtering, sorting or mapping tokens, when translating them from one tool/format into another. Following is an explanation of additional properties, and when needed can be added as custom fields in your tokens. They may or may not be included in the specification - depending whether the need arises.
 
 ## Tiers / Levels
 
@@ -66,14 +68,49 @@ Technically there is no difference to the formula used for modular scales, a fun
 
 Having harmonic and automatic color palettes in your design editor, that would adjust the palette when the main color is changed is still to far in the future but this would provide the technological base for it.
 
-## Constrained Values
+## Conditional Values
 
 Your theme defines its supported [capabilities (features and scopes)](./theming.md#features).
 These are constraints to a token, as they make values for a certain set of
 features they are meant for.
 
-A token with different values for light and dark color scheme can be represented
-as:
+The [DTCG Resolver Module](https://www.designtokens.org/tr/2025.10/resolver)
+lists sets and modifiers to alter the value of a design token.
+
+- [Sets](https://www.designtokens.org/tr/2025.10/resolver/#sets) are collections
+of design tokens and any selection can form a [theme](./theming.md)
+- [Modifiers](https://www.designtokens.org/tr/2025.10/resolver/#modifiers) allow
+  for conditional values through different contexts
+
+::: code-group
+
+```json [resolver.json]
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/resolver.json",
+  "modifiers": {
+    "color-scheme": {
+      "contexts": {
+        "light": [
+          {
+            "$ref": "./modifiers/color-scheme/light.tokens.json"
+          }
+        ],
+        "dark": [
+          {
+            "$ref": "./modifiers/color-scheme/dark.tokens.json"
+          }
+        ]
+      },
+      "default": "light"
+    },
+  },
+  // ...
+}
+```
+
+:::
+
+Theemo interpretes them into one token with a constrained value:
 
 ```json [token]
 {

@@ -1,61 +1,28 @@
 # Style Dictionary
 
-Style Dictionary is great to turn your tokens into CSS and thanks to its open
-architecture Theemo offers extensions to generate the right formats.
+[Style Dictionary](https://styledictionary.com) can generate tokens for multiple
+platforms (CSS, Android, iOS) but they can also be used to generate tokens for
+the _same platform_ but under _different constraints_.
 
-Style Dictionary can generate tokens for multiple platforms (CSS, Android, iOS)
-but they can also be used to generate tokens for the _same platform_ but under
-_different constraints_.
-
-Find them here:
-
-- [CSS `@property` Tokens](./css-at-property.md)
-- [CSS Custom Properties & Color Scheme Tokens](./css-custom-properties-light-dark.md)
-- [CSS Color Transforms](./css-color-transforms.md)
-- [Constrained Tokens](./constraints.md)
-
-And see the [full example](example.md) to see all of them in action.
-
-## Constrained Tokens
-
-For converting tokens with multiple values (Theemo calls them [_constrained
-values_](../../design-tokens/internals.md#constrained-values)) two practices
-have been established for Style Dictionary: Multiple files (one for each
-constraint) or single file tokens (with multiple values).
-
-Here is a comparison:
-
-| Criteria | Multi File | Single File |
-| -------- | ---------- | ----------- |
-| Knowledge | Knowledge is with the file itself (filename?) | Knowledge stays with the token |
-| Reading | You see all tokens for one constraint | You see all constrained values for one token |
-| Authoring | Better at changing values for one constraint | Better changing on a token-by-token basis |
-| Building | Not all conversion of token into CSS are possible (knowledge is somewhere else) | All knowledge is available, every conversion is possible |
-
-For most of the time multi vs. single file is a choice of personal flavor and
-technology can greatly assisst here (using Figma, PenPot or Token Studio).
-When it comes to token conversion into platform (eg CSS) values, the single file
-approach shows its advantage, as all the knowledge needed to transform a token
-already is present on the token.
-
-Theemo supports the idea of constrained values and the provided
-extensions bring this support into Style Dictionary.
-
-## Register Theemo Extensions
+## Setup
 
 To use all provided extension, register them all at once in the [config for Style
-Dictionary](https://styledictionary.com/reference/config/) (which by
-default is `config.js`). Without any constraints being used, the
-configuration for Style Dictionary is fairly small and straight forward:
+Dictionary](https://styledictionary.com/reference/config/).
 
-```js [config.js] twoslash
+At the time of writing Style Dictionary cannot read from a [DTCG
+resolver](https://www.designtokens.org/tr/2025.10/resolver/), so
+this is provided by Theemo and you have everything at your disposal.
+
+```js [config.js] {2-4,7-9} twoslash
 import StyleDictionary from 'style-dictionary';
-import { registerTheemo } from '@theemo/style-dictionary';
+import { dtcgResolver, registerTheemo } from '@theemo/style-dictionary';
 
 registerTheemo(StyleDictionary);
 
 export default {
-  source: ['tokens/**/*.json'],
+  source: dtcgResolver('tokens/super-theemo.resolver.json'),
+  parsers: ['theemo/dtcg/parser'],
+  preprocessors: ['theemo/token-interpreter', 'theemo/token'],
   platforms: {
     base: {
       transformGroup: 'theemo',
@@ -71,20 +38,41 @@ export default {
 };
 ```
 
+## Theemo Extensions
+
 With
 [`registerTheemo()`](../../api/@theemo/style-dictionary/functions/registerTheemo.md)
 you have access to the following:
 
 - Preprocessors
-  - [`theemo/token`](./style-dictionary/preprocessors.md#theemo-token) (Style Dictionary >= v4)
+  - [`theemo/token`](../../api/@theemo/style-dictionary/variables/theemoTokenPreprocessor.md)
+    (Style Dictionary >= v4)
+  - [`theemo/token-interpreter`](../../api/@theemo/style-dictionary/variables/theemoTokenInterpreter.md)
 - Parsers
-  - [W3C Parser](./style-dictionary/parsers.md#w3c-parser) (Style Dictionary < v4)
+  - [W3C Parser](../../api/@theemo/style-dictionary/variables/w3cTokenJsonParser.md) (Style Dictionary < v4)
+  - [`theemo/dtcg/parser`](../../api/@theemo/style-dictionary/variables/dtcgParser.md)
 - Formats
-  - [`css/properties`](./style-dictionary/formats.md#css-properties)
+  - [`css/properties`](../../api/@theemo/style-dictionary/variables/cssPropertiesFormater.md)
 - Transforms
-  - [`attribute/constraints`](./style-dictionary/transforms.md#attribute-constraints)
-  - [`value/resolve-constraint`](./style-dictionary/transforms.md#value-resolve-constraint)
-  - [`color/transforms`](./style-dictionary/transforms.md#color-transforms)
-  - [`color/css/light-dark`](./style-dictionary/transforms.md#color-css-light-dark)
+  - [`attribute/constraints`](../../api/@theemo/style-dictionary/variables/attributeConstraintsTransform.md)
+  - [`value/resolve-constraint`](../../api/@theemo/style-dictionary/variables/valueResolveConstraintTransform.md)
+  - [`color/transforms`](../../api/@theemo/style-dictionary/variables/colorTransform.md)
+  - [`color/css/light-dark`](../../api/@theemo/style-dictionary/variables/colorCssLightDarkTransform.md)
 - Transform Groups
-  - [`theemo`](./style-dictionary/transform-groups.md#theemo)
+  - [`theemo`](../../api/@theemo/style-dictionary/variables/theemoTransformGroup.md)
+
+## Filter
+
+Theemo provides its filters for advanced [filtering](../../guidelines.md#filtering) in Style
+Dictionary.
+
+- [`isConstrainedToken()`](../../api/@theemo/style-dictionary/functions/isConstrainedToken.md)
+- [`isNoConstrainedToken()`](../../api/@theemo/style-dictionary/functions/isNoConstrainedToken.md)
+- [`isConstrainedByPlatform()`](../../api/@theemo/style-dictionary/functions/isConstrainedByPlatform.md)
+- [`matchesConstraints()`](../../api/@theemo/style-dictionary/functions/matchesConstraints.md)
+- [`isComputedToken()`](../../api/@theemo/style-dictionary/functions/isComputedToken.md)
+- [`isNoComputedToken()`](../../api/@theemo/style-dictionary/functions/isNoComputedToken.md)
+- [`isCSSProperty()`](../../api/@theemo/style-dictionary/functions/isCSSProperty.md)
+- [`isNoCSSProperty()`](../../api/@theemo/style-dictionary/functions/isNoCSSProperty.md)
+- [`isReferenceToken()`](../../api/@theemo/style-dictionary/functions/isReferenceToken.md)
+- [`isNoReferenceToken()`](../../api/@theemo/style-dictionary/functions/isNoReferenceToken.md)

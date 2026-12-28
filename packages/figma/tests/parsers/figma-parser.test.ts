@@ -56,21 +56,21 @@ describe('Figma Parser', () => {
       const tokens = getTokens();
       const grey = tokens.find((t) => t.name === 'grey');
 
-      expect(grey?.type).toBe('color');
+      expect(grey?.$type).toBe('color');
     });
 
     test('typography', () => {
       const tokens = getTokens();
       const prose = tokens.find((t) => t.name === 'prose');
 
-      expect(prose?.type).toBe('typography');
+      expect(prose?.$type).toBe('typography');
     });
 
     test('shadow', () => {
       const tokens = getTokens(true);
       const containerShadow = tokens.find((t) => t.name === 'shadow.decent');
 
-      expect(containerShadow?.type).toBe('shadow');
+      expect(containerShadow?.$type).toBe('shadow');
     });
 
     test.skip('shadow with reference', () => {
@@ -79,7 +79,7 @@ describe('Figma Parser', () => {
 
       // it is not mandatory to have this as 'shadow', because 'undefined' would
       // be valid, too
-      expect(containerShadow?.type).toBe('shadow');
+      expect(containerShadow?.$type).toBe('shadow');
     });
   });
 
@@ -88,18 +88,18 @@ describe('Figma Parser', () => {
       const tokens = getTokens();
       const grey = tokens.find((t) => t.name === 'grey');
 
-      expect(grey?.value).toBe('#d9d9d9');
+      expect(grey?.$value).toBe('#d9d9d9');
     });
 
     test('typography', () => {
       const tokens = getTokens();
       const prose = tokens.find((t) => t.name === 'prose');
 
-      expect(prose?.value).toStrictEqual({
+      expect(prose?.$value).toStrictEqual({
         fontFamily: 'Inter',
-        fontSize: '16px',
+        fontSize: { value: 16, unit: 'px' },
         fontWeight: 400,
-        letterSpacing: '0',
+        letterSpacing: { value: 0, unit: 'px' },
         lineHeight: 1.21,
         textTransform: 'none'
       });
@@ -109,12 +109,12 @@ describe('Figma Parser', () => {
       const tokens = getTokens(true);
       const decent = tokens.find((t) => t.name === 'shadow.decent');
 
-      expect(decent?.value).toStrictEqual({
+      expect(decent?.$value).toStrictEqual({
         color: 'rgba(0, 0, 0, 0.25)',
-        offsetX: '0',
-        offsetY: '4px',
-        blur: '4px',
-        spread: '0'
+        offsetX: { value: 0, unit: 'px' },
+        offsetY: { value: 4, unit: 'px' },
+        blur: { value: 4, unit: 'px' },
+        spread: { value: 0, unit: 'px' }
       });
     });
 
@@ -122,20 +122,20 @@ describe('Figma Parser', () => {
       const tokens = getTokens(true);
       const decent = tokens.find((t) => t.name === 'shadow.moar');
 
-      expect(decent?.value).toStrictEqual([
+      expect(decent?.$value).toStrictEqual([
         {
           color: 'rgba(0, 0, 0, 0.25)',
-          offsetX: '0',
-          offsetY: '6px',
-          blur: '6px',
-          spread: '0'
+          offsetX: { value: 0, unit: 'px' },
+          offsetY: { value: 6, unit: 'px' },
+          blur: { value: 6, unit: 'px' },
+          spread: { value: 0, unit: 'px' }
         },
         {
           color: 'rgba(0, 0, 0, 0.25)',
-          offsetX: '0',
-          offsetY: '3px',
-          blur: '3px',
-          spread: '0'
+          offsetX: { value: 0, unit: 'px' },
+          offsetY: { value: 3, unit: 'px' },
+          blur: { value: 3, unit: 'px' },
+          spread: { value: 0, unit: 'px' }
         }
       ]);
     });

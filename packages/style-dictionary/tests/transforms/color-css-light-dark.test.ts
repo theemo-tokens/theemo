@@ -40,3 +40,47 @@ test('transformColorLightDark()', () => {
     )
   ).toBe('');
 });
+
+test('transformColorLightDark() reads the entries the dtcg interpreter wrote', () => {
+  expect(
+    transformColorLightDark(
+      toTransformedToken({
+        value: [
+          {
+            value: '{palette.letters.dark}',
+            features: {
+              'color-scheme': 'light'
+            }
+          },
+          {
+            value: '{palette.letters.light}',
+            features: {
+              'color-scheme': 'dark'
+            }
+          }
+        ]
+      })
+    )
+  ).toBe('light-dark({palette.letters.dark}, {palette.letters.light})');
+
+  expect(
+    transformColorLightDark(
+      toTransformedToken({
+        value: [
+          {
+            value: 'white',
+            features: {
+              theme: 'dark'
+            }
+          },
+          {
+            value: 'black',
+            features: {
+              theme: 'light'
+            }
+          }
+        ]
+      })
+    )
+  ).toBe('');
+});

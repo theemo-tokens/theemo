@@ -1,0 +1,84 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "intent": {
+    "action": {
+      "base": {
+        "background": {
+          "$type": "color",
+          "$value": "{palette.brand.500}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{intent.action.base.background}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{palette.letters.brand-highlight}"
+        }
+      },
+      "hover": {
+        "background": {
+          "$type": "color",
+          "$value": "{palette.brand.400}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{intent.action.hover.background}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{intent.action.base.text}"
+        }
+      },
+      "active": {
+        "background": {
+          "$type": "color",
+          "$value": "{palette.brand.300}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{intent.action.active.background}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{intent.action.base.text}"
+        }
+      },
+      "disabled": {
+        "background": {
+          "$type": "color",
+          "$value": "{intent.action.base.background}",
+          "$extensions": {
+            "io.theemo": {
+              "transforms": {
+                "alpha": -35
+              }
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{intent.action.base.border}",
+          "$extensions": {
+            "io.theemo": {
+              "transforms": {
+                "alpha": -35
+              }
+            }
+          }
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{intent.action.base.text}",
+          "$extensions": {
+            "io.theemo": {
+              "transforms": {
+                "alpha": -35
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

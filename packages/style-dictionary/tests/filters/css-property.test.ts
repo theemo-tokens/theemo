@@ -84,3 +84,27 @@ test('isNoCSSProperty()', () => {
     )
   ).toBeTruthy();
 });
+
+test('token with constrained entries (as the dtcg interpreter writes them)', () => {
+  expect(
+    isCSSProperty(
+      toTransformedToken({
+        value: [
+          {
+            value: 'black',
+            features: {
+              'color-scheme': 'light'
+            }
+          },
+          {
+            value: 'white',
+            features: {
+              'color-scheme': 'dark'
+            }
+          }
+        ],
+        type: 'color'
+      })
+    )
+  ).toBeFalsy();
+});

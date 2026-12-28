@@ -1,8 +1,8 @@
 import { isColor } from '../filters/is-color';
+import { isComputedValue } from '../filters/is-computed-value';
 import { transformColorValue } from './transform-color-value';
 
 import type { Token } from '../token';
-import type { ComputedValue } from '../token-types';
 
 /**
  * Applies transformations to the token value
@@ -11,8 +11,12 @@ import type { ComputedValue } from '../token-types';
  * @returns the token with the transforms applied
  */
 export function transformTokenValue(token: Token): Token {
-  if (isColor(token)) {
-    token.value = transformColorValue(token.value as ComputedValue<'color'>);
+  if (isColor(token) && token.$value && isComputedValue(token.$value)) {
+    const value = token.$value;
+
+    token.$value = Array.isArray(value)
+      ? value.map((computed) => ({ value: transformColorValue(computed) }))
+      : transformColorValue(value);
   }
 
   return token;

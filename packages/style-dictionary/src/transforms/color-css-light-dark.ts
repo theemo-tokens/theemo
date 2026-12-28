@@ -1,17 +1,17 @@
 import { findConstrainedValue, isColor, isConstrainedValue } from '@theemo/tokens';
-import type { ConstrainedValue, Token, TokenType } from '@theemo/tokens';
+import type { ConstrainedValue, Token, TokenType, TokenValue } from '@theemo/tokens';
 
 import type { TransformedToken } from 'style-dictionary';
 import type { Transform } from 'style-dictionary/types';
 
 function findValueByFeature(
-  value: ConstrainedValue<TokenType> | ConstrainedValue<TokenType>[],
+  value: ConstrainedValue<TokenType>,
   featureName: string,
   featureValue: string
 ): string | undefined {
   const val = findConstrainedValue(value, { features: { [featureName]: featureValue } });
 
-  if (val) {
+  if (val && !Array.isArray(val)) {
     return val.value as string;
   }
 
@@ -38,7 +38,9 @@ export function transformColorLightDark(token: TransformedToken): string {
 }
 
 function filter(token: TransformedToken) {
-  if (isColor(token as Token) && isConstrainedValue(token.original.value)) {
+  const value = token.original.value as TokenValue<TokenType>;
+
+  if (isColor(token as Token) && isConstrainedValue(value)) {
     const { light, dark } = getColorSchemeValues(token);
 
     return Boolean(light && dark);
@@ -49,13 +51,13 @@ function filter(token: TransformedToken) {
 
 /**
  * Will turn your token into the CSS `light-dark()` function, when a token
- * supports `light` and `dark` `color-scheme` constraint.
+ * supports `light` and `dark` values for the `color-scheme` feature.
  *
  * @example
  *
  * Turning this:
  *
- * ```json
+ * ```json [tokens.json]
  * {
  *   "$value": [
  *     {
@@ -82,6 +84,10 @@ function filter(token: TransformedToken) {
  *   --token-name: light-dark(#12544a, #80e5d6);
  * }
  * ```
+ *
+ * @see {@link registerTheemo | `registerTheemo()`}
+ * @see {@link theemoTransformGroup | `transformGroup: theemo` }
+ * @see {@link https://styledictionary.com/reference/hooks/transforms/ | Style Dictionary: Transforms}
  */
 export const colorCssLightDarkTransform: Transform = {
   name: 'color/css/light-dark',

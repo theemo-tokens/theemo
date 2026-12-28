@@ -17,23 +17,30 @@ function parse({ contents }: { contents: string }) {
  * format](https://tr.designtokens.org/format/) and is recommended for Style
  * Dictionary v3.
  *
+ * It is registered by {@link registerTheemo | registerTheemo()} for Style
+ * Dictionary v3, where no preprocessors are available.
+ *
  * From {@link https://github.com/lukasoppermann/style-dictionary-utils}
  *
  * @example
  *
  * Usage:
  *
- * ```js
+ * ```js [config.js]
  * import StyleDictionary from 'style-dictionary';
  * import { w3cTokenJsonParser } from '@theemo/style-dictionary';
  *
  * StyleDictionary.registerParser(w3cTokenJsonParser);
  * ```
  *
+ * @deprecated
  * @see [Extending Style Dictionary](https://theemo.io/sync/style-dictionary/extensions)
+ * @see {@link registerTheemo | `registerTheemo()`}
+ * @see {@link https://styledictionary.com/reference/hooks/parsers/ | Style Dictionary: Parsers}
  * @author Lukas Oppermann
  */
 export const w3cTokenJsonParser: Parser = {
+  name: 'theemo/w3c-json-parser',
   pattern: /\.json$|\.tokens\.json$|\.tokens$/,
   // @ts-expect-error for backwards compatibility
   parse,

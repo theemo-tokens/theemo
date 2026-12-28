@@ -43,6 +43,20 @@ test('dimension token', () => {
   ).toBe('@property --s0 {\n  syntax: "<length>";\n  inherits: true;\n  initial-value: 16px;\n}');
 });
 
+test('dimension token with DTCG object value', () => {
+  expect(
+    formatTokenIntoCSSProperty(
+      toTransformedToken({
+        name: 'sizing-base',
+        value: { value: 1, unit: 'em' },
+        type: 'dimension'
+      })
+    )
+  ).toBe(
+    '@property --sizing-base {\n  syntax: "<length>";\n  inherits: true;\n  initial-value: 1em;\n}'
+  );
+});
+
 test('duration token', () => {
   expect(
     formatTokenIntoCSSProperty(

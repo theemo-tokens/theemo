@@ -26,6 +26,12 @@ as much as "version 1" and "version 2".
 
 !#[Themes are exchangeable](./assets/theme-api.png)
 
+The [DTCG Resolver Module](https://www.designtokens.org/tr/2025.10/resolver)
+lists [Sets](https://www.designtokens.org/tr/2025.10/resolver/#sets) as a
+collection of tokens. A theme is a selection of sets and available
+[Modifiers](https://www.designtokens.org/tr/2025.10/resolver/#modifiers) to
+support different features.
+
 ## Workflow
 
 A theme is the playground and workshop for _token designers_ to take the input from stakeholders, sprinkle in their secret spices, mix it up and produce output for _token consumers_.
@@ -106,7 +112,12 @@ Let's do the math:
 intent-action-base-background = 3 * 3 * 4 * 4 = 144
 ```
 
-In total, the token `intent-action-base-background` can potentially contain **144** values!
+In total, the token `intent-action-base-background` can potentially contain
+**144** values!
+
+The [DTCG Resolver Module](https://www.designtokens.org/tr/2025.10/resolver)
+lists [Modifiers](https://www.designtokens.org/tr/2025.10/resolver/#modifiers)
+as mechanism for conditional values through different contexts.
 
 Not every feature requires creating a switch for a token, which is visualized through the _None_ path. These switches make sense for color type tokens. Typography, sizing, animation and other types each follow their own rules.
 
@@ -307,7 +318,18 @@ would return an empty value, as this combination is not supported. This a valid 
 
 ### Scopes
 
-Scopes (or Subthemes) are applied on selected areas within a product, for example special cards or hero sections. These selected areas receive a special treatment for inverted colors, or a dark-ish taint (even if the current color-scheme is light) to accentuate an element and make it stand out. Within that element, you want to keep continue using your tokens as learned, no namespacing, no prefix, no masking, no suffix, no nothing. Donnie D'Amato (2023) describes his idea as a solution to what he calls the [ondark virus](https://blog.damato.design/posts/ondark-virus/). Scopes do not have to describe all tokens, but the relevant tokens being used for these occurrences.
+Scopes (or Subthemes) are applied on selected areas within a product, for
+example special cards or hero sections. These selected areas receive a special
+treatment for inverted colors, or a dark-ish taint (even if the current
+color-scheme is light) to accentuate an element and make it stand out. Within
+that element, you want to keep continue using your tokens as learned, no
+namespacing, no prefix, no masking, no suffix, no nothing. Donnie D'Amato (2023)
+describes his idea as a solution to what he calls the [ondark
+virus](https://blog.damato.design/posts/ondark-virus/). Scopes do not have to
+describe all tokens, but the relevant tokens being used for these occurrences. A
+scope can be represented through a
+[Set](https://www.designtokens.org/tr/2025.10/resolver/#sets) as described in
+the [DTCG resolver module](https://www.designtokens.org/tr/2025.10/resolver).
 
 Both features and scopes provide more values for a token, yet there is an important difference. Scopes and tokens shape the surface of the API, wheres features don't. When keeping themes interchangeable, they need to support the same tokens and scopes, but themes might support different features.
 
@@ -418,7 +440,11 @@ Putting this into formal/specification-like language:
   - A theme describes its features with its behaviors
 - A theme is exchangeable, when it complies with the signature of the theme API
 
-Tokens are currently defined in the [Design Tokens Format Module](https://tr.designtokens.org/format/) by the [W3C Design Tokens Community Group](https://www.w3.org/community/design-tokens/). Design tokens need an addendum to support multiple values, which is at the time of writing being discussed in [Native modes and theming support](https://github.com/design-tokens/community-group/issues/210).
+The [W3C Design Tokens Community
+Group](https://www.w3.org/community/design-tokens/) produced a specfication in
+form of the [DTCG Resolver
+Module](https://www.designtokens.org/tr/2025.10/resolver) to support the idea of
+describing the themes and capabilities.
 
 ### 1. Define the Capabilities of a Theme
 
@@ -458,13 +484,17 @@ And an example:
 }
 ```
 
+- Use [Sets](https://www.designtokens.org/tr/2025.10/resolver/#sets) to select collection of tokens that make up a theme
+- Use [Sets](https://www.designtokens.org/tr/2025.10/resolver/#sets) as [scopes](#scopes)
+- Use [Modifiers](https://www.designtokens.org/tr/2025.10/resolver/#modifiers) to represent [conditional values](./internals.md#conditional-values)
+
 ### 2. Multiple Token Values
 
 Danny Banks (2021) shows two approaches using [multiple token values with Style Dictionary](https://dbanks.design/blog/dark-mode-with-style-dictionary), either using multiple files or a token with multiple values.
 
 Given token designers work on text files to define tokens, it is a question of flavor which approach they choose, and for what reason. For example, using one file per feature (to work on one color-scheme) or files per bounded context (eg. intents) but seeing multiple values at once. Here are both approaches explained:
 
-```json [intents.tokens]
+```json [intents.tokens.json]
 {
   "intent-action-base-background": {
     "$type": "color",
@@ -475,7 +505,7 @@ Given token designers work on text files to define tokens, it is a question of f
 
 ... and another file for dark color scheme feature:
 
-```json [intents-dark.tokens]
+```json [intents-dark.tokens.json]
 {
   "intent-action-base-background": {
     "$type": "color",
@@ -493,7 +523,7 @@ The `$value` definition gets more detailed by describing the constraints under w
 
 All this is working with scopes being present:
 
-```json [scope-invert.tokens]
+```json [scope-invert.tokens.json]
 {
   "intent-action-base-background": {
     "$type": "color",
@@ -507,7 +537,7 @@ All this is working with scopes being present:
 
 The same token defined three times, in three different files. They can be compiled into one file:
 
-```json [compiled.tokens]
+```json [compiled.tokens.json]
 {
   "intent-action-base-background": {
     "$type": "color",
@@ -562,8 +592,6 @@ type Value =
 These types are supported by [`@theemo/tokens`](../api/@theemo/tokens/)
 
 :::
-
-At the time of writing this article, [this is currently being discussed at the DTCG group](https://github.com/design-tokens/community-group/issues/210), in order to add this to the spec. This idea is placed there amongst those from other contributors.
 
 ## References
 

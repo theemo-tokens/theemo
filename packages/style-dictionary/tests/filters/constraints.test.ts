@@ -76,7 +76,8 @@ test('isNoConstrainedToken()', () => {
   ).toBeTruthy();
 });
 
-test('isConstrainedByPlattform()', () => {
+test('isConstrainedByPlatform()', () => {
+  // attribute/constraints copies the platform constraints onto the token
   expect(
     isConstrainedByPlatform(
       toTransformedToken({

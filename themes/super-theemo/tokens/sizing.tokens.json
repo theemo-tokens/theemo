@@ -1,0 +1,16 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "sizing": {
+    "base": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "em"
+      }
+    },
+    "ratio": {
+      "$type": "number",
+      "$value": 1.3
+    }
+  }
+}

@@ -6,10 +6,9 @@ import type {
   FeatureConstraints,
   Features,
   Scope,
-  ScopeConstraint,
-  TokenType,
-  TokenValue
-} from '../token-types';
+  ScopeConstraint
+} from '../constraints';
+import type { TokenValue, TokenType } from '../token';
 
 function usesFeatureConstraints(constraints: Constraints): constraints is FeatureConstraints {
   return constraints.features !== undefined;
@@ -19,7 +18,10 @@ function usesScopeConstraint(constraints: Constraints): constraints is ScopeCons
   return constraints.scope !== undefined;
 }
 
-function matchesFeatures(value: ConstrainedValue<TokenType>, features: Features) {
+function matchesFeatures<T extends TokenType>(
+  value: ConstrainedValue<T>,
+  features: Features
+): boolean {
   return Object.entries(features).every(
     ([name, val]) =>
       value.features !== undefined &&
@@ -27,7 +29,7 @@ function matchesFeatures(value: ConstrainedValue<TokenType>, features: Features)
   );
 }
 
-function matchesScope(value: ConstrainedValue<TokenType>, scope: Scope) {
+function matchesScope<T extends TokenType>(value: ConstrainedValue<T>, scope: Scope) {
   return Boolean(value.scope && value.scope === scope);
 }
 
@@ -38,15 +40,15 @@ function matchesScope(value: ConstrainedValue<TokenType>, scope: Scope) {
  * @param constraints the constraint
  * @returns `true` if the constraint matches or `false` if not
  */
-export function matchesConstrainedValue(
-  value: TokenValue<TokenType>,
+export function matchesConstrainedValue<T extends TokenType>(
+  value: TokenValue<T>,
   constraints: Constraints
 ): boolean {
   if (Array.isArray(value)) {
-    return value.some((val) => matchesConstrainedValue(val, constraints));
+    return value.some((val) => matchesConstrainedValue(val as TokenValue<T>, constraints));
   }
 
-  if (!isConstrainedValue(value)) {
+  if (!isConstrainedValue(value) || Array.isArray(value)) {
     return false;
   }
 

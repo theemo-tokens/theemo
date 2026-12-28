@@ -1,4 +1,4 @@
-import type { ConstrainedValue, Constraints, Token, TokenType } from '@theemo/tokens';
+import type { Constraints, ConstrainedValue, Token, TokenType } from '@theemo/tokens';
 
 import type { LogLevel, TokenNormalized } from '@terrazzo/parser';
 
@@ -33,6 +33,7 @@ export interface DtcgReaderConfig {
   /**
    * Should this modifier context be considered at all?
    *
+   * @defaultValue `true` (every context is considered)
    * @param modifier the modifier name (e.g. `color-scheme`)
    * @param context the context name (e.g. `dark`)
    * @returns `true` when the context should produce a constrained value
@@ -43,6 +44,7 @@ export interface DtcgReaderConfig {
    * The theemo constraints for a given modifier context.
    *
    * @see [Theming](https://theemo.io/design-tokens/theming)
+   * @defaultValue {@link getConstraints | `getConstraints()`}
    * @param modifier the modifier name
    * @param context the context name
    * @returns the constraints, or `undefined` to skip the context
@@ -52,6 +54,7 @@ export interface DtcgReaderConfig {
   /**
    * Retrieve the theemo token name from a parsed DTCG token.
    *
+   * @defaultValue the token id
    * @param token the parsed token
    * @returns the token name
    */
@@ -60,6 +63,7 @@ export interface DtcgReaderConfig {
   /**
    * Add properties relevant for you to the token.
    *
+   * @defaultValue `{}`
    * @param token the parsed token
    * @returns an object with properties merged onto the theemo token
    */
@@ -94,7 +98,12 @@ export interface DtcgModifierContext {
  * Configuration for DTCG as a `WriterTool`.
  *
  * Tokens with constrained values are written into modifier context files,
- * and a resolver file ties sets and modifiers together.
+ * and a resolver file ties sets and modifiers together. The transforms of
+ * computed values are stored unapplied in `$extensions["io.theemo"]`.
+ *
+ * The design system name (resolver file name and `name` of the resolver) is
+ * read from `theemo.name` in the `package.json` of the current working
+ * directory, falling back to `theemo`.
  */
 export interface DtcgWriterConfig {
   /**
@@ -105,17 +114,11 @@ export interface DtcgWriterConfig {
   directory?: string;
 
   /**
-   * The name of the design system, used for the resolver.
-   *
-   * @defaultValue `theemo`
-   */
-  name?: string;
-
-  /**
    * The file name of the resolver, relative to
    * {@link DtcgWriterConfig.directory}.
    *
-   * @defaultValue `${name}.resolver.json`
+   * Defaults to the design system name plus `.resolver.json`, the name being
+   * read from `theemo.name` in `package.json` (fallback `theemo`).
    */
   resolverFile?: string;
 
@@ -136,6 +139,7 @@ export interface DtcgWriterConfig {
   /**
    * The set (see DTCG resolver) the token belongs to.
    *
+   * @defaultValue `'base'`
    * @param token the Token
    * @returns the set name
    */
@@ -144,6 +148,8 @@ export interface DtcgWriterConfig {
   /**
    * The file (without extension) for the given token, relative to the set.
    *
+   * @defaultValue the first segment of the token name, `tokens` when the name
+   * has no segments
    * @param token the Token
    * @returns the file name
    */
@@ -152,6 +158,7 @@ export interface DtcgWriterConfig {
   /**
    * The path (the canonical name) of the token within its file.
    *
+   * @defaultValue the token name, split on `.`
    * @param token the Token
    * @returns the segments of the name
    */
@@ -160,9 +167,10 @@ export interface DtcgWriterConfig {
   /**
    * The modifier and context a constrained value is written to.
    *
-   * Return `undefined` to keep the value within the token's
-   * `$extensions["io.theemo"].constraints` instead.
+   * Return `undefined` when a value cannot be expressed as a modifier
+   * context; it is then skipped with a warning.
    *
+   * @defaultValue {@link getModifier | `getModifier()`}
    * @param constraint the constrained value
    * @param token the token the value belongs to
    * @returns modifier and context name, or `undefined`
@@ -175,8 +183,9 @@ export interface DtcgWriterConfig {
   /**
    * Customize the data for a token.
    *
-   * The returned object is stored in `$extensions["io.theemo"].data`.
+   * The returned object is merged into the token object.
    *
+   * @defaultValue `{}`
    * @param token the Token
    * @returns additional properties for a token
    */

@@ -83,42 +83,42 @@ describe('Theemo Plugin', () => {
       const tokens = getTokens();
       const intentActionBackground = tokens.find((t) => t.name === 'intent.action.background');
 
-      expect(intentActionBackground?.type).toBe('color');
+      expect(intentActionBackground?.$type).toBe('color');
     });
 
     test('color with reference', () => {
       const tokens = getTokens();
       const intentActionBorder = tokens.find((t) => t.name === 'intent.action.border');
 
-      expect(intentActionBorder?.type).toBe('color');
+      expect(intentActionBorder?.$type).toBe('color');
     });
 
     test('color with reference (skipTypeForReference)', () => {
       const tokens = getTokens({ skipTypeForReferences: true });
       const intentActionBorder = tokens.find((t) => t.name === 'intent.action.border');
 
-      expect(intentActionBorder?.type).toBe(undefined);
+      expect(intentActionBorder?.$type).toBe(undefined);
     });
 
     test('number token', () => {
       const tokens = getTokens();
       const s0 = tokens.find((t) => t.name === 's0');
 
-      expect(s0?.type).toBe('number');
+      expect(s0?.$type).toBe('number');
     });
 
     test('number reference', () => {
       const tokens = getTokens();
       const padding0 = tokens.find((t) => t.name === 'padding0');
 
-      expect(padding0?.type).toBe('number');
+      expect(padding0?.$type).toBe('number');
     });
 
     test('number reference (skipTypeForReference)', () => {
       const tokens = getTokens({ skipTypeForReferences: true });
       const padding0 = tokens.find((t) => t.name === 'padding0');
 
-      expect(padding0?.type).toBe(undefined);
+      expect(padding0?.$type).toBe(undefined);
     });
   });
 
@@ -127,35 +127,35 @@ describe('Theemo Plugin', () => {
       const tokens = getTokens(true);
       const intentActionBackground = tokens.find((t) => t.name === 'brand.500');
 
-      expect(intentActionBackground?.value).toBe('#2a50d5');
+      expect(intentActionBackground?.$value).toBe('#2a50d5');
     });
 
     test('color with reference', () => {
       const tokens = getTokens();
       const heroBorder = tokens.find((t) => t.name === 'hero.border');
 
-      expect(heroBorder?.value).toBe('{hero.background}');
+      expect(heroBorder?.$value).toBe('{hero.background}');
     });
 
     test('number 0', () => {
       const tokens = getTokens();
       const strokeOffset = tokens.find((t) => t.name === 'control.focus.stroke-offset');
 
-      expect(strokeOffset?.value).toBe(0);
+      expect(strokeOffset?.$value).toBe(0);
     });
 
     test('number token', () => {
       const tokens = getTokens();
       const s0 = tokens.find((t) => t.name === 's0');
 
-      expect(s0?.value).toBe(16);
+      expect(s0?.$value).toBe(16);
     });
 
     test('number reference', () => {
       const tokens = getTokens();
       const padding0 = tokens.find((t) => t.name === 'padding0');
 
-      expect(padding0?.value).toBe('{s0}');
+      expect(padding0?.$value).toBe('{s0}');
     });
   });
 
@@ -164,7 +164,7 @@ describe('Theemo Plugin', () => {
       const tokens = getTokens();
       const intentActionBackground = tokens.find((t) => t.name === 'intent.action.background');
 
-      expect(intentActionBackground?.value).toStrictEqual([
+      expect(intentActionBackground?.$value).toStrictEqual([
         { value: '#2a50d5', features: { 'color-scheme': 'light' } },
 
         { value: '#2a50d5', features: { 'color-scheme': 'dark' } }
@@ -175,7 +175,7 @@ describe('Theemo Plugin', () => {
       const tokens = getTokens();
       const intentActionBorder = tokens.find((t) => t.name === 'intent.action.border');
 
-      expect(intentActionBorder?.value).toStrictEqual([
+      expect(intentActionBorder?.$value).toStrictEqual([
         { value: '{intent.action.background}', features: { 'color-scheme': 'light' } },
 
         { value: '{intent.action.background}', features: { 'color-scheme': 'dark' } }
@@ -188,7 +188,7 @@ describe('Theemo Plugin', () => {
 
     const brand400 = tokens.find((t) => t.name === 'brand.400');
 
-    expect(brand400?.value).toStrictEqual({
+    expect(brand400?.$value).toStrictEqual({
       value: '{brand.500}',
       transforms: {
         lightness: -10

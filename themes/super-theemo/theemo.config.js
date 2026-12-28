@@ -1,6 +1,6 @@
 import { defineConfig } from '@theemo/cli';
+import { dtcgWriter } from '@theemo/dtcg';
 import { figmaReader, isTokenByVariable, theemoPlugin } from '@theemo/figma';
-import { styleDictionaryWriter } from '@theemo/style-dictionary';
 
 const { FIGMA_SECRET, DEV } = process.env;
 
@@ -86,15 +86,15 @@ export default defineConfig({
         if (['sizing.base'].includes(token.name)) {
           return {
             ...token,
-            value: `${token.value}em`,
-            type: 'dimension'
+            $value: { value: Number(token.$value), unit: 'em' },
+            $type: 'dimension'
           };
         }
 
-        if (token.type === 'number') {
+        if (token.$type === 'number') {
           return {
             ...token,
-            value: fixNumberValue(token.value)
+            $value: fixNumberValue(token.$value)
           };
         }
 
@@ -114,11 +114,8 @@ export default defineConfig({
     },
 
     writer: {
-      targets: styleDictionaryWriter({
-        pathForToken(token) {
-          return token.name.split('.');
-        },
-
+      targets: dtcgWriter({
+        directory: 'tokens',
         fileForToken(token) {
           let fileName = token.collection;
 
@@ -130,11 +127,22 @@ export default defineConfig({
 
           return fileName;
         },
-
         dataForToken(token) {
           return {
             transient: token.transient
           };
+        },
+        getModifier(constraint) {
+          const scheme = constraint.features?.['color-scheme'];
+          const density = constraint.features?.density;
+
+          if (scheme) {
+            return { modifier: 'color-scheme', context: scheme };
+          }
+
+          if (density) {
+            return { modifier: 'density', context: density };
+          }
         }
       })
     }

@@ -1,3 +1,5 @@
+import { fileURLToPath } from 'node:url';
+
 export function definePackage(options = {}) {
   return {
     includeVersion: true,
@@ -18,7 +20,12 @@ export function defineWorkspace(options = {}) {
     exclude: ['packages/core'],
     out: './docs/api',
     docsRoot: './docs',
-    plugin: ['typedoc-plugin-markdown', 'typedoc-vitepress-theme'],
+    plugin: [
+      'typedoc-plugin-markdown',
+      'typedoc-vitepress-theme',
+      // registers a MarkdownTheme subclass, must load after typedoc-plugin-markdown
+      fileURLToPath(new URL('inline-comment-links.js', import.meta.url))
+    ],
     useCodeBlocks: true,
     parametersFormat: 'table',
     typeDeclarationFormat: 'table',

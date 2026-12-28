@@ -33,11 +33,25 @@ function addLongCommentAbove(output: string, comment: string): string {
   return `/** ${comment} */\n${output}`;
 }
 
+function formatValue(value: unknown): string {
+  // DTCG dimension and duration values are { value, unit } objects, a plain
+  // template interpolation would render [object Object]
+  if (value && typeof value === 'object' && 'value' in value && 'unit' in value) {
+    const structured = value as { value: string | number; unit: string };
+
+    if (typeof structured.value === 'number' && typeof structured.unit === 'string') {
+      return `${structured.value}${structured.unit}`;
+    }
+  }
+
+  return String(value);
+}
+
 export function formatTokenIntoCSSProperty(token: TransformedToken): string {
   const value = (token.value ?? token.$value) as string;
 
   const type = (token.type ?? token.$type) as TokenType;
-  let output = `@property --${token.name} {\n  syntax: "<${tokenTypeToCSSType(type)}>";\n  inherits: true;\n  initial-value: ${value};\n}`;
+  let output = `@property --${token.name} {\n  syntax: "<${tokenTypeToCSSType(type)}>";\n  inherits: true;\n  initial-value: ${formatValue(value)};\n}`;
 
   const comment = (token.description ?? token.$description ?? token.comment) as string;
 
@@ -57,7 +71,7 @@ export function formatTokenIntoCSSProperty(token: TransformedToken): string {
  *
  * Usage:
  *
- * ```js
+ * ```js [config.js]
  * import StyleDictionary from 'style-dictionary';
  * import { isCSSProperty, cssPropertiesFormater } from '@theemo/style-dictionary';
  *
@@ -102,6 +116,9 @@ export function formatTokenIntoCSSProperty(token: TransformedToken): string {
  *   initial-value: 1.3;
  * }
  * ```
+ *
+ * @see {@link registerTheemo | `registerTheemo()`}
+ * @see {@link https://styledictionary.com/reference/hooks/formats/ | Style Dictionary: Formats}
  */
 export const cssPropertiesFormater: Format = {
   name: 'css/properties',

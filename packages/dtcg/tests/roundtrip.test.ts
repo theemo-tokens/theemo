@@ -38,6 +38,10 @@ describe('round trip', () => {
   beforeEach(() => {
     previousCwd = process.cwd();
     directory = tmpdir();
+    fs.writeFileSync(
+      path.join(directory, 'package.json'),
+      JSON.stringify({ name: 'roundtrip', theemo: { name: 'roundtrip' } })
+    );
     process.chdir(directory);
   });
 
@@ -48,67 +52,67 @@ describe('round trip', () => {
 
   test('reads back what was written', async () => {
     const original = [
-      { name: 'color.brand', type: 'color', value: '#2a50d5' },
-      { name: 'color.border', type: 'color', value: '{color.brand}' },
-      { name: 'size.base', type: 'dimension', value: '16px' },
-      { name: 'timing.fast', type: 'duration', value: '200ms' },
-      { name: 'label', type: 'content', value: 'hello' },
-      { name: 'weight', type: 'number', value: 400 },
-      { name: 'font', type: 'fontFamily', value: 'Inter, sans-serif' },
+      { name: 'color.brand', $type: 'color', $value: '#2a50d5' },
+      { name: 'color.border', $type: 'color', $value: '{color.brand}' },
+      { name: 'size.base', $type: 'dimension', $value: { value: 16, unit: 'px' } },
+      { name: 'timing.fast', $type: 'duration', $value: { value: 200, unit: 'ms' } },
+      { name: 'label', $type: 'string', $value: 'hello' },
+      { name: 'weight', $type: 'number', $value: 400 },
+      { name: 'font', $type: 'fontFamily', $value: 'Inter, sans-serif' },
       {
         name: 'type.heading',
-        type: 'typography',
-        value: {
+        $type: 'typography',
+        $value: {
           fontFamily: 'Inter',
-          fontSize: '20px',
+          fontSize: { value: 20, unit: 'px' },
           fontWeight: 600,
-          letterSpacing: '0px',
+          letterSpacing: { value: 0, unit: 'px' },
           lineHeight: 1.21,
           textTransform: 'none'
         }
       },
       {
         name: 'shape.container',
-        type: 'shadow',
-        value: {
-          color: 'rgba(0, 0, 0, 0.25)',
-          offsetX: '0px',
-          offsetY: '4px',
-          blur: '4px',
-          spread: '0px'
+        $type: 'shadow',
+        $value: {
+          color: { colorSpace: 'srgb', components: [0, 0, 0], alpha: 0.25, hex: '#000000' },
+          offsetX: { value: 0, unit: 'px' },
+          offsetY: { value: 4, unit: 'px' },
+          blur: { value: 4, unit: 'px' },
+          spread: { value: 0, unit: 'px' }
         }
       },
       {
         name: 'intent.action.background',
-        type: 'color',
-        value: [
+        $type: 'color',
+        $value: [
           { value: '#2a50d5', features: { 'color-scheme': 'light' } },
           { value: '#2a50d5', features: { 'color-scheme': 'dark' } }
         ]
       },
       {
         name: 'intent.action.border',
-        type: 'color',
-        value: [
+        $type: 'color',
+        $value: [
           { value: '{intent.action.background}', features: { 'color-scheme': 'light' } },
           { value: '{intent.action.background}', features: { 'color-scheme': 'dark' } }
         ]
       },
       {
-        name: 'surface.elevated',
-        type: 'color',
-        value: [
-          { value: '#ffffff', features: { 'color-scheme': 'light' } },
-          { value: '#333333', features: { 'color-scheme': 'dark' } },
-          { value: '#000000', features: { 'color-scheme': 'dark', density: 'compact' } }
+        name: 'hero.background',
+        $type: 'color',
+        $value: [
+          { value: 'darkblue', scope: 'invert' },
+          { value: 'lightblue', scope: 'page' }
         ]
       },
       {
         name: 'derived.text',
-        type: 'color',
-        value: [
+        $type: 'color',
+        $value: [
           {
-            value: { value: '#112055', transforms: { lightness: -30 } },
+            value: '#112055',
+            transforms: { lightness: -30 },
             features: { 'color-scheme': 'light' }
           },
           { value: '#80e5d6', features: { 'color-scheme': 'dark' } }
@@ -116,10 +120,15 @@ describe('round trip', () => {
       },
       {
         name: 'palette.derived',
-        type: 'color',
-        value: { value: '#112055', transforms: { lightness: -30 } }
+        $type: 'color',
+        $value: { value: '#112055', transforms: { lightness: -30 } }
       },
-      { name: 'retired.token', type: 'color', value: '#d9d9d9', deprecated: 'use color.brand' }
+      {
+        name: 'retired.token',
+        $type: 'color',
+        $value: '#d9d9d9',
+        $deprecated: 'use color.brand'
+      }
     ] as unknown as Token[];
 
     dtcgWriter({ directory: 'out' }).write(collection(...original));
@@ -130,28 +139,32 @@ describe('round trip', () => {
     // plain value, the modifiers are the only source of truth for features
     const expected = original.map((token) => {
       if (token.name === 'intent.action.background') {
-        return { ...token, value: '#2a50d5' };
+        return { ...token, $value: '#2a50d5' };
       }
 
       if (token.name === 'intent.action.border') {
-        return { ...token, value: '{intent.action.background}' };
+        return { ...token, $value: '{intent.action.background}' };
       }
 
       return token;
     });
 
-    expect(byName(read as unknown as Token[])).toEqual(byName(expected));
+    expect(byName([...read])).toEqual(byName(expected as unknown as Token[]));
   });
 
   test('is stable when written again', async () => {
     const original = [
-      { name: 'color.brand', type: 'color', value: '#2a50d5' },
+      { name: 'color.brand', $type: 'color', $value: '#2a50d5' },
       {
         name: 'surface.background',
-        type: 'color',
-        value: [
+        $type: 'color',
+        $value: [
           { value: '#ffffff', features: { 'color-scheme': 'light' } },
-          { value: '#333333', features: { 'color-scheme': 'dark' } }
+          {
+            value: '#333333',
+            transforms: { lightness: -10 },
+            features: { 'color-scheme': 'dark' }
+          }
         ]
       }
     ] as unknown as Token[];

@@ -4,7 +4,8 @@
   "private": true,
   "description": "Typedoc Config for theemo",
   "files": [
-    "src/index.js"
+    "src/index.js",
+    "src/inline-comment-links.js"
   ],
   "type": "module",
   "exports": {
@@ -23,6 +24,7 @@
     "oxfmt": "catalog:lint",
     "oxlint": "catalog:lint",
     "typedoc": "catalog:workshop",
+    "typedoc-plugin-markdown": "catalog:workshop",
     "typescript": "catalog:build"
   },
   "engines": {

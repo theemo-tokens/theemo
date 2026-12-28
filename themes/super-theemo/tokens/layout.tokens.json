@@ -1,0 +1,13 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "layout": {
+    "background": {
+      "$type": "color",
+      "$value": "{palette.structure.white}"
+    },
+    "contrast": {
+      "$type": "color",
+      "$value": "{palette.structure.900}"
+    }
+  }
+}

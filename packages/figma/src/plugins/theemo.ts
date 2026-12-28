@@ -6,7 +6,7 @@ import { mapVariablesWithCollection, parseVariables } from '../figma-variables.j
 import type { Variable, VariableCollection } from '../-figma-variable-types.js';
 import type { FigmaParserConfigWithDefaults } from '../defaults.js';
 import type { Plugin } from '../plugin.js';
-import type { FigmaToken } from '../token.js';
+import type { FigmaToken, FigmaTokenDraft } from '../token.js';
 import type { GetFileResult } from 'figma-api/lib/api-types.js';
 
 export type PaintTransforms = Partial<
@@ -140,32 +140,30 @@ export class TheemoPlugin implements Plugin {
             let value: Partial<ComputedValue<TokenType>> | undefined;
 
             // value is a computed value
-            if (typeof token.value === 'object') {
-              value = token.value as ComputedValue<TokenType>;
+            if (typeof token.$value === 'object') {
+              value = token.$value as ComputedValue<TokenType>;
             }
 
             // value is constrained, find by matching constraints
-            else if (Array.isArray(token.value)) {
+            else if (Array.isArray(token.$value)) {
               const constraints = this.parserConfig.getConstraints?.(mode.name, variable);
 
               if (!constraints || Object.keys(constraints).length === 0) {
                 console.log('No Constraints found for', variable.name, 'with mode:', mode.name);
               } else {
                 // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-                value = (token.value as ComputedValue<TokenType>[]).find(
-                  (val) =>
-                    typeof val === 'object' &&
-                    matches(val as ConstrainedValue<TokenType>, constraints)
+                value = (token.$value as ConstrainedValue<TokenType>[]).find(
+                  (val) => typeof val === 'object' && matches(val, constraints)
                 )!;
 
-                foundIndex = token.value.indexOf(value);
+                foundIndex = token.$value.indexOf(value);
               }
             }
 
             // anyway
             else {
               value = {
-                value: token.value
+                value: token.$value
               };
             }
 
@@ -190,10 +188,13 @@ export class TheemoPlugin implements Plugin {
                 }
               }
 
-              if (Array.isArray(token.value) && foundIndex !== false) {
-                token.value[foundIndex] = value;
+              if (Array.isArray(token.$value) && foundIndex !== false) {
+                // the narrowed array is the same object, the element write lands
+                // on the token
+                (token.$value as ConstrainedValue<TokenType>[])[foundIndex] =
+                  value as ConstrainedValue<TokenType>;
               } else {
-                token.value = value;
+                (token as FigmaTokenDraft).$value = value as ComputedValue<TokenType>;
               }
             }
           }
@@ -223,7 +224,7 @@ export class TheemoPlugin implements Plugin {
         const referenceToken = tokens.find((t) => t.figma.style?.name === refStyle.name);
 
         if (referenceToken) {
-          token.value = `{${referenceToken.name}}`;
+          token.$value = `{${referenceToken.name}}`;
         }
       }
     }

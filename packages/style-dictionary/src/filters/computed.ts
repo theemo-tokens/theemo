@@ -1,3 +1,4 @@
+import type { TokenType, TokenValue } from '@theemo/tokens';
 import { isComputedValue } from '@theemo/tokens';
 
 import type { TransformedToken } from 'style-dictionary';
@@ -7,7 +8,7 @@ import type { TransformedToken } from 'style-dictionary';
  *
  * A computed token:
  *
- * ```json
+ * ```json [tokens.json]
  * {
  *   "$value": {
  *     "value": "#ee00aa",
@@ -23,7 +24,7 @@ import type { TransformedToken } from 'style-dictionary';
  *
  * Usage:
  *
- * ```js
+ * ```js [config.js]
  * import StyleDictionary from 'style-dictionary';
  * import { isComputedToken } from '@theemo/style-dictionary';
  *
@@ -47,7 +48,7 @@ import type { TransformedToken } from 'style-dictionary';
  * @returns `true` when the token contains a transform, otherwise `false`
  */
 export function isComputedToken(token: TransformedToken): boolean {
-  return isComputedValue(token.value);
+  return isComputedValue(token.value as TokenValue<TokenType>);
 }
 
 /**
@@ -55,7 +56,7 @@ export function isComputedToken(token: TransformedToken): boolean {
  *
  * A computed token:
  *
- * ```json
+ * ```json [tokens.json]
  * {
  *   "$value": {
  *     "value": "#ee00aa",
@@ -71,7 +72,7 @@ export function isComputedToken(token: TransformedToken): boolean {
  *
  * Usage:
  *
- * ```js
+ * ```js [config.js]
  * import StyleDictionary from 'style-dictionary';
  * import { isNoComputedToken } from '@theemo/style-dictionary';
  *
