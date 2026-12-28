@@ -39,7 +39,7 @@ integrations.
 
 You are synching between your token designer choice and your token storage. This
 sync might be uni- or bi-directional. Theemo has a powerful sync feature, with
-integrations for Figma and Style Dictionary but thanks to its pluggable
+integrations for Figma and DTCG but thanks to its pluggable
 architecture, can take multiple adapters to read from multiple sources and write
 to multiple targets.
 

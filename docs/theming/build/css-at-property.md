@@ -49,7 +49,6 @@ registerTheemo(StyleDictionary);
 /** @type import("style-dictionary/types").Config */
 export default {
   source: ['tokens/**/*.json'],
-  preprocessors: ['theemo/token'],
   platforms: {
     css: {
       transformGroup: 'theemo',

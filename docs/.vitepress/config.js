@@ -178,11 +178,6 @@ export default withMermaid(
                 ],
               },
               {
-                text: "Style Dictionary",
-                link: "/sync/style-dictionary",
-                items: [{ text: "Writer", link: "/sync/style-dictionary/writer" }],
-              },
-              {
                 text: "DTCG",
                 link: "/sync/dtcg",
                 items: [
@@ -270,10 +265,6 @@ export default withMermaid(
                 link: "/config/sync",
                 items: [
                   { text: "Figma Reader Options", link: "/config/sync/figma-reader" },
-                  {
-                    text: "Style Dictionary Writer Options",
-                    link: "/config/sync/style-dictionary-writer",
-                  },
                   { text: "DTCG Reader Options", link: "/config/sync/dtcg-reader" },
                   { text: "DTCG Writer Options", link: "/config/sync/dtcg-writer" },
                 ],

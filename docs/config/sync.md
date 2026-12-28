@@ -129,6 +129,6 @@ export default defineConfig({
 - **Type**: [`WriterTool |
   WriterTool[]`](../api/@theemo/sync/interfaces/WriterTool.md)
 - **Required**
-- **Related**: [Style Dictionary Writer](../sync/style-dictionary/writer.md), [Write your own Writer](../sync/writer.md#write-your-own-writer)
+- **Related**: [DTCG Writer](../sync/dtcg/writer.md), [Write your own Writer](../sync/writer.md#write-your-own-writer)
 
 One or many targets to write tokens to.

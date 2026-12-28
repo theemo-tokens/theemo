@@ -22,8 +22,12 @@ tool](https://www.designtokens.org/glossary/#design-token-translation-tool):
 ```mermaid
 flowchart LR
 
-    Figma --> Sync --> DTCG["DTCG"]
-    Sync --> StyleDictionary["Style Dictionary"]
+    Figma --> Sync --> DTCGWriter["DTCG"]
+    DTCGReader["DTCG"] --> Sync
+
+    click Figma "./sync/figma/reader"
+    click DTCGReader "./sync/dtcg/reader"
+    click DTCGWriter "./sync/dtcg/writer"
 ```
 
 ## Architecture
@@ -48,6 +52,9 @@ flowchart LR
 
     classDef text stroke-width:0,fill:transparent
     class DescReader,DescLexer,DescWriter text
+    click RunReader "./sync/reader"
+    click RunWriter "./sync/writer"
+    click RunLexer "./sync/lexer"
 ```
 
 - [Reader](./sync/reader.md) - Reads the tokens read from your source and parses
@@ -56,12 +63,11 @@ flowchart LR
 - [Writer](./sync/writer.md) - Writes them to disc according to your generated
   knowledge in the format of your preferred token translation tool
 
-Theemo has support for a [Figma Reader](./sync/figma/reader.md), and for writing
-tokens as [DTCG files](./sync/dtcg/writer.md) (the
-[Design Tokens Format Module](https://www.designtokens.org/tr/2025.10/)) or for a
-[Style Dictionary Writer](./sync/style-dictionary/writer.md). There is also a
-[DTCG Reader](./sync/dtcg/reader.md). Thanks to its pluggable architecture, you
-can [write your own
+Theemo has support for a [Figma Reader](./sync/figma/reader.md) and a [DTCG
+Reader](./sync/dtcg/reader.md), and writes tokens as [DTCG
+files](./sync/dtcg/writer.md) (the
+[Design Tokens Format Module](https://www.designtokens.org/tr/2025.10/)). Thanks
+to its pluggable architecture, you can [write your own
 reader](./sync/reader.md#write-your-own-reader-plugin) or [write your own
 writer](./sync/writer.md#write-your-own-writer-plugin) plugins.
 
@@ -70,7 +76,7 @@ writer](./sync/writer.md#write-your-own-writer-plugin) plugins.
 To get you started, install these packages:
 
 ```sh
-pnpm add -D @theemo/cli @theemo/sync @theemo/figma @theemo/style-dictionary
+pnpm add -D @theemo/cli @theemo/sync @theemo/figma @theemo/dtcg
 ```
 
 Create a config file `theemo.config.mjs`, and start with this template. You'll

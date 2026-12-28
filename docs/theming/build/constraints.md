@@ -109,8 +109,8 @@ registerTheemo(StyleDictionary);
 
 export default {
   source: dtcgResolver('theme.resolver.json'),
-  parsers: ['theemo/dtcg/resolver'],
-  preprocessors: ['theemo/token-interpreter', 'theemo/token'],
+  parsers: ['theemo/dtcg/parser'],
+  preprocessors: ['theemo/token-interpreter'],
 };
 ```
 
@@ -214,8 +214,8 @@ function makeDensityPlatform(density) {
 /** @type import("style-dictionary/types").Config */
 export default {
   source: dtcgResolver('theme.resolver.json'),
-  parsers: ['theemo/dtcg/resolver'],
-  preprocessors: ['theemo/token-interpreter', 'theemo/token'],
+  parsers: ['theemo/dtcg/parser'],
+  preprocessors: ['theemo/token-interpreter'],
   platforms: {
     css: {
       // ...

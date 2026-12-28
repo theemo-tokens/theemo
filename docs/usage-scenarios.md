@@ -18,10 +18,11 @@ enterprise plan. Theemo provides you with an alternative way of doing that. Have
 a look at [exporting variables in Figma](./design/figma/variables-export.md) and
 [syncing variables](./sync/figma/reader.md#variables).
 
-## Figma to Style Dictionary Export
+## Figma to DTCG Export
 
-Theemo CLI helps to export Design Tokens from Figma into Style Dictionary. If
-this is what you are looking for, head over to [Sync](./sync.md).
+Theemo CLI helps to export Design Tokens from Figma into DTCG files, which Style
+Dictionary can build from. If this is what you are looking for, head over to
+[Sync](./sync.md).
 
 ## Theme Generation (Extended Style Dictionary)
 

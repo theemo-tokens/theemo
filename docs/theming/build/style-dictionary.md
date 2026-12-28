@@ -22,7 +22,7 @@ registerTheemo(StyleDictionary);
 export default {
   source: dtcgResolver('tokens/super-theemo.resolver.json'),
   parsers: ['theemo/dtcg/parser'],
-  preprocessors: ['theemo/token-interpreter', 'theemo/token'],
+  preprocessors: ['theemo/token-interpreter'],
   platforms: {
     base: {
       transformGroup: 'theemo',
@@ -45,11 +45,8 @@ With
 you have access to the following:
 
 - Preprocessors
-  - [`theemo/token`](../../api/@theemo/style-dictionary/variables/theemoTokenPreprocessor.md)
-    (Style Dictionary >= v4)
   - [`theemo/token-interpreter`](../../api/@theemo/style-dictionary/variables/theemoTokenInterpreter.md)
 - Parsers
-  - [W3C Parser](../../api/@theemo/style-dictionary/variables/w3cTokenJsonParser.md) (Style Dictionary < v4)
   - [`theemo/dtcg/parser`](../../api/@theemo/style-dictionary/variables/dtcgParser.md)
 - Formats
   - [`css/properties`](../../api/@theemo/style-dictionary/variables/cssPropertiesFormater.md)
