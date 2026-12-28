@@ -5,9 +5,9 @@ import path from 'node:path';
 import StyleDictionary from 'style-dictionary';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 
-import { dtcgResolver } from '../../src/dtcg/resolver.js';
 import { registerTheemo } from '../../src/extend.js';
 import {
+  dtcgResolver,
   isConstrainedByPlatform,
   isConstrainedToken,
   isCSSProperty,
@@ -29,7 +29,7 @@ const OUTPUT = path.join(DIRECTORY, 'out');
 async function build() {
   const dictionary = new StyleDictionary({
     source: dtcgResolver('theme.resolver.json'),
-    parsers: ['theemo/dtcg/resolver'],
+    parsers: ['theemo/dtcg/parser'],
     preprocessors: ['theemo/token-interpreter', 'theemo/token'],
     platforms: {
       css: {

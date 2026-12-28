@@ -34,9 +34,6 @@ const densityPlatform = (density) => ({
 
 /** @type import("style-dictionary/types").Config */
 export default {
-  // reads dtcg/super-theemo.resolver.json and returns its token files in
-  // resolution order, the parser + interpreter pair turns the modifier
-  // contexts of the document into constrained token values
   source: dtcgResolver('tokens/super-theemo.resolver.json'),
   parsers: ['theemo/dtcg/resolver'],
   preprocessors: ['theemo/token-interpreter', 'theemo/token'],

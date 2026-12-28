@@ -66,7 +66,7 @@ export const theemoTransformGroup: { name: string; transforms: string[] } = {
  *
  * - Preprocessors
  *   - {@link theemoTokenPreprocessor | `theemo/token` (Style Dictionary >= v4)}
- *   - {@link dtcgInterpreter | `theemo/token-interpreter`}
+ *   - {@link theemoTokenInterpreter | `theemo/token-interpreter`}
  * - Parsers
  *   - {@link w3cTokenJsonParser | `W3C Parser` (Style Dictionary < v4)}
  *   - {@link dtcgParser | `theemo/dtcg/resolver` a DTCG resolver for Style-Dictionary}
@@ -95,7 +95,7 @@ export const theemoTransformGroup: { name: string; transforms: string[] } = {
  *
  * @see [Extending Style Dictionary](https://theemo.io/sync/style-dictionary/extensions)
  * @see {@link theemoTokenPreprocessor | `preprocessor: theemo/token`}
- * @see {@link dtcgInterpreter | `preprocessor: theemo/token-interpreter`}
+ * @see {@link theemoTokenInterpreter | `preprocessor: theemo/token-interpreter`}
  * @see {@link w3cTokenJsonParser | `parser: theemo/w3c-json-parser`}
  * @see {@link dtcgParser | `parser: theemo/dtcg/resolver`}
  * @see {@link cssPropertiesFormater | `format: css/properties`}

@@ -1002,6 +1002,9 @@ importers:
 
   packages/style-dictionary:
     dependencies:
+      '@terrazzo/parser':
+        specifier: catalog:lib
+        version: 2.11.0(yaml-to-momoa@0.1.0)
       '@theemo/sync':
         specifier: workspace:*
         version: link:../sync

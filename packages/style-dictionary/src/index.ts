@@ -5,8 +5,7 @@ export { styleDictionaryWriter } from './tool';
 
 // dtcg
 export { theemoTokenInterpreter } from './dtcg/interpreter';
-export { dtcgParser } from './dtcg/parser';
-export { dtcgResolver } from './dtcg/resolver';
+export { dtcgParser, dtcgResolver } from './dtcg/parser';
 
 // style dictionary
 export { registerTheemo, theemoTransformGroup } from './extend';

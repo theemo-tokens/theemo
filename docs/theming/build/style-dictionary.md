@@ -13,7 +13,7 @@ At the time of writing Style Dictionary cannot read from a [DTCG
 resolver](https://www.designtokens.org/tr/2025.10/resolver/), so
 this is provided by Theemo and you have everything at your disposal.
 
-```js [config.js] {2-4,7,10} twoslash
+```js [config.js] {2-4,7-9} twoslash
 import StyleDictionary from 'style-dictionary';
 import { dtcgResolver, registerTheemo } from '@theemo/style-dictionary';
 
@@ -21,6 +21,8 @@ registerTheemo(StyleDictionary);
 
 export default {
   source: dtcgResolver('tokens/super-theemo.resolver.json'),
+  parsers: ['theemo/dtcg/parser'],
+  preprocessors: ['theemo/token-interpreter', 'theemo/token'],
   platforms: {
     base: {
       transformGroup: 'theemo',
@@ -45,7 +47,7 @@ you have access to the following:
 - Preprocessors
   - [`theemo/token`](../../api/@theemo/style-dictionary/variables/theemoTokenPreprocessor.md)
     (Style Dictionary >= v4)
-  - [`theemo/token-interpreter`](../../api/@theemo/style-dictionary/variables/dtcgInterpreter.md)
+  - [`theemo/token-interpreter`](../../api/@theemo/style-dictionary/variables/theemoTokenInterpreter.md)
 - Parsers
   - [W3C Parser](../../api/@theemo/style-dictionary/variables/w3cTokenJsonParser.md) (Style Dictionary < v4)
   - [`theemo/dtcg/parser`](../../api/@theemo/style-dictionary/variables/dtcgParser.md)
