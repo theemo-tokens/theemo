@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { TokenCollection } from '@theemo/tokens';
 import type { Token } from '@theemo/tokens';
 
-import { defaultGetModifier, dtcgWriter } from '../src/index';
+import { getModifier, dtcgWriter } from '../src/index';
 
 function tmpdir(): string {
   return fs.mkdtempSync(path.join(os.tmpdir(), 'theemo-dtcg-'));
@@ -278,7 +278,7 @@ describe('dtcgWriter', () => {
           return { modifier: 'theme', context: 'dark-compact' };
         }
 
-        return defaultGetModifier(constraint);
+        return getModifier(constraint);
       }
     });
 

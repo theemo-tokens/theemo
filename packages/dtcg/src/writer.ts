@@ -12,10 +12,11 @@ import type {
   TheemoExtension
 } from '@theemo/tokens';
 
-import { defaultGetModifier } from './constraints';
+import { DEFAULT_WRITER_CONFIG } from './defaults';
 import { isObject } from './utils';
 
 import type { DtcgModifierContext, DtcgWriterConfig } from './config';
+import type { DtcgWriterConfigWithDefaults } from './defaults';
 
 const FORMAT_SCHEMA = 'https://www.designtokens.org/schemas/2025.10/format.json';
 const RESOLVER_SCHEMA = 'https://www.designtokens.org/schemas/2025.10/resolver.json';
@@ -102,14 +103,14 @@ function setPath(root: Record<string, unknown>, segments: string[], value: unkno
 }
 
 export default class DtcgWriter {
-  #config: DtcgWriterConfig;
+  #config: DtcgWriterConfigWithDefaults;
   #files = new Map<string, Record<string, unknown>>();
   #sets = new Map<string, string[]>();
   #modifiers = new Map<string, ModifierWalk>();
   #name?: string;
 
   constructor(config: DtcgWriterConfig = {}) {
-    this.#config = config;
+    this.#config = { ...DEFAULT_WRITER_CONFIG, ...config };
   }
 
   write(tokens: TokenCollection): void {
@@ -118,36 +119,58 @@ export default class DtcgWriter {
     }
 
     for (const [relative, contents] of this.#files) {
-      this.#writeFile(path.join(this.#directory(), relative), contents);
+      this.#writeFile(path.join(this.#getDirectory(), relative), contents);
     }
 
-    if (this.#config.writeResolver ?? true) {
-      this.#writeFile(this.#resolverFile(), this.#buildResolver());
+    if (this.#config.writeResolver) {
+      this.#writeFile(this.#getResolverFile(), this.#buildResolver());
     }
   }
 
-  #directory() {
-    return this.#config.directory ?? 'tokens';
+  #getDirectory(): string {
+    return this.#config.directory;
   }
 
-  #systemName() {
+  #getSystemName(): string {
     this.#name ??= findSystemName();
 
     return this.#name;
   }
 
-  #resolverFile() {
+  #getResolverFile(): string {
     return path.join(
-      this.#directory(),
-      this.#config.resolverFile ?? `${this.#systemName()}.resolver.json`
+      this.#getDirectory(),
+      this.#config.resolverFile ?? `${this.#getSystemName()}.resolver.json`
     );
   }
 
+  #getSetForToken(token: Token): string {
+    return this.#config.setForToken(token);
+  }
+
+  #getFileForToken(token: Token): string {
+    return this.#config.fileForToken(token);
+  }
+
+  #getPathForToken(token: Token): string[] {
+    return this.#config.pathForToken(token);
+  }
+
+  #getDataForToken(token: Token): Record<string, unknown> {
+    return this.#config.dataForToken(token);
+  }
+
+  #getModifier(
+    constraint: ConstrainedValue<TokenType>,
+    token: Token
+  ): DtcgModifierContext | undefined {
+    return this.#config.getModifier(constraint, token);
+  }
+
   #writeToken(token: Token) {
-    const config = this.#config;
-    const set = config.setForToken?.(token) ?? 'base';
-    const file = config.fileForToken?.(token) ?? this.#defaultFileForToken(token);
-    const tokenPath = config.pathForToken?.(token) ?? token.name.split('.');
+    const set = this.#getSetForToken(token);
+    const file = this.#getFileForToken(token);
+    const tokenPath = this.#getPathForToken(token);
     const relative = set === 'base' ? `${file}.tokens.json` : `${set}/${file}.tokens.json`;
     const raw = token.$value as TokenValue<TokenType> | undefined;
 
@@ -187,7 +210,7 @@ export default class DtcgWriter {
   ) {
     // constrained values become resolver modifier contexts, entries without a
     // modifier equivalent are skipped
-    const targets = constrained.map((entry) => this.#modifierFor(entry, token));
+    const targets = constrained.map((entry) => this.#getModifier(entry, token));
 
     targets.forEach((target) => {
       if (!target) {
@@ -214,16 +237,6 @@ export default class DtcgWriter {
     });
   }
 
-  #defaultFileForToken(token: Token): string {
-    return token.name.includes('.') ? token.name.split('.')[0] : 'tokens';
-  }
-
-  #modifierFor(entry: ConstrainedValue<TokenType>, token: Token): DtcgModifierContext | undefined {
-    return this.#config.getModifier
-      ? this.#config.getModifier(entry, token)
-      : defaultGetModifier(entry);
-  }
-
   #buildToken(token: Token, value: unknown, extension: TheemoExtension): Record<string, unknown> {
     const json: Record<string, unknown> = {};
 
@@ -239,9 +252,7 @@ export default class DtcgWriter {
 
     // the same approach as the style-dictionary writer: custom data is merged
     // into the token object
-    if (this.#config.dataForToken) {
-      Object.assign(json, this.#config.dataForToken(token));
-    }
+    Object.assign(json, this.#getDataForToken(token));
 
     if (token.$deprecated !== undefined) {
       json.$deprecated = token.$deprecated;
@@ -311,7 +322,7 @@ export default class DtcgWriter {
     let file = this.#files.get(relative);
 
     if (!file) {
-      file = (this.#config.schema ?? true) ? { $schema: FORMAT_SCHEMA } : {};
+      file = this.#config.schema ? { $schema: FORMAT_SCHEMA } : {};
       this.#files.set(relative, file);
     }
 
@@ -319,15 +330,15 @@ export default class DtcgWriter {
   }
 
   #buildResolver() {
-    const resolverDir = path.dirname(this.#resolverFile());
-    const directory = this.#directory();
-    const ref = (file: string) => ({
+    const resolverDir = path.dirname(this.#getResolverFile());
+    const directory = this.#getDirectory();
+    const buildRef = (file: string) => ({
       $ref: `./${path.relative(resolverDir, path.join(directory, file)).replaceAll(path.sep, '/')}`
     });
 
     const document: Record<string, unknown> = {
-      ...((this.#config.schema ?? true) ? { $schema: RESOLVER_SCHEMA } : {}),
-      name: this.#systemName(),
+      ...(this.#config.schema ? { $schema: RESOLVER_SCHEMA } : {}),
+      name: this.#getSystemName(),
       version: '2025.10',
       resolutionOrder: [
         ...[...this.#sets.keys()].map((set) => ({ $ref: `#/sets/${set}` })),
@@ -336,7 +347,7 @@ export default class DtcgWriter {
       sets: Object.fromEntries(
         [...this.#sets.entries()].map(([set, sources]) => [
           set,
-          { sources: sources.map((file) => ref(file)) }
+          { sources: sources.map((file) => buildRef(file)) }
         ])
       )
     };
@@ -347,7 +358,7 @@ export default class DtcgWriter {
           name,
           {
             contexts: Object.fromEntries(
-              [...modifier.contexts.entries()].map(([context, file]) => [context, [ref(file)]])
+              [...modifier.contexts.entries()].map(([context, file]) => [context, [buildRef(file)]])
             ),
             default: modifier.defaultContext
           }

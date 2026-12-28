@@ -37,7 +37,7 @@ const MOTION_CONTEXTS = new Set(['no-preference', 'reduce']);
  * @param context the context name
  * @returns the constraints for the given modifier context
  */
-export function defaultGetConstraints(modifier: string, context: string): Constraints {
+export function getConstraints(modifier: string, context: string): Constraints {
   if (modifier === SCOPE_MODIFIER) {
     return { scope: context };
   }
@@ -73,7 +73,7 @@ export function defaultGetConstraints(modifier: string, context: string): Constr
  * @returns modifier and context, or `undefined` when the value cannot be
  *   expressed as a modifier context
  */
-export function defaultGetModifier(
+export function getModifier(
   constraint: ConstrainedValue<TokenType>
 ): DtcgModifierContext | undefined {
   const { features, scope } = constraint;

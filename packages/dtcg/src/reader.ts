@@ -5,12 +5,13 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { defineConfig, Logger, parse } from '@terrazzo/parser';
 
 import { THEEMO_EXTENSION, TokenCollection } from '@theemo/tokens';
-import type { Token, TokenType, TheemoExtension } from '@theemo/tokens';
+import type { Constraints, Token, TokenType, TheemoExtension } from '@theemo/tokens';
 
-import { defaultGetConstraints } from './constraints';
+import { DEFAULT_READER_CONFIG } from './defaults';
 import { isObject } from './utils';
 
 import type { DtcgReaderConfig } from './config';
+import type { DtcgReaderConfigWithDefaults } from './defaults';
 import type { Resolver, ResolverModifierNormalized, TokenNormalized } from '@terrazzo/parser';
 
 const PREFERRED_DEFAULT_CONTEXTS = new Set(['default', 'base', 'light', 'less', 'no-preference']);
@@ -48,11 +49,11 @@ function resolveFiles(patterns: string | string[]): string[] {
   return [...found].toSorted((a, b) => a.localeCompare(b));
 }
 
-function contextNameOf(file: string): string {
+function getContextName(file: string): string {
   return path.basename(file).replace(/(\.tokens)?\.json$/, '');
 }
 
-function tokenIdsOf(file: string): Set<string> {
+function readTokenIds(file: string): Set<string> {
   const ids = new Set<string>();
   const json: unknown = JSON.parse(fs.readFileSync(file, 'utf8'));
 
@@ -80,7 +81,7 @@ function tokenIdsOf(file: string): Set<string> {
   return ids;
 }
 
-function commonAncestor(files: string[]): string {
+function findCommonAncestor(files: string[]): string {
   const directories = files.map((file) => path.dirname(file));
   let ancestor = directories[0];
 
@@ -123,7 +124,7 @@ function buildImplicitResolver(files: string[]): ImplicitResolver {
   for (const [directory, directoryFiles] of [...byDirectory.entries()].toSorted((a, b) =>
     a[0].localeCompare(b[0])
   )) {
-    const idsByFile = directoryFiles.map((file) => [file, tokenIdsOf(file)] as const);
+    const idsByFile = directoryFiles.map((file) => [file, readTokenIds(file)] as const);
     const sharesIds = idsByFile.some(([, ids], index) =>
       idsByFile.slice(index + 1).some(([, other]) => [...ids].some((id) => other.has(id)))
     );
@@ -133,7 +134,7 @@ function buildImplicitResolver(files: string[]): ImplicitResolver {
       continue;
     }
 
-    const contexts = directoryFiles.map((file) => contextNameOf(file));
+    const contexts = directoryFiles.map((file) => getContextName(file));
     const defaultContext =
       contexts.find((context) => PREFERRED_DEFAULT_CONTEXTS.has(context.toLowerCase())) ??
       contexts[0];
@@ -142,7 +143,7 @@ function buildImplicitResolver(files: string[]): ImplicitResolver {
       name: path.basename(directory),
       contexts: [defaultContext, ...contexts.filter((context) => context !== defaultContext)],
       defaultContext,
-      files: new Map(directoryFiles.map((file) => [contextNameOf(file), file]))
+      files: new Map(directoryFiles.map((file) => [getContextName(file), file]))
     });
   }
 
@@ -150,8 +151,8 @@ function buildImplicitResolver(files: string[]): ImplicitResolver {
     sets.push({ name: 'base', sources: baseSources });
   }
 
-  const directory = commonAncestor(files);
-  const ref = (file: string) => ({
+  const directory = findCommonAncestor(files);
+  const buildRef = (file: string) => ({
     $ref: `./${path.relative(directory, file).replaceAll(path.sep, '/')}`
   });
   const resolver: Record<string, unknown> = {
@@ -163,7 +164,7 @@ function buildImplicitResolver(files: string[]): ImplicitResolver {
       ...modifiers.map((modifier) => ({ $ref: `#/modifiers/${modifier.name}` }))
     ],
     sets: Object.fromEntries(
-      sets.map((set) => [set.name, { sources: set.sources.map((file) => ref(file)) }])
+      sets.map((set) => [set.name, { sources: set.sources.map((file) => buildRef(file)) }])
     )
   };
 
@@ -173,7 +174,7 @@ function buildImplicitResolver(files: string[]): ImplicitResolver {
         modifier.name,
         {
           contexts: Object.fromEntries(
-            [...modifier.files.entries()].map(([context, file]) => [context, [ref(file)]])
+            [...modifier.files.entries()].map(([context, file]) => [context, [buildRef(file)]])
           ),
           default: modifier.defaultContext
         }
@@ -187,17 +188,17 @@ function buildImplicitResolver(files: string[]): ImplicitResolver {
   };
 }
 
-function rawValueOf(token: TokenNormalized): string {
+function getRawValue(token: TokenNormalized): string {
   const raw = (token.originalValue as { $value?: unknown } | undefined)?.$value ?? token.$value;
 
   return JSON.stringify(raw);
 }
 
-function unRaw(raw: string): unknown {
+function parseRawValue(raw: string): unknown {
   return JSON.parse(raw);
 }
 
-function theemoExtensionsOf(token: TokenNormalized): TheemoExtension {
+function getTheemoExtensions(token: TokenNormalized): TheemoExtension {
   const entry = token.$extensions?.[THEEMO_EXTENSION];
 
   return isObject(entry) ? entry : {};
@@ -208,24 +209,24 @@ function theemoExtensionsOf(token: TokenNormalized): TheemoExtension {
  * it (transforms). The raw `$value` alone is not enough: the same value may
  * come with different transforms.
  */
-function permutationKey(token: TokenNormalized): string {
-  const extensions = theemoExtensionsOf(token);
+function getPermutationKey(token: TokenNormalized): string {
+  const extensions = getTheemoExtensions(token);
 
-  return JSON.stringify([rawValueOf(token), extensions.transforms]);
+  return JSON.stringify([getRawValue(token), extensions.transforms]);
 }
 
 /**
  * The authored raw `$value` of a token.
  */
-function permutationValue(token: TokenNormalized): unknown {
-  return unRaw(rawValueOf(token));
+function getPermutationValue(token: TokenNormalized): unknown {
+  return parseRawValue(getRawValue(token));
 }
 
 /**
  * The transforms stored in the theemo extensions of a token, if any.
  */
-function permutationTransforms(token: TokenNormalized): TheemoExtension['transforms'] {
-  return theemoExtensionsOf(token).transforms;
+function getPermutationTransforms(token: TokenNormalized): TheemoExtension['transforms'] {
+  return getTheemoExtensions(token).transforms;
 }
 
 function walkModifiers(resolver: Resolver): ModifierWalk[] {
@@ -251,7 +252,7 @@ function walkModifiers(resolver: Resolver): ModifierWalk[] {
  * The default context of a modifier is the one used within the first
  * permutation.
  */
-function modifierDefault(permutations: Record<string, string>[], name: string): string {
+function getModifierDefault(permutations: Record<string, string>[], name: string): string {
   return permutations[0][name];
 }
 
@@ -268,7 +269,8 @@ function isDiffering(
 
   for (const [index, permutation] of permutations.entries()) {
     const isDefaultElsewhere = Object.entries(permutation).every(
-      ([name, context]) => name === modifier.name || context === modifierDefault(permutations, name)
+      ([name, context]) =>
+        name === modifier.name || context === getModifierDefault(permutations, name)
     );
 
     if (!isDefaultElsewhere) {
@@ -304,27 +306,41 @@ function buildPermutations(modifiers: ModifierWalk[]): Record<string, string>[] 
 }
 
 export default class DtcgReader {
-  #config: DtcgReaderConfig;
+  #config: DtcgReaderConfigWithDefaults;
 
   constructor(config: DtcgReaderConfig = {}) {
-    this.#config = config;
+    this.#config = { ...DEFAULT_READER_CONFIG, ...config };
   }
 
   async read(): Promise<TokenCollection> {
     const { tokens, resolver } = await this.#parse();
 
-    return this.#toTokenCollection(tokens, resolver);
+    return this.#buildTokenCollection(tokens, resolver);
+  }
+
+  #considerContext(modifier: string, context: string): boolean {
+    return this.#config.considerContext(modifier, context);
+  }
+
+  #getConstraints(modifier: string, context: string): Constraints | undefined {
+    return this.#config.getConstraints(modifier, context);
+  }
+
+  #getNameFromToken(token: TokenNormalized): string {
+    return this.#config.getNameFromToken(token);
+  }
+
+  #getPropertiesForToken(token: TokenNormalized): Record<string, unknown> {
+    return this.#config.getPropertiesForToken(token);
   }
 
   async #parse() {
     const config = this.#config;
     const cwd = pathToFileURL(`${process.cwd()}/`);
-    const files = resolveFiles(config.files ?? 'tokens/**/*.json');
+    const files = resolveFiles(config.files);
 
     if (files.length === 0) {
-      throw new Error(
-        `[dtcg] No token files found for ${JSON.stringify(config.files ?? 'tokens/**/*.json')}`
-      );
+      throw new Error(`[dtcg] No token files found for ${JSON.stringify(config.files)}`);
     }
 
     let resolverPath: string;
@@ -354,7 +370,7 @@ export default class DtcgReader {
       return Promise.resolve(cached ?? fs.readFileSync(src, 'utf8'));
     };
 
-    const logger = new Logger({ level: config.logLevel ?? 'error' });
+    const logger = new Logger({ level: config.logLevel });
     const resolverUrl = pathToFileURL(resolverPath);
     const parserConfig = defineConfig({ tokens: [resolverPath], plugins: [] }, { cwd, logger });
     const sources = [{ filename: resolverUrl, src: resolverContents }];
@@ -363,15 +379,14 @@ export default class DtcgReader {
       config: parserConfig,
       logger,
       req,
-      skipLint: config.skipLint ?? true
+      skipLint: config.skipLint
     });
   }
 
-  #toTokenCollection(
+  #buildTokenCollection(
     baseTokens: Record<string, TokenNormalized>,
     resolver: Resolver
   ): TokenCollection {
-    const config = this.#config;
     const tokens = new TokenCollection<Token>();
     const modifiers = walkModifiers(resolver);
     const permutations = buildPermutations(modifiers);
@@ -392,7 +407,7 @@ export default class DtcgReader {
         Object.hasOwn(set, id) ? set[id] : undefined
       );
       const keys: (string | undefined)[] = permTokens.map((each) =>
-        each ? permutationKey(each) : undefined
+        each ? getPermutationKey(each) : undefined
       );
       const reference = permTokens.find((each) => each !== undefined);
 
@@ -408,13 +423,13 @@ export default class DtcgReader {
       const isPlain =
         keys[0] !== undefined && new Set(present).size === 1 && present.length === keys.length;
 
-      const transforms = permutationTransforms(token);
-      const baseValue = permutationValue(token);
+      const transforms = getPermutationTransforms(token);
+      const baseValue = getPermutationValue(token);
 
       let value: unknown = transforms ? { value: baseValue, transforms } : baseValue;
 
       if (!isPlain) {
-        const entries = this.#constrainedEntries(permutations, modifiers, permTokens, keys);
+        const entries = this.#buildConstrainedEntries(permutations, modifiers, permTokens, keys);
 
         if (entries.length > 0) {
           value = entries;
@@ -422,10 +437,10 @@ export default class DtcgReader {
       }
 
       const theemoToken = {
-        name: config.getNameFromToken?.(token) ?? token.id,
+        name: this.#getNameFromToken(token),
         $type: token.$type as TokenType | undefined,
         $value: value,
-        ...config.getPropertiesForToken?.(token),
+        ...this.#getPropertiesForToken(token),
         ...(token.$description ? { $description: token.$description } : {}),
         ...(token.$deprecated === undefined ? {} : { $deprecated: token.$deprecated })
       } as unknown as Token;
@@ -436,7 +451,7 @@ export default class DtcgReader {
     return tokens;
   }
 
-  #constrainedEntries(
+  #buildConstrainedEntries(
     permutations: Record<string, string>[],
     modifiers: ModifierWalk[],
     permTokens: (TokenNormalized | undefined)[],
@@ -447,9 +462,6 @@ export default class DtcgReader {
     scope?: string;
     transforms?: TheemoExtension['transforms'];
   }[] {
-    const config = this.#config;
-    const considerContext = config.considerContext ?? (() => true);
-    const getConstraints = config.getConstraints ?? defaultGetConstraints;
     const differing = new Set(
       modifiers
         .filter((modifier) => isDiffering(modifier, permutations, keys))
@@ -480,11 +492,11 @@ export default class DtcgReader {
       let scope: string | undefined;
 
       for (const [modifier, context] of Object.entries(permutation)) {
-        if (!differing.has(modifier) || !considerContext(modifier, context)) {
+        if (!differing.has(modifier) || !this.#considerContext(modifier, context)) {
           continue;
         }
 
-        const constraints = getConstraints(modifier, context);
+        const constraints = this.#getConstraints(modifier, context);
 
         // when a context is not mapped onto theemo constraints, it is skipped
         if (!constraints || (!constraints.features && !constraints.scope)) {
@@ -500,10 +512,10 @@ export default class DtcgReader {
         }
       }
 
-      const tokenTransforms = permutationTransforms(token);
+      const tokenTransforms = getPermutationTransforms(token);
 
       const entry = {
-        value: permutationValue(token),
+        value: getPermutationValue(token),
         ...(tokenTransforms ? { transforms: tokenTransforms } : {}),
         ...(Object.keys(features).length > 0 ? { features } : {}),
         ...(scope ? { scope } : {})
