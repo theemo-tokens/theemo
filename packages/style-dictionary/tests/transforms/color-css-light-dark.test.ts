@@ -7,7 +7,7 @@ test('transformColorLightDark()', () => {
   expect(
     transformColorLightDark(
       toTransformedToken({
-        value: [
+        $value: [
           {
             value: 'white',
             features: {
@@ -28,7 +28,7 @@ test('transformColorLightDark()', () => {
   expect(
     transformColorLightDark(
       toTransformedToken({
-        value: [
+        $value: [
           {
             value: 'white',
             features: {
@@ -45,7 +45,7 @@ test('transformColorLightDark() reads the entries the dtcg interpreter wrote', (
   expect(
     transformColorLightDark(
       toTransformedToken({
-        value: [
+        $value: [
           {
             value: '{palette.letters.dark}',
             features: {
@@ -66,7 +66,7 @@ test('transformColorLightDark() reads the entries the dtcg interpreter wrote', (
   expect(
     transformColorLightDark(
       toTransformedToken({
-        value: [
+        $value: [
           {
             value: 'white',
             features: {

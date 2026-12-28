@@ -48,12 +48,11 @@ function formatValue(value: unknown): string {
 }
 
 export function formatTokenIntoCSSProperty(token: TransformedToken): string {
-  const value = (token.value ?? token.$value) as string;
-
-  const type = (token.type ?? token.$type) as TokenType;
+  const value = token.$value as string;
+  const type = token.$type as TokenType;
   let output = `@property --${token.name} {\n  syntax: "<${tokenTypeToCSSType(type)}>";\n  inherits: true;\n  initial-value: ${formatValue(value)};\n}`;
 
-  const comment = (token.description ?? token.$description ?? token.comment) as string;
+  const comment = token.$description as string;
 
   if (comment) {
     output = addLongCommentAbove(output, comment);

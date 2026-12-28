@@ -1,0 +1,17 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "hero": {
+    "background": {
+      "$type": "color",
+      "$value": "#d5f6f1"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{hero.background}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "#12544a"
+    }
+  }
+}

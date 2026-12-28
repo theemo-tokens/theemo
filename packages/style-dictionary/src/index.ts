@@ -1,8 +1,3 @@
-// sync
-export type { StyleDictionaryWriterConfig } from './config';
-// oxlint-disable-next-line typescript/no-deprecated
-export { styleDictionaryWriter } from './tool';
-
 // dtcg
 export { theemoTokenInterpreter } from './dtcg/interpreter';
 export { dtcgParser, dtcgResolver } from './dtcg/parser';
@@ -23,14 +18,6 @@ export { isNoReferenceToken, isReferenceToken } from './filters/reference';
 
 // formatters
 export { cssPropertiesFormater } from './formats/css-properties';
-
-// parsers
-// oxlint-disable-next-line typescript/no-deprecated
-export { w3cTokenJsonParser } from './parsers/w3c-token-json-parser';
-
-// preprocessors
-// oxlint-disable-next-line typescript/no-deprecated
-export { theemoTokenPreprocessor } from './preprocessors/theemo-token';
 
 // transforms
 export { attributeConstraintsTransform } from './transforms/attribute-constraints';

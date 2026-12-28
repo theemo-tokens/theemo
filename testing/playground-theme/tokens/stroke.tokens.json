@@ -1,0 +1,17 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "stroke": {
+    "color": {
+      "$type": "color",
+      "$value": "#dddddd"
+    },
+    "style": {
+      "$type": "content",
+      "$value": "solid"
+    },
+    "width": {
+      "$type": "number",
+      "$value": 1
+    }
+  }
+}

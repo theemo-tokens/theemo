@@ -1,0 +1,57 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/resolver.json",
+  "name": "theemo",
+  "version": "2025.10",
+  "resolutionOrder": [
+    {
+      "$ref": "#/sets/base"
+    },
+    {
+      "$ref": "#/modifiers/color-scheme"
+    }
+  ],
+  "sets": {
+    "base": {
+      "sources": [
+        {
+          "$ref": "./misc.tokens.json"
+        },
+        {
+          "$ref": "./hero.tokens.json"
+        },
+        {
+          "$ref": "./intent.tokens.json"
+        },
+        {
+          "$ref": "./shape.tokens.json"
+        },
+        {
+          "$ref": "./stroke.tokens.json"
+        },
+        {
+          "$ref": "./surface.tokens.json"
+        },
+        {
+          "$ref": "./typography.tokens.json"
+        }
+      ]
+    }
+  },
+  "modifiers": {
+    "color-scheme": {
+      "contexts": {
+        "light": [
+          {
+            "$ref": "./modifiers/color-scheme/light.tokens.json"
+          }
+        ],
+        "dark": [
+          {
+            "$ref": "./modifiers/color-scheme/dark.tokens.json"
+          }
+        ]
+      },
+      "default": "light"
+    }
+  }
+}

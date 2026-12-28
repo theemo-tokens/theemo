@@ -8,7 +8,7 @@ describe('HSL / CSS Transforms', () => {
     expect(
       transformColor(
         toTransformedToken({
-          value: {
+          $value: {
             value: 'red',
             transforms: {
               hue: 180
@@ -26,7 +26,7 @@ describe('HSL / CSS Transforms', () => {
     expect(
       transformColor(
         toTransformedToken({
-          value: {
+          $value: {
             value: 'red',
             transforms: {
               saturation: 20
@@ -44,7 +44,7 @@ describe('HSL / CSS Transforms', () => {
     expect(
       transformColor(
         toTransformedToken({
-          value: {
+          $value: {
             value: 'red',
             transforms: {
               lightness: -20
@@ -62,7 +62,7 @@ describe('HSL / CSS Transforms', () => {
     expect(
       transformColor(
         toTransformedToken({
-          value: {
+          $value: {
             value: 'red',
             transforms: {
               alpha: -20
@@ -84,7 +84,7 @@ describe('HSL / Calc', () => {
     expect(
       transformColor(
         toTransformedToken({
-          value: {
+          $value: {
             value: '#f00',
             transforms: {
               hue: 180
@@ -97,7 +97,7 @@ describe('HSL / Calc', () => {
     expect(
       transformColor(
         toTransformedToken({
-          value: {
+          $value: {
             value: '#f00',
             transforms: {
               saturation: -20
@@ -110,7 +110,7 @@ describe('HSL / Calc', () => {
     expect(
       transformColor(
         toTransformedToken({
-          value: {
+          $value: {
             value: '#f00',
             transforms: {
               lightness: -20
@@ -123,7 +123,7 @@ describe('HSL / Calc', () => {
     expect(
       transformColor(
         toTransformedToken({
-          value: {
+          $value: {
             value: '#f00',
             transforms: {
               alpha: -20

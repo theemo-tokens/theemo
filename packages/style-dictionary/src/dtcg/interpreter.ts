@@ -42,7 +42,7 @@ function walkTokens(node: unknown, visit: (token: Record<string, unknown>) => vo
  * export default {
  *   source: dtcgResolver('dtcg/super-theemo.resolver.json'),
  *   parsers: ['theemo/dtcg/parser'],
- *   preprocessors: ['theemo/token-interpreter', 'theemo/token']
+ *   preprocessors: ['theemo/token-interpreter']
  * };
  * ```
  *

@@ -1,15 +1,38 @@
 # `@theemo/style-dictionary`
 
-Packages contains a writer to sync tokens from another resources into style
-dictionary, as well as extensions to build tokens for various platforms.
+Extensions for [Style Dictionary](https://styledictionary.com) to build theme CSS
+from Theemo tokens. It registers a DTCG resolver parser, preprocessors, formats
+and transforms that understand Theemo computed and constrained values.
 
 ## Installation
 
 ```sh
-pnpm add -D @theemo/figma
+pnpm add -D @theemo/style-dictionary
+```
+
+## Usage
+
+```js [config.js]
+import StyleDictionary from 'style-dictionary';
+
+import { dtcgResolver, registerTheemo } from '@theemo/style-dictionary';
+
+registerTheemo(StyleDictionary);
+
+export default {
+  source: dtcgResolver('tokens/super-theemo.resolver.json'),
+  parsers: ['theemo/dtcg/parser'],
+  preprocessors: ['theemo/token-interpreter'],
+  platforms: {
+    css: {
+      transformGroup: 'theemo',
+      buildPath: 'dist/',
+      files: [{ format: 'css/variables', destination: 'theemo.css' }]
+    }
+  }
+};
 ```
 
 ## Documentation
 
-- [Style Dictionary Writer](https://theemo.io/sync/style-dictionary/writer.md)
-- [Style Dictionary Extensions](https://theemo.io/sync/style-dictionary/extensions.md)
+- [Style Dictionary Extensions](https://theemo.io/theming/build/style-dictionary)

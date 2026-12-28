@@ -1,7 +1,6 @@
 import { defineConfig } from '@theemo/cli';
 import { dtcgWriter } from '@theemo/dtcg';
 import { figmaReader, getNameFromStyle, theemoPlugin, isTokenByStyle } from '@theemo/figma';
-import { styleDictionaryWriter } from '@theemo/style-dictionary';
 
 const { FIGMA_FILE, FIGMA_SECRET } = process.env;
 
@@ -49,36 +48,8 @@ export default defineConfig({
 
     writer: {
       targets: [
-        styleDictionaryWriter({
-          pathForToken(token) {
-            return token.name.split('.');
-          },
-
-          fileForToken(token) {
-            if (token.topic) {
-              return token.topic;
-            }
-
-            let fileName = 'misc';
-
-            const parts = token.name.split('.');
-
-            if (parts.length > 1) {
-              fileName = parts[0];
-            }
-
-            return fileName;
-          },
-
-          dataForToken(token) {
-            return {
-              transient: token.transient
-            };
-          }
-        }),
-
         dtcgWriter({
-          directory: 'dtcg',
+          directory: 'tokens',
           pathForToken(token) {
             return token.name.split('.');
           },
@@ -103,20 +74,14 @@ export default defineConfig({
     }
   },
   build: {
-    input: 'dist',
-    output: 'dist',
-    auto: true,
-    defaultColorScheme: 'light',
-    colorSchemes: {
-      light: {
-        auto: true,
-        manual: true
-      },
-      dark: {
-        auto: true,
-        manual: true
-        // selector: 'html[data-theme="dark"]'
+    outDir: 'dist',
+    files: ['dist/properties.css', 'dist/vars.css'],
+    features: [
+      {
+        name: 'color-scheme',
+        browserFeature: 'color-scheme',
+        options: ['light', 'dark']
       }
-    }
+    ]
   }
 });

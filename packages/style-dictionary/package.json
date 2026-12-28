@@ -46,7 +46,6 @@
   },
   "dependencies": {
     "@terrazzo/parser": "catalog:lib",
-    "@theemo/sync": "workspace:*",
     "@theemo/tokens": "workspace:*"
   },
   "devDependencies": {

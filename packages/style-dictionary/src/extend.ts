@@ -1,8 +1,6 @@
 import { theemoTokenInterpreter } from './dtcg/interpreter';
 import { dtcgParser } from './dtcg/parser';
 import { cssPropertiesFormater } from './formats/css-properties';
-import { w3cTokenJsonParser } from './parsers/w3c-token-json-parser';
-import { theemoTokenPreprocessor } from './preprocessors/theemo-token';
 import { attributeConstraintsTransform } from './transforms/attribute-constraints';
 import { colorCssLightDarkTransform } from './transforms/color-css-light-dark';
 import { colorTransform } from './transforms/color-transforms';
@@ -65,11 +63,9 @@ export const theemoTransformGroup: { name: string; transforms: string[] } = {
  * Extensions:
  *
  * - Preprocessors
- *   - {@link theemoTokenPreprocessor | `theemo/token` (Style Dictionary >= v4)}
  *   - {@link theemoTokenInterpreter | `theemo/token-interpreter`}
  * - Parsers
- *   - {@link w3cTokenJsonParser | `W3C Parser` (Style Dictionary < v4)}
- *   - {@link dtcgParser | `theemo/dtcg/resolver` a DTCG resolver for Style-Dictionary}
+ *   - {@link dtcgParser | `theemo/dtcg/parser` a DTCG resolver for Style-Dictionary}
  * - Formats
  *   - {@link cssPropertiesFormater | `css/properties`}
  * - Transforms
@@ -93,11 +89,9 @@ export const theemoTransformGroup: { name: string; transforms: string[] } = {
  * // ...
  * ```
  *
- * @see [Extending Style Dictionary](https://theemo.io/sync/style-dictionary/extensions)
- * @see {@link theemoTokenPreprocessor | `preprocessor: theemo/token`}
+ * @see [Extending Style Dictionary](https://theemo.io/theming/build/style-dictionary)
  * @see {@link theemoTokenInterpreter | `preprocessor: theemo/token-interpreter`}
- * @see {@link w3cTokenJsonParser | `parser: theemo/w3c-json-parser`}
- * @see {@link dtcgParser | `parser: theemo/dtcg/resolver`}
+ * @see {@link dtcgParser | `parser: theemo/dtcg/parser`}
  * @see {@link cssPropertiesFormater | `format: css/properties`}
  * @see {@link theemoTransformGroup | `transformGroup: theemo`}
  * @see {@link attributeConstraintsTransform | `transform: attribute/constraints`}
@@ -108,22 +102,8 @@ export const theemoTransformGroup: { name: string; transforms: string[] } = {
  * @param styleDictionary
  */
 export const registerTheemo = (styleDictionary: StyleDictionary): void => {
-  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-  if (styleDictionary.registerPreprocessor) {
-    // oxlint-disable-next-line typescript/no-deprecated
-    styleDictionary.registerPreprocessor(theemoTokenPreprocessor);
-    styleDictionary.registerPreprocessor(theemoTokenInterpreter);
-  } else {
-    // oxlint-disable-next-line typescript/no-deprecated
-    styleDictionary.registerParser(w3cTokenJsonParser);
-  }
-
-  // the dtcg resolver polyfill requires style dictionary v4+, where register
-  // hooks take a ({ contents, filePath }) parser interface
-  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-  if (styleDictionary.registerParser) {
-    styleDictionary.registerParser(dtcgParser);
-  }
+  styleDictionary.registerPreprocessor(theemoTokenInterpreter);
+  styleDictionary.registerParser(dtcgParser);
 
   styleDictionary.registerFormat(cssPropertiesFormater);
 

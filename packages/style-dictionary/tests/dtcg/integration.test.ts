@@ -30,7 +30,7 @@ async function build() {
   const dictionary = new StyleDictionary({
     source: dtcgResolver('theme.resolver.json'),
     parsers: ['theemo/dtcg/parser'],
-    preprocessors: ['theemo/token-interpreter', 'theemo/token'],
+    preprocessors: ['theemo/token-interpreter'],
     platforms: {
       css: {
         transformGroup: 'theemo',

@@ -8,7 +8,7 @@ export function resolveValueConstraint(
   token: TransformedToken,
   config: PlatformConfig & { constraints?: Constraints } = {}
 ): unknown {
-  const { value } = token as { value: unknown };
+  const value: unknown = token.$value;
 
   if (Array.isArray(value) && value.length === 1) {
     return value[0] as unknown;
@@ -102,9 +102,9 @@ export const valueResolveConstraintTransform: Transform = {
   name: 'value/resolve-constraint',
   type: 'value',
   transitive: true,
-  filter: (token) => isConstrainedValue(token.value as TokenValue<TokenType>),
+  filter: (token) => isConstrainedValue(token.$value as TokenValue<TokenType>),
   // @ts-expect-error for backwards compatibility
-  matcher: (token: TransformedToken) => isConstrainedValue(token.value as TokenValue<TokenType>),
+  matcher: (token: TransformedToken) => isConstrainedValue(token.$value as TokenValue<TokenType>),
   transformer: resolveValueConstraint,
   transform: resolveValueConstraint
 };

@@ -75,3 +75,10 @@ dt {
   display: inline;
   vertical-align: middle;
 }
+
+/* Mermaid */
+.vp-doc .mermaid svg a {
+  font-weight: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}

@@ -4,13 +4,13 @@ The writer takes your token collection and writes them to the disk.
 Theemo can write to multiple `targets`, like so:
 
 ```ts
-import { styleDictionaryWriter } from '@theemo/style-dictionary';
+import { dtcgWriter } from '@theemo/dtcg';
 import { defineConfig } from '@theemo/cli';
 
 export default defineConfig({
   sync: {
     writer: {
-      targets: styleDictionaryWriter({ ... })
+      targets: dtcgWriter({ ... })
     }
   }
 });
@@ -21,7 +21,6 @@ your own, too.
 
 ## Available Writers
 
-- [Style Dictionary Writer](./style-dictionary/writer.md)
 - [DTCG Writer](./dtcg/writer.md)
 
 ## Write your own Writer
@@ -78,7 +77,7 @@ export interface YourWriterConfig {
 Use your writer alongside your other writers:
 
 ```js [theemo.config.js]
-import { styleDictionaryWriter } from '@theemo/style-dictionary';
+import { dtcgWriter } from '@theemo/dtcg';
 import { yourWriter } from '<see-above>';
 import { defineConfig } from '@theemo/cli';
 
@@ -86,7 +85,7 @@ export default defineConfig({
   sync: {
     writer: {
       targets: [
-        styleDictionaryWriter({ /*...*/ }),
+        dtcgWriter({ /*...*/ }),
         yourWriter({ /*...*/ })
       ]
     }

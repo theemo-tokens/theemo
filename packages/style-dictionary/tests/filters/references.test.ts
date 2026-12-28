@@ -7,7 +7,7 @@ test('isComputedToken()', () => {
   expect(
     isReferenceToken(
       toTransformedToken({
-        value: '{some.other.token}'
+        $value: '{some.other.token}'
       })
     )
   ).toBeTruthy();
@@ -15,7 +15,7 @@ test('isComputedToken()', () => {
   expect(
     isReferenceToken(
       toTransformedToken({
-        value: '#ee00aa'
+        $value: '#ee00aa'
       })
     )
   ).toBeFalsy();
@@ -25,7 +25,7 @@ test('isNoComputedToken()', () => {
   expect(
     isNoReferenceToken(
       toTransformedToken({
-        value: '#ee00aa'
+        $value: '#ee00aa'
       })
     )
   ).toBeTruthy();
@@ -33,7 +33,7 @@ test('isNoComputedToken()', () => {
   expect(
     isNoReferenceToken(
       toTransformedToken({
-        value: '{some.other.token}'
+        $value: '{some.other.token}'
       })
     )
   ).toBeFalsy();

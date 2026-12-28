@@ -39,10 +39,16 @@
   },
   "theemo": {
     "name": "theemo",
-    "colorSchemes": [
-      "light",
-      "dark"
-    ],
-    "file": "dist/theemo.css"
+    "file": "dist/theemo.css",
+    "features": [
+      {
+        "name": "color-scheme",
+        "browserFeature": "color-scheme",
+        "options": [
+          "light",
+          "dark"
+        ]
+      }
+    ]
   }
 }

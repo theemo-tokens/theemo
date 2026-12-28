@@ -35,8 +35,8 @@ const densityPlatform = (density) => ({
 /** @type import("style-dictionary/types").Config */
 export default {
   source: dtcgResolver('tokens/super-theemo.resolver.json'),
-  parsers: ['theemo/dtcg/resolver'],
-  preprocessors: ['theemo/token-interpreter', 'theemo/token'],
+  parsers: ['theemo/dtcg/parser'],
+  preprocessors: ['theemo/token-interpreter'],
   platforms: {
     css: {
       transformGroup: 'theemo',

@@ -151,6 +151,10 @@ flowchart TB
 
   classDef api color:#080
   class getTypeFromToken,getPropertiesForToken api
+
+  click parseVariable "#variables"
+  click parseStyle "#styles"
+  click parseNode "#text-nodes"
 ```
 
 As per the flow graph above and in all others on this page. The green
@@ -192,6 +196,11 @@ flowchart TB
 
   classDef api color:#080
   class isTokenByVariable,getNameFromVariable,considerMode,getConstraints api
+
+  click isTokenByVariable "../../config/sync/figma-reader#parser-istokenbyvariable"
+  click getNameFromVariable "../../config/sync/figma-reader#parser-getnamefromvariable"
+  click considerMode "../../config/sync/figma-reader#parser-considermode"
+  click getConstraints "../../config/sync/figma-reader#parser-getconstraints"
 ```
 
 Customizations options:
@@ -233,6 +242,9 @@ flowchart TB
 
   classDef api color:#080
   class isTokenByStyle,getNameFromStyle api
+
+  click isTokenByStyle "../../config/sync/figma-reader#parser-istokenbystyle"
+  click getNameFromStyle "../../config/sync/figma-reader#parser-getnamefromstyle"
 ```
 
 Customizations options:
@@ -273,6 +285,10 @@ flowchart TB
 
   classDef api color:#080
   class isTokenByStyle,getNameFromStyle,isTokenByText,getNameFromText,getValueFromText,filterToken,getTypeFromToken,getPropertiesForToken api
+
+  click isTokenByText "../../config/sync/figma-reader#parser-istokenbytext"
+  click getNameFromText "../../config/sync/figma-reader#parser-getnamefromtext"
+  click getValueFromText "../../config/sync/figma-reader#parser-getvaluefromtext"
 ```
 
 ::: warning

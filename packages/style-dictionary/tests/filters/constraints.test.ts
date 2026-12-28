@@ -12,7 +12,7 @@ test('matchesConstraints()', () => {
   expect(
     matchesConstraints(
       toTransformedToken({
-        value: { value: '#ff0088', features: { 'color-scheme': 'light' } }
+        $value: { value: '#ff0088', features: { 'color-scheme': 'light' } }
       }),
 
       { features: { 'color-scheme': 'light' } }
@@ -22,7 +22,7 @@ test('matchesConstraints()', () => {
   expect(
     matchesConstraints(
       toTransformedToken({
-        value: { value: '#ff0088', features: { 'color-scheme': 'light' } }
+        $value: { value: '#ff0088', features: { 'color-scheme': 'light' } }
       }),
 
       { features: { 'color-scheme': ['light', 'dark'] } }
@@ -32,7 +32,7 @@ test('matchesConstraints()', () => {
   expect(
     matchesConstraints(
       toTransformedToken({
-        value: { value: '#ff0088', features: { 'color-scheme': 'light' } }
+        $value: { value: '#ff0088', features: { 'color-scheme': 'light' } }
       }),
 
       { features: { 'color-scheme': 'dark' } }
@@ -44,7 +44,7 @@ test('isConstrainedToken()', () => {
   expect(
     isConstrainedToken(
       toTransformedToken({
-        value: { value: '#ff0088', features: { 'color-scheme': 'light' } }
+        $value: { value: '#ff0088', features: { 'color-scheme': 'light' } }
       })
     )
   ).toBeTruthy();
@@ -52,7 +52,7 @@ test('isConstrainedToken()', () => {
   expect(
     isConstrainedToken(
       toTransformedToken({
-        value: '#ee00aa'
+        $value: '#ee00aa'
       })
     )
   ).toBeFalsy();
@@ -62,7 +62,7 @@ test('isNoConstrainedToken()', () => {
   expect(
     isNoConstrainedToken(
       toTransformedToken({
-        value: { value: '#ff0088', features: { 'color-scheme': 'light' } }
+        $value: { value: '#ff0088', features: { 'color-scheme': 'light' } }
       })
     )
   ).toBeFalsy();
@@ -70,7 +70,7 @@ test('isNoConstrainedToken()', () => {
   expect(
     isNoConstrainedToken(
       toTransformedToken({
-        value: '#ee00aa'
+        $value: '#ee00aa'
       })
     )
   ).toBeTruthy();
@@ -81,7 +81,7 @@ test('isConstrainedByPlatform()', () => {
   expect(
     isConstrainedByPlatform(
       toTransformedToken({
-        value: { value: '#ff0088', features: { 'color-scheme': 'light' } },
+        $value: { value: '#ff0088', features: { 'color-scheme': 'light' } },
         attributes: {
           constraints: { features: { 'color-scheme': 'light' } }
         }
@@ -92,7 +92,7 @@ test('isConstrainedByPlatform()', () => {
   expect(
     isConstrainedByPlatform(
       toTransformedToken({
-        value: { value: '#ff0088', features: { 'color-scheme': 'dark' } },
+        $value: { value: '#ff0088', features: { 'color-scheme': 'dark' } },
         attributes: {
           constraints: { features: { 'color-scheme': 'light' } }
         }

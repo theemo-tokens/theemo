@@ -1,0 +1,51 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "block-gap0": {
+    "$type": "number",
+    "$value": "{s0}"
+  },
+  "grey": {
+    "$type": "color",
+    "$value": "#d9d9d9"
+  },
+  "padding0": {
+    "$type": "number",
+    "$value": "{s0}"
+  },
+  "s-1": {
+    "$type": "number",
+    "$value": 14
+  },
+  "s-2": {
+    "$type": "number",
+    "$value": 12
+  },
+  "s-3": {
+    "$type": "number",
+    "$value": 10
+  },
+  "s-4": {
+    "$type": "number",
+    "$value": 8
+  },
+  "s0": {
+    "$type": "number",
+    "$value": 16
+  },
+  "s1": {
+    "$type": "number",
+    "$value": 20
+  },
+  "s2": {
+    "$type": "number",
+    "$value": 24
+  },
+  "s3": {
+    "$type": "number",
+    "$value": 32
+  },
+  "s4": {
+    "$type": "number",
+    "$value": 40
+  }
+}

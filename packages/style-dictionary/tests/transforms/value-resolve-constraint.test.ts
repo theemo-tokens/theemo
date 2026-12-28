@@ -7,7 +7,7 @@ test('find constrained value in an array of values', () => {
   expect(
     resolveValueConstraint(
       toTransformedToken({
-        value: [
+        $value: [
           {
             value: 'white',
             features: {
@@ -37,7 +37,7 @@ test('find constrained value', () => {
   expect(
     resolveValueConstraint(
       toTransformedToken({
-        value: {
+        $value: {
           value: 'white',
           features: {
             'color-scheme': 'dark'
@@ -61,7 +61,7 @@ test('no constrained value found, return original', () => {
   expect(
     resolveValueConstraint(
       toTransformedToken({
-        value: {
+        $value: {
           value: 'white',
           features: {
             'color-scheme': 'dark'
@@ -88,7 +88,7 @@ test('find computed and constrained value', () => {
   expect(
     resolveValueConstraint(
       toTransformedToken({
-        value: {
+        $value: {
           value: 'white',
           transforms: {
             alpha: -20

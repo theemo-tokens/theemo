@@ -7,8 +7,8 @@ test('isCSSProperty()', () => {
   expect(
     isCSSProperty(
       toTransformedToken({
-        value: '#ee00aa',
-        type: 'color'
+        $value: '#ee00aa',
+        $type: 'color'
       })
     )
   ).toBeTruthy();
@@ -16,7 +16,7 @@ test('isCSSProperty()', () => {
   expect(
     isCSSProperty(
       toTransformedToken({
-        value: '#ee00aa'
+        $value: '#ee00aa'
       })
     )
   ).toBeFalsy();
@@ -24,8 +24,8 @@ test('isCSSProperty()', () => {
   expect(
     isCSSProperty(
       toTransformedToken({
-        value: '#ee00aa',
-        type: 'typography'
+        $value: '#ee00aa',
+        $type: 'typography'
       })
     )
   ).toBeFalsy();
@@ -33,8 +33,8 @@ test('isCSSProperty()', () => {
   expect(
     isCSSProperty(
       toTransformedToken({
-        type: 'color',
-        value: {
+        $type: 'color',
+        $value: {
           value: '#ee00aa',
           transforms: {
             alpha: -10
@@ -47,8 +47,8 @@ test('isCSSProperty()', () => {
   expect(
     isCSSProperty(
       toTransformedToken({
-        type: 'color',
-        value: {
+        $type: 'color',
+        $value: {
           value: '#ee00aa',
 
           features: { 'color-scheme': 'light' }
@@ -60,8 +60,8 @@ test('isCSSProperty()', () => {
   expect(
     isCSSProperty(
       toTransformedToken({
-        value: '{some.other.token}',
-        type: 'color'
+        $value: '{some.other.token}',
+        $type: 'color'
       })
     )
   ).toBeFalsy();
@@ -71,7 +71,7 @@ test('isNoCSSProperty()', () => {
   expect(
     isNoCSSProperty(
       toTransformedToken({
-        value: '#ee00aa'
+        $value: '#ee00aa'
       })
     )
   ).toBeTruthy();
@@ -79,7 +79,7 @@ test('isNoCSSProperty()', () => {
   expect(
     isNoComputedToken(
       toTransformedToken({
-        value: '#ee00aa'
+        $value: '#ee00aa'
       })
     )
   ).toBeTruthy();
@@ -89,7 +89,7 @@ test('token with constrained entries (as the dtcg interpreter writes them)', () 
   expect(
     isCSSProperty(
       toTransformedToken({
-        value: [
+        $value: [
           {
             value: 'black',
             features: {
@@ -103,7 +103,7 @@ test('token with constrained entries (as the dtcg interpreter writes them)', () 
             }
           }
         ],
-        type: 'color'
+        $type: 'color'
       })
     )
   ).toBeFalsy();
