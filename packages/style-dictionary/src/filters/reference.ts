@@ -33,7 +33,7 @@ import type { TransformedToken } from 'style-dictionary';
  * @returns `true` when the token references another one, otherwise `false`
  */
 export function isReferenceToken(token: TransformedToken): boolean {
-  return usesReferences(token.original.value);
+  return usesReferences(token.original.$value);
 }
 
 /**

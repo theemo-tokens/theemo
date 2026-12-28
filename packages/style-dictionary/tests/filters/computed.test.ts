@@ -7,7 +7,7 @@ test('isComputedToken()', () => {
   expect(
     isComputedToken(
       toTransformedToken({
-        value: {
+        $value: {
           value: '#ee00aa',
           transforms: {
             alpha: -10
@@ -20,7 +20,7 @@ test('isComputedToken()', () => {
   expect(
     isComputedToken(
       toTransformedToken({
-        value: '#ee00aa'
+        $value: '#ee00aa'
       })
     )
   ).toBeFalsy();
@@ -30,7 +30,7 @@ test('isNoComputedToken()', () => {
   expect(
     isNoComputedToken(
       toTransformedToken({
-        value: {
+        $value: {
           value: '#ee00aa',
           transforms: {
             alpha: -10
@@ -43,7 +43,7 @@ test('isNoComputedToken()', () => {
   expect(
     isNoComputedToken(
       toTransformedToken({
-        value: '#ee00aa'
+        $value: '#ee00aa'
       })
     )
   ).toBeTruthy();

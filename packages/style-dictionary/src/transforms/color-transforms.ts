@@ -5,7 +5,7 @@ import type { PlatformConfig } from 'style-dictionary';
 import type { Transform, TransformedToken } from 'style-dictionary/types';
 
 function isColorTransform(token: TransformedToken): boolean {
-  return isComputedValue(token.value as TokenValue<TokenType>) && isColor(token as Token);
+  return isComputedValue(token.$value as TokenValue<TokenType>) && isColor(token as Token);
 }
 
 function calc(value: number) {
@@ -29,7 +29,7 @@ function applyCSSColorTransform(value: ComputedValue<'color'>) {
 }
 
 export function transformColor(token: TransformedToken, config: PlatformConfig = {}): string {
-  const value = token.value as ComputedValue<'color'>;
+  const value = token.$value as ComputedValue<'color'>;
 
   if (config.options?.useCSSColorTransform) {
     return applyCSSColorTransform(value);

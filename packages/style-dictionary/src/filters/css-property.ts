@@ -48,13 +48,13 @@ const CSS_PROPERTY_TYPES = new Set<TokenType>(['color', 'number', 'dimension', '
  * @returns `true` when the token can be formatted as `@property`, otherwise `false`
  */
 export function isCSSProperty(token: TransformedToken): boolean {
-  const type = (token.type ?? token.$type) as TokenType;
+  const value = token.original.$value as TokenValue<TokenType>;
 
   return (
-    !usesReferences(token.original.value) &&
-    !isConstrainedValue(token.original.value as TokenValue<TokenType>) &&
-    !isComputedValue(token.original.value as TokenValue<TokenType>) &&
-    CSS_PROPERTY_TYPES.has(type)
+    !usesReferences(value) &&
+    !isConstrainedValue(value) &&
+    !isComputedValue(value) &&
+    CSS_PROPERTY_TYPES.has(token.$type as TokenType)
   );
 }
 

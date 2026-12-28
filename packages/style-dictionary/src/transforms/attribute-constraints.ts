@@ -56,9 +56,9 @@ export function copyAttributeConstraints(
 export const attributeConstraintsTransform: Transform = {
   name: 'attribute/constraints',
   type: 'attribute',
-  filter: (token) => isConstrainedValue(token.value as TokenValue<TokenType>),
+  filter: (token) => isConstrainedValue(token.$value as TokenValue<TokenType>),
   // @ts-expect-error for backwards compatibility
-  matcher: (token: TransformedToken) => isConstrainedValue(token.value as TokenValue<TokenType>),
+  matcher: (token: TransformedToken) => isConstrainedValue(token.$value as TokenValue<TokenType>),
   transformer: copyAttributeConstraints,
   transform: copyAttributeConstraints
 };

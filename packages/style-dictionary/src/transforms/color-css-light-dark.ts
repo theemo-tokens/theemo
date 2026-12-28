@@ -19,7 +19,7 @@ function findValueByFeature(
 }
 
 function getColorSchemeValues(token: TransformedToken) {
-  const value = token.value as ConstrainedValue<TokenType>;
+  const value = token.$value as ConstrainedValue<TokenType>;
 
   return {
     light: findValueByFeature(value, 'color-scheme', 'light'),
@@ -38,7 +38,7 @@ export function transformColorLightDark(token: TransformedToken): string {
 }
 
 function filter(token: TransformedToken) {
-  const value = token.original.value as TokenValue<TokenType>;
+  const value = token.original.$value as TokenValue<TokenType>;
 
   if (isColor(token as Token) && isConstrainedValue(value)) {
     const { light, dark } = getColorSchemeValues(token);

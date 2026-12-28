@@ -48,7 +48,7 @@ import type { TransformedToken } from 'style-dictionary';
  * @returns `true` when the token contains a transform, otherwise `false`
  */
 export function isComputedToken(token: TransformedToken): boolean {
-  return isComputedValue(token.value as TokenValue<TokenType>);
+  return isComputedValue(token.$value as TokenValue<TokenType>);
 }
 
 /**
