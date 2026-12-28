@@ -1,0 +1,44 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "intent": {
+    "action": {
+      "background": {
+        "$type": "color",
+        "$value": "#2a50d5"
+      },
+      "border": {
+        "$value": "{intent.action.background}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "#d4dcf7"
+      }
+    },
+    "alternative": {
+      "background": {
+        "$type": "color",
+        "$value": "#12544a"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "#092a25"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "#d5f6f1"
+      }
+    }
+  },
+  "surface": {
+    "background": {
+      "$type": "color",
+      "$value": "#ffffff"
+    }
+  },
+  "typography": {
+    "main": {
+      "$type": "color",
+      "$value": "#eeeeee"
+    }
+  }
+}

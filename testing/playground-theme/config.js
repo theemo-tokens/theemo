@@ -1,88 +1,51 @@
 import StyleDictionary from 'style-dictionary';
 
-import { registerTheemo } from '@theemo/style-dictionary';
+import {
+  dtcgResolver,
+  isConstrainedToken,
+  isCSSProperty,
+  matchesConstraints,
+  registerTheemo
+} from '@theemo/style-dictionary';
 
 registerTheemo(StyleDictionary);
 
+/** @type import("style-dictionary/types").Config */
 export default {
-  source: ['tokens/**/*.json'],
-  preprocessors: ['theemo/token'],
+  source: dtcgResolver('tokens/theemo.resolver.json'),
+  parsers: ['theemo/dtcg/parser'],
+  preprocessors: ['theemo/token-interpreter'],
   platforms: {
-    // base: {
-    //   transformGroup: 'theemo',
-    //   buildPath: 'dist/',
-    //   files: [
-    //     {
-    //       format: 'css/properties',
-    //       destination: 'properties.css',
-    //       options: {
-    //         outputReferences: true,
-    //         showFileHeader: false
-    //       },
-    //       filter: 'theemo/is-css-property'
-    //       // filter: 'theemo/non-constrained-tokens'
-    //     }
-    //   ]
-    // },
-    colors: {
+    css: {
       transformGroup: 'theemo',
       buildPath: 'dist/',
-      constraints: {
-        features: {
-          'color-scheme': ['dark', 'light']
-        }
+      options: {
+        outputReferences: true,
+        showFileHeader: false,
+        useCSSColorTransform: true
       },
       files: [
         {
+          format: 'css/properties',
+          destination: 'properties.css',
+          filter: isCSSProperty
+        },
+        {
           format: 'css/variables',
-          destination: 'colors.css',
-          options: {
-            outputReferences: true,
-            showFileHeader: false
-          },
-          filter: 'theemo/constrained-tokens'
+          destination: 'vars.css',
+          filter: (token) =>
+            // when no CSS property
+            !isCSSProperty(token) &&
+            // and matches the color-scheme feature
+            (matchesConstraints(token, {
+              features: {
+                'color-scheme': ['light', 'dark']
+              }
+            }) ||
+              // but no other constraint
+              !isConstrainedToken(token))
         }
       ]
     }
-    // dark: {
-    //   transformGroup: 'theemo',
-    //   buildPath: 'dist/',
-    //   constraints: {
-    //     features: {
-    //       'color-scheme': 'dark'
-    //     }
-    //   },
-    //   files: [
-    //     {
-    //       format: 'css/variables',
-    //       destination: 'dark.css',
-    //       options: {
-    //         outputReferences: true,
-    //         showFileHeader: false
-    //       },
-    //       filter: 'theemo/constrained-tokens'
-    //     }
-    //   ]
-    // },
-    // light: {
-    //   transformGroup: 'theemo',
-    //   buildPath: 'dist/',
-    //   constraints: {
-    //     features: {
-    //       'color-scheme': 'light'
-    //     }
-    //   },
-    //   files: [
-    //     {
-    //       format: 'css/variables',
-    //       destination: 'light.css',
-    //       options: {
-    //         outputReferences: true,
-    //         showFileHeader: false
-    //       },
-    //       filter: 'theemo/constrained-tokens'
-    //     }
-    //   ]
-    // }
   }
 };
