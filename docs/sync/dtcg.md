@@ -31,14 +31,7 @@ that common setups work without any configuration.
   are the single source of truth for feature-constrained values, nothing is
   duplicated elsewhere.
 
-- The one thing theemo needs extensions for are **transforms** (computed
-  values). They are stored in `$extensions["io.theemo"].computed`, on the token
-  for plain values and on the entry inside the context file for constrained
-  ones. Constraints which a resolver cannot express (a `scope`, or a
-  conjunction of several features) additionally land in
-  `$extensions["io.theemo"].constraints`.
-
 This mirrors how Figma exports a variable collection that has modes: each mode is
 a modifier context. Configure it per token with
-[`getConstraints()`](./reader.md) and
-[`getModifier()`](./writer.md).
+[`getConstraints()`](../config/sync/dtcg-reader.md#getconstraints) and
+[`getModifier()`](../config/sync/dtcg-writer.md#getmodifier).

@@ -171,23 +171,21 @@ export default withMermaid(
             items: [
               {
                 text: "Figma",
+                link: "/sync/figma",
                 items: [
-                  { text: "Overview", link: "/sync/figma/overview" },
                   { text: "Reader", link: "/sync/figma/reader" },
                   { text: "Plugins", link: "/sync/figma/plugins" },
                 ],
               },
               {
                 text: "Style Dictionary",
-                items: [
-                  { text: "Overview", link: "/sync/style-dictionary/overview" },
-                  { text: "Writer", link: "/sync/style-dictionary/writer" },
-                ],
+                link: "/sync/style-dictionary",
+                items: [{ text: "Writer", link: "/sync/style-dictionary/writer" }],
               },
               {
                 text: "DTCG",
+                link: "/sync/dtcg",
                 items: [
-                  { text: "Overview", link: "/sync/dtcg/overview" },
                   { text: "Reader", link: "/sync/dtcg/reader" },
                   { text: "Writer", link: "/sync/dtcg/writer" },
                 ],
@@ -276,6 +274,8 @@ export default withMermaid(
                     text: "Style Dictionary Writer Options",
                     link: "/config/sync/style-dictionary-writer",
                   },
+                  { text: "DTCG Reader Options", link: "/config/sync/dtcg-reader" },
+                  { text: "DTCG Writer Options", link: "/config/sync/dtcg-writer" },
                 ],
               },
               { text: "Build Options", link: "/config/build" },
