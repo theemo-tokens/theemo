@@ -2,7 +2,7 @@
 
 Theemo is research based, see [design tokens](./design-tokens.md) with the
 published result. As such, the understanding Theemo has even exceeds what the
-[DTCG](./dtcg-theemo.md) specification includes. This article explains how this
+[DTCG](./dtcg.md) specification includes. This article explains how this
 knowledge is used to design Theemo.
 
 ## Interpretation

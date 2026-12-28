@@ -80,8 +80,7 @@ export default defineConfig({
 ## `getConstraints()`
 
 - **Type**: [`DtcgReaderConfig.getConstraints`](../../api/@theemo/dtcg/interfaces/DtcgReaderConfig.md#getconstraints)
-- **Default**:
-  [`defaultGetConstraints()`](../../api/@theemo/dtcg/functions/defaultGetConstraints.md)
+- **Default**: [`getConstraints()`](../../api/@theemo/dtcg/functions/getConstraints.md)
 - **Related**: [Sets and modifiers](../../sync/dtcg.md#sets-and-modifiers)
 
 Map a modifier context onto theemo constraints. By default `light`/`dark` map

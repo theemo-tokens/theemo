@@ -20,7 +20,7 @@ technology can greatly assisst here (using Figma, PenPot or Token Studio).
 When it comes to token conversion into platform (eg CSS) values, the single file
 approach shows its advantage, as all the knowledge needed to transform a token
 already is present on the token. Some conversions are only possible then, such as
-[`light-dark()`](./css-custom-properties-light-dark.md).
+[`light-dark()`](./css-light-dark.md).
 
 Theemo extends [Style Dictionary](./style-dictionary.md) and
 [Terrazzo](./terrazzo.md) with interpreters to transfer knowledge from resolvers

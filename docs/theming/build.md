@@ -13,8 +13,7 @@ Theemo integrates with [Style Dictionary](./build/style-dictionary.md) and
 Theemo wants consumers to produce modern, platform-native CSS:
 
 - [CSS `@property`](./build/css-at-property.md)
-- [CSS Custom Properties & CSS
-  `light-dark()`](./build/css-custom-properties-light-dark.md)
+- [CSS Custom Properties & CSS `light-dark()`](./build/css-light-dark.md)
 - [CSS `color()` Transforms](./build/css-color-transforms.md)
 
 ## Constraint Interpretation

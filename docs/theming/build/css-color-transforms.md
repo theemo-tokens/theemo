@@ -157,7 +157,7 @@ Both tools turn a token that carries `io.theemo` transforms into a runtime CSS
 color function, keeping the reference to the base color intact.
 
 In addition to the config used at [CSS custom properties & CSS
-`light-dark()`](./css-custom-properties-light-dark.md) token conversions, the
+`light-dark()`](./css-light-dark.md) token conversions, the
 Style Dictionary config adds the `useCSSColorTransform` flag to tell the
 [`color/transforms`](../../api/@theemo/style-dictionary/variables/colorTransform.md)
 transform to output using CSS color functions. Terrazzo has no such flag, the
