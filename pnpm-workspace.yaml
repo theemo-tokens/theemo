@@ -79,7 +79,7 @@ catalogs:
     "oxfmt": ^0.84.0
     "oxlint": ^1.99.0
     "prettier": ^3.10.3
-    "stylelint": ^17.16.0
+    "stylelint": ^18.0.0
   test:
     "@vitest/browser": 5.1.2
     "@vitest/browser-preview": 5.1.2
