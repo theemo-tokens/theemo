@@ -89,8 +89,8 @@ describe('Figma debug annotations', () => {
       expect.arrayContaining([
         'figma:reader:parse:styles',
         'figma:reader:parse:text',
-        'figma:reader:classify',
-        'figma:reader:transform'
+        'figma:reader:classify:type',
+        'figma:reader:classify:properties'
       ])
     );
 
@@ -113,15 +113,15 @@ describe('Figma debug annotations', () => {
     });
     expect(styleToken?.after).toMatchObject({ $value: '#ff0000' });
 
-    // transform is annotated only where properties are actually added
-    expect(steps().filter((step) => step === 'figma:reader:transform')).toHaveLength(2);
+    // properties are annotated only where they are actually added
+    expect(steps().filter((step) => step === 'figma:reader:classify:properties')).toHaveLength(2);
 
-    const transform = (tokenAnnotations as DebugTokenOptions[]).find(
-      (annotation) => annotation.step === 'figma:reader:transform'
+    const withProperties = (tokenAnnotations as DebugTokenOptions[]).find(
+      (annotation) => annotation.step === 'figma:reader:classify:properties'
     );
 
-    expect(transform?.after).toMatchObject({ topic: 'color' });
-    expect(transform?.hooks?.[0]).toMatchObject({
+    expect(withProperties?.after).toMatchObject({ topic: 'color' });
+    expect(withProperties?.hooks?.[0]).toMatchObject({
       hook: 'parser.getPropertiesForToken',
       origin: 'user',
       returns: { topic: 'color' }
@@ -134,7 +134,7 @@ describe('Figma debug annotations', () => {
       files: ['file-id'],
       plugins: [],
       parser: {
-        // no getPropertiesForToken, transform adds nothing
+        // no getPropertiesForToken, the properties step adds nothing
         isTokenByText: (node) => node.name.startsWith('$')
       }
     });
@@ -144,7 +144,7 @@ describe('Figma debug annotations', () => {
 
     await reader.read();
 
-    expect(steps()).not.toContain('figma:reader:transform');
+    expect(steps()).not.toContain('figma:reader:classify:properties');
     expect(steps()).toContain('figma:reader:parse:styles');
   });
 
