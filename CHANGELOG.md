@@ -1,5 +1,65 @@
 # Changelog
 
+## Release (2026-12-31)
+
+* @theemo/build 1.1.1 (patch)
+* @theemo/cli 1.1.0 (minor)
+* @theemo/core 1.0.2 (patch)
+* @theemo/dtcg 2.0.0 (major)
+* @theemo/ember 1.1.0 (minor)
+* @theemo/figma 2.0.0 (major)
+* @theemo/style-dictionary 2.0.0 (major)
+* @theemo/svelte 2.0.0 (major)
+* @theemo/sync 1.1.0 (minor)
+* @theemo/terrazzo 1.0.0 (major)
+* @theemo/theme 1.0.2 (patch)
+* @theemo/tokens 2.0.0 (major)
+* @theemo/vite 1.0.2 (patch)
+* @theemo/vue 1.0.2 (patch)
+
+#### :boom: Breaking Change
+* `@theemo/style-dictionary`
+  * [#1936](https://github.com/theemo-tokens/theemo/pull/1936) Remove style dictionary writer and other deprecations ([@gossi](https://github.com/gossi))
+* `@theemo/dtcg`, `@theemo/figma`, `@theemo/style-dictionary`, `@theemo/terrazzo`, `@theemo/tokens`
+  * [#1935](https://github.com/theemo-tokens/theemo/pull/1935) Rework tokens to match upstream dtcg types (+ theemo constraints) ([@gossi](https://github.com/gossi))
+* `@theemo/svelte`
+  * [#1925](https://github.com/theemo-tokens/theemo/pull/1925) Support SvelteKit 3 ([@gossi](https://github.com/gossi))
+
+#### :rocket: Enhancement
+* `@theemo/cli`, `@theemo/dtcg`, `@theemo/figma`, `@theemo/sync`
+  * [#1937](https://github.com/theemo-tokens/theemo/pull/1937) Add Debugging for `theemo sync` ([@gossi](https://github.com/gossi))
+* `@theemo/dtcg`, `@theemo/figma`, `@theemo/style-dictionary`, `@theemo/terrazzo`, `@theemo/tokens`
+  * [#1935](https://github.com/theemo-tokens/theemo/pull/1935) Rework tokens to match upstream dtcg types (+ theemo constraints) ([@gossi](https://github.com/gossi))
+* `@theemo/dtcg`
+  * [#1928](https://github.com/theemo-tokens/theemo/pull/1928) First ideation of `@theemo/dtcg` package ([@gossi](https://github.com/gossi))
+* `@theemo/ember`
+  * [#1926](https://github.com/theemo-tokens/theemo/pull/1926) Provide `theemoRegistry()` for registering the Theemo Service ([@gossi](https://github.com/gossi))
+* `@theemo/svelte`
+  * [#1925](https://github.com/theemo-tokens/theemo/pull/1925) Support SvelteKit 3 ([@gossi](https://github.com/gossi))
+
+#### :memo: Documentation
+* `@theemo/style-dictionary`
+  * [#1936](https://github.com/theemo-tokens/theemo/pull/1936) Remove style dictionary writer and other deprecations ([@gossi](https://github.com/gossi))
+* `@theemo/dtcg`, `@theemo/figma`, `@theemo/style-dictionary`, `@theemo/terrazzo`, `@theemo/tokens`
+  * [#1935](https://github.com/theemo-tokens/theemo/pull/1935) Rework tokens to match upstream dtcg types (+ theemo constraints) ([@gossi](https://github.com/gossi))
+
+#### :house: Internal
+* Other
+  * [#1927](https://github.com/theemo-tokens/theemo/pull/1927) Use pnpm v12 ([@gossi](https://github.com/gossi))
+  * [#1924](https://github.com/theemo-tokens/theemo/pull/1924) Update vue framework to latest ([@gossi](https://github.com/gossi))
+  * [#1923](https://github.com/theemo-tokens/theemo/pull/1923) add workflow to check for correct labels ([@gossi](https://github.com/gossi))
+* `@theemo/build`, `@theemo/cli`, `@theemo/core`, `@theemo/ember`, `@theemo/figma`, `@theemo/style-dictionary`, `@theemo/svelte`, `@theemo/sync`, `@theemo/theme`, `@theemo/tokens`, `@theemo/vite`, `@theemo/vue`
+  * [#1921](https://github.com/theemo-tokens/theemo/pull/1921) use pnpm catalogs ([@gossi](https://github.com/gossi))
+  * [#1922](https://github.com/theemo-tokens/theemo/pull/1922) Improve tsdown build system and use typescript v6 ([@gossi](https://github.com/gossi))
+  * [#1919](https://github.com/theemo-tokens/theemo/pull/1919) switch to oxc ([@gossi](https://github.com/gossi))
+* `@theemo/build`, `@theemo/cli`, `@theemo/core`, `@theemo/figma`, `@theemo/style-dictionary`, `@theemo/svelte`, `@theemo/sync`, `@theemo/theme`, `@theemo/tokens`, `@theemo/vite`
+  * [#1920](https://github.com/theemo-tokens/theemo/pull/1920) update vite to v8, vitest to v5 and node to v22 ([@gossi](https://github.com/gossi))
+* `@theemo/svelte`, `@theemo/vite`
+  * [#1791](https://github.com/theemo-tokens/theemo/pull/1791) fix lint ([@gossi](https://github.com/gossi))
+
+#### Committers: 1
+- Thomas Gossmann ([@gossi](https://github.com/gossi))
+
 ## Release (2025-10-28)
 
 * @theemo/build 1.1.0 (minor)
