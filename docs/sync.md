@@ -62,6 +62,8 @@ flowchart LR
 - [Lexer](./sync/lexer.md) - Understands the tokens your way
 - [Writer](./sync/writer.md) - Writes them to disc according to your generated
   knowledge in the format of your preferred token translation tool
+- [Debug](./sync/debug.md) - Inspect each step in the browser and see what
+  happened to every token
 
 Theemo has support for a [Figma Reader](./sync/figma/reader.md) and a [DTCG
 Reader](./sync/dtcg/reader.md), and writes tokens as [DTCG

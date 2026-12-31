@@ -4,6 +4,8 @@ export default defineConfig({
   test: {
     projects: [
       'packages/figma',
+      'packages/sync',
+      'packages/cli',
       'packages/tokens',
       'packages/dtcg',
       'packages/style-dictionary',

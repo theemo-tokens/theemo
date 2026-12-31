@@ -1,0 +1,311 @@
+:root {
+  --bg: #0f1117;
+  --bg-panel: #171a23;
+  --bg-raised: #1e2230;
+  --border: #2a2f40;
+  --text: #d8dbe6;
+  --text-dim: #8b90a3;
+  --accent: #7aa2ff;
+  --green: #5dd39e;
+  --red: #ff6b6b;
+  --orange: #ffb454;
+  --purple: #c792ea;
+  --mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+input,
+select {
+  font: inherit;
+  color: inherit;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+
+pre {
+  font-family: var(--mono);
+  font-size: 12px;
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.mono {
+  font-family: var(--mono);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  min-height: 41px;
+  flex-wrap: wrap;
+}
+
+.panel-body {
+  flex: 1;
+  overflow: auto;
+  padding: 8px 0;
+}
+
+/* app frame */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-panel);
+}
+
+.header h1 {
+  font-size: 14px;
+  margin: 0;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tabs {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.tabs button {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  padding: 5px 16px;
+}
+
+.tabs button.active {
+  background: var(--accent);
+  color: #0b0d12;
+  font-weight: 600;
+}
+
+.footer {
+  border-top: 1px solid var(--border);
+  background: var(--bg-panel);
+  padding: 6px 16px;
+  max-height: 30vh;
+  overflow: auto;
+}
+
+.footer summary {
+  cursor: pointer;
+  color: var(--text-dim);
+  font-size: 12px;
+}
+
+.footer pre {
+  margin-top: 6px;
+}
+
+.empty {
+  color: var(--text-dim);
+  padding: 24px;
+  text-align: center;
+}
+
+.note {
+  margin: 4px 12px;
+  color: var(--text-dim);
+  font-size: 11px;
+}
+
+.error-box {
+  margin: 12px 16px 0;
+  border: 1px solid var(--red);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: var(--red);
+}
+
+/* status and phase chips */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.chip .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-dim);
+}
+
+.chip.done .dot {
+  background: var(--green);
+}
+
+.chip.running .dot {
+  background: var(--orange);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.chip.error .dot {
+  background: var(--red);
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.phase-read {
+  color: var(--accent);
+}
+
+.phase-lex {
+  color: var(--purple);
+}
+
+.phase-write {
+  color: var(--green);
+}
+
+/* badges and swatches */
+
+.badge {
+  font-size: 10px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--bg-raised);
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.badge.removed {
+  color: var(--red);
+}
+
+.swatch {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  flex: none;
+}
+
+/* diff chips shared by tables */
+
+.diffs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.diffs .diff {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.diffs .diff .path {
+  color: var(--text-dim);
+}
+
+.diffs .diff .arrow {
+  color: var(--text-dim);
+  padding: 0 2px;
+}
+
+.diffs .diff.added .to {
+  color: var(--green);
+}
+
+.diffs .diff.removed .from {
+  color: var(--red);
+  text-decoration: line-through;
+}
+
+.diffs .diff.changed .from {
+  color: var(--red);
+  text-decoration: line-through;
+}
+
+.diffs .diff.changed .to {
+  color: var(--green);
+}
+
+.diffs .diff.more {
+  color: var(--text-dim);
+}
+
+.run-option {
+  font-family: var(--mono);
+  font-size: 11px;
+}

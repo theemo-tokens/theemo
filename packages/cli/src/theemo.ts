@@ -15,13 +15,11 @@ export default class Theemo {
   /**
    * Executes the sync command
    *
-   * @param config the config for sync
+   * @param overrides config merged over the sync config from the config file
    */
-  async sync(config?: SyncConfig): Promise<void> {
-    const usedConfig = config ?? this.config.sync;
-
-    if (usedConfig) {
-      await sync(usedConfig);
+  async sync(overrides?: Partial<SyncConfig>): Promise<void> {
+    if (this.config.sync) {
+      await sync({ ...this.config.sync, ...overrides });
     }
   }
 

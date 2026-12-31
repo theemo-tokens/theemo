@@ -164,6 +164,7 @@ export default withMermaid(
               { text: "Reader", link: "/sync/reader" },
               { text: "Lexer", link: "/sync/lexer" },
               { text: "Writer", link: "/sync/writer" },
+              { text: "Debug", link: "/sync/debug" },
             ],
           },
           {

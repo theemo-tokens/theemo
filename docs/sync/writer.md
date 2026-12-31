@@ -92,3 +92,8 @@ export default defineConfig({
   }
 });
 ```
+
+## Debugging your Writer
+
+Create a `debugToken` with `createTokenDebug()` from `@theemo/sync` to
+show which file each token ended up in. See [Debug](./debug.md#debug-your-own-tool).

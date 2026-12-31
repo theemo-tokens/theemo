@@ -12,6 +12,7 @@ import type { FigmaReaderConfig } from './config.js';
  */
 export function figmaReader(config: FigmaReaderConfig): ReaderTool {
   return {
+    name: 'Figma',
     async read() {
       const reader = new FigmaReader(config);
       const tokens = await reader.read();

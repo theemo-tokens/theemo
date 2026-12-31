@@ -11,6 +11,12 @@ import type { TokenCollection } from '@theemo/tokens';
  */
 export interface ReaderTool {
   /**
+   * A short display name of the tool. Debug annotations group their steps
+   * with an `owner` that should match this naming (e.g. `dtcg reader`).
+   */
+  name?: string;
+
+  /**
    * Reads a collection of tokens off the tool
    */
   read(): Promise<TokenCollection>;
@@ -25,6 +31,12 @@ export interface ReaderTool {
  * Style Dictionary may be your writer tool and knows how to write the `properties/*` files
  */
 export interface WriterTool {
+  /**
+   * A short display name of the tool. Debug annotations group their steps
+   * with an `owner` that should match this naming (e.g. `dtcg writer`).
+   */
+  name?: string;
+
   /**
    * Writes a named set to the disk in the format of the tool
    *

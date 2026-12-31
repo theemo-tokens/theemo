@@ -99,3 +99,8 @@ export default defineConfig({
   }
 });
 ```
+
+## Debugging your Reader
+
+Create a `debugToken` with `createTokenDebug()` from `@theemo/sync` to
+point out where the config callbacks change tokens. See [Debug](./debug.md#debug-your-own-tool).

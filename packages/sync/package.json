@@ -19,6 +19,9 @@
     "dist"
   ],
   "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -30,7 +33,8 @@
     "access": "public"
   },
   "scripts": {
-    "build": "tsdown",
+    "build": "tsdown && npm run build:debug-ui",
+    "build:debug-ui": "vite build --config debug-ui/vite.config.ts",
     "lint": "concurrently -g 'npm:lint:*(!fix)'",
     "lint:fix": "concurrently -g 'npm:lint:*:fix'",
     "lint:js": "oxlint .",
@@ -38,12 +42,18 @@
     "lint:fmt": "oxfmt --check .",
     "fmt": "oxfmt .",
     "lint:types": "tsc --noEmit",
-    "start": "tsdown --watch",
+    "start": "concurrently 'npm:start:*'",
+    "start:debug-ui": "vite build --config debug-ui/vite.config.ts --watch",
+    "start:node": "tsdown --watch",
     "test": "vitest run",
-    "test:dev": "vitest"
+    "test:dev": "vitest",
+    "dev": "pnpm run --parallel '/^dev:.+/'",
+    "dev:lib": "tsdown --watch",
+    "dev:debug-ui": "vite --config debug-ui/vite.config.ts"
   },
   "dependencies": {
-    "@theemo/tokens": "workspace:*"
+    "@theemo/tokens": "workspace:*",
+    "devframe": "catalog:lib"
   },
   "devDependencies": {
     "@arethetypeswrong/core": "catalog:build",
@@ -54,6 +64,7 @@
     "@theemo-config/tsdown": "workspace:*",
     "@theemo-config/typedoc": "workspace:*",
     "@types/node": "catalog:types",
+    "@vitejs/plugin-vue": "catalog:frontend",
     "concurrently": "catalog:script",
     "oxfmt": "catalog:lint",
     "oxlint": "catalog:lint",
@@ -61,7 +72,9 @@
     "tsdown": "catalog:build",
     "tsrs": "catalog:script",
     "typescript": "catalog:build",
-    "vitest": "catalog:test"
+    "vite": "catalog:build",
+    "vitest": "catalog:test",
+    "vue": "catalog:frontend"
   },
   "engines": {
     "node": "^20.11.0 || >=22"
