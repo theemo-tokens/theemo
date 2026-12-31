@@ -1,5 +1,6 @@
 import { TokenCollection } from '@theemo/tokens';
 
+import { debugSnapshot, debugToken, getOriginFromHook } from '../debug.js';
 import {
   getTypefromStyle,
   parseColorFromStyle,
@@ -28,6 +29,8 @@ export default class FigmaParser implements Plugin {
   private processedFiles = new WeakMap<GetFileResult, WeakSet<Style>>();
 
   declare private config: FigmaParserConfigWithDefaults;
+
+  readonly name = 'Figma Parser';
 
   setup(config: FigmaParserConfigWithDefaults): void {
     this.config = config;
@@ -69,6 +72,31 @@ export default class FigmaParser implements Plugin {
 
     token.$value = this.config.getValueFromText(node);
     token.$type = 'string';
+
+    debugToken({
+      name: token.name,
+      step: 'parse:text',
+      stepLabel: 'parseText()',
+      label: `Created from text node "${node.name}"`,
+      after: debugSnapshot(token),
+      hooks: [
+        {
+          hook: 'parser.isTokenByText',
+          origin: getOriginFromHook('isTokenByText', this.config.isTokenByText),
+          returns: true
+        },
+        {
+          hook: 'parser.getNameFromText',
+          origin: getOriginFromHook('getNameFromText', this.config.getNameFromText),
+          returns: token.name
+        },
+        {
+          hook: 'parser.getValueFromText',
+          origin: getOriginFromHook('getValueFromText', this.config.getValueFromText),
+          returns: token.$value
+        }
+      ]
+    });
 
     return token;
   }
@@ -125,6 +153,8 @@ export default class FigmaParser implements Plugin {
     // which is also the key in the node
     const key = `${type}s`.replace('ss', 's') as keyof Node<'TEXT'> & 'texts';
 
+    let valueFrom = `node.${String(key)}`;
+
     // fill - color swatch
     // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
     if (key === 'fills' && node[key]) {
@@ -157,7 +187,34 @@ export default class FigmaParser implements Plugin {
       const typo = parseTypographyFromStyle(node.style);
 
       token.$value = typo;
+    } else {
+      valueFrom = 'no matching node property';
+      token.$value = undefined;
     }
+
+    debugToken({
+      name: token.name,
+      step: 'parse:styles',
+      stepLabel: 'parseStyle()',
+      label: `Created from style "${style.name}" (${style.styleType}), value read from ${valueFrom}`,
+      after: debugSnapshot(token),
+      details: {
+        style: { id, name: style.name, key: style.key, type: style.styleType },
+        node: { id: node.id, name: node.name, type: node.type }
+      },
+      hooks: [
+        {
+          hook: 'parser.isTokenByStyle',
+          origin: getOriginFromHook('isTokenByStyle', this.config.isTokenByStyle),
+          returns: true
+        },
+        {
+          hook: 'parser.getNameFromStyle',
+          origin: getOriginFromHook('getNameFromStyle', this.config.getNameFromStyle),
+          returns: token.name
+        }
+      ]
+    });
 
     return token;
   }

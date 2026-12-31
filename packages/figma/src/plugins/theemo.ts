@@ -1,6 +1,7 @@
 import { TokenCollection } from '@theemo/tokens';
 import type { ColorTransform, ComputedValue, ConstrainedValue, TokenType } from '@theemo/tokens';
 
+import { debugSnapshot, debugToken, getOriginFromHook } from '../debug.js';
 import { mapVariablesWithCollection, parseVariables } from '../figma-variables.js';
 
 import type { Variable, VariableCollection } from '../-figma-variable-types.js';
@@ -85,6 +86,8 @@ export class TheemoPlugin implements Plugin {
   private styleConfig: StyleConfig[] = [];
   private variableConfig: VariableConfig[] = [];
 
+  readonly name = 'Theemo';
+
   setup(config: FigmaParserConfigWithDefaults): void {
     this.parserConfig = config;
   }
@@ -126,10 +129,69 @@ export class TheemoPlugin implements Plugin {
       for (const token of tokens) {
         // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
         const variable = token.figma.variable!;
+
+        debugToken({
+          name: token.name,
+          step: 'parse:variables',
+          stepLabel: 'Parse Variables',
+          label: `Created from variable "${variable.name}" in collection "${variable.collection.name}"`,
+          after: debugSnapshot(token),
+          details: {
+            variable: { id: variable.id, name: variable.name },
+            collection: { id: variable.collection.id, name: variable.collection.name },
+            modes: variable.collection.modes.map((modeObject) => modeObject.name)
+          },
+          hooks: [
+            {
+              hook: 'parser.isTokenByVariable',
+              origin: getOriginFromHook('isTokenByVariable', this.parserConfig.isTokenByVariable),
+              returns: true
+            },
+            {
+              hook: 'parser.getNameFromVariable',
+              origin: getOriginFromHook(
+                'getNameFromVariable',
+                this.parserConfig.getNameFromVariable
+              ),
+              returns: token.name
+            },
+            {
+              hook: 'parser.considerMode',
+              origin: getOriginFromHook('considerMode', this.parserConfig.considerMode),
+              returns: Object.fromEntries(
+                variable.collection.modes.map((modeObject) => [
+                  modeObject.name,
+                  this.parserConfig.considerMode(modeObject.name)
+                ])
+              )
+            },
+            // the constraints each considered mode maps to, they shape the
+            // constrained $value of this token
+            // getConstraints has no default: if it runs, it is the user's
+            ...(this.parserConfig.getConstraints
+              ? [
+                  {
+                    hook: 'parser.getConstraints',
+                    origin: 'user' as const,
+                    returns: Object.fromEntries(
+                      variable.collection.modes
+                        .filter((modeObject) => this.parserConfig.considerMode(modeObject.name))
+                        .map((modeObject) => [
+                          modeObject.name,
+                          this.parserConfig.getConstraints?.(modeObject.name, variable) ?? {}
+                        ])
+                    )
+                  }
+                ]
+              : [])
+          ]
+        });
+
         const varConfig = this.variableConfig.find((varConf) => varConf.variableId === variable.id);
 
         // found a theemo variable config for this token
         if (varConfig) {
+          const before = debugSnapshot(token);
           const mode = variable.collection.modes.find(
             (modeObject) => modeObject.modeId === varConfig.modeId
           );
@@ -197,6 +259,21 @@ export class TheemoPlugin implements Plugin {
                 (token as FigmaTokenDraft).$value = value as ComputedValue<TokenType>;
               }
             }
+
+            debugToken({
+              name: token.name,
+              step: 'theemo:transforms',
+              stepLabel: 'Theemo: Extend',
+              label: `Theemo applies mode "${mode.name}"`,
+              before,
+              after: debugSnapshot(token),
+              details: {
+                source: `.theemo/config style, variable ${varConfig.variableId}`,
+                mode: mode.name,
+                referenceId: varConfig.referenceId,
+                transforms: varConfig.transforms
+              }
+            });
           }
         }
       }
@@ -224,7 +301,22 @@ export class TheemoPlugin implements Plugin {
         const referenceToken = tokens.find((t) => t.figma.style?.name === refStyle.name);
 
         if (referenceToken) {
+          const before = debugSnapshot(token);
+
           token.$value = `{${referenceToken.name}}`;
+
+          debugToken({
+            name: token.name,
+            step: 'theemo:resolve',
+            stepLabel: 'Theemo: Add Reference for Style',
+            label: `Theemo referenced this token to style "${refStyle.name}"`,
+            before,
+            after: debugSnapshot(token),
+            details: {
+              source: `.theemo/config style, alias of ${refConfig.referenceId}`,
+              reference: referenceToken.name
+            }
+          });
         }
       }
     }

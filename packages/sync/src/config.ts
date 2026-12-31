@@ -21,6 +21,13 @@ export interface SyncConfig {
   lexer?: LexerConfig;
   /** Config to write them onto the disk for your used token manager tool */
   writer: WriterConfig;
+  /**
+   * Records every step of the pipeline (what each reader, lexer callback and
+   * writer tool did to each token) and serves an inspectable debug UI in the
+   * browser. While enabled, the process keeps running after the sync, the
+   * debug UI can trigger further syncs.
+   */
+  debug?: boolean;
 }
 
 export function defineConfig(config: SyncConfig): SyncConfig {

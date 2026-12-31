@@ -4,6 +4,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { defineConfig, Logger, parse } from '@terrazzo/parser';
 
+import { createTokenDebug } from '@theemo/sync';
 import { THEEMO_EXTENSION, TokenCollection } from '@theemo/tokens';
 import type { Constraints, Token, TokenType, TheemoExtension } from '@theemo/tokens';
 
@@ -13,6 +14,9 @@ import { isObject } from './utils';
 import type { DtcgReaderConfig } from './config';
 import type { DtcgReaderConfigWithDefaults } from './defaults';
 import type { Resolver, ResolverModifierNormalized, TokenNormalized } from '@terrazzo/parser';
+
+// single-step debug: every annotation lands on `dtcg:reader` itself
+const debugToken = createTokenDebug('dtcg:reader', { tool: 'DTCG Reader', phase: 'read' });
 
 const PREFERRED_DEFAULT_CONTEXTS = new Set(['default', 'base', 'light', 'less', 'no-preference']);
 
@@ -436,19 +440,60 @@ export default class DtcgReader {
         }
       }
 
+      const properties = this.#getPropertiesForToken(token);
+
       const theemoToken = {
         name: this.#getNameFromToken(token),
         $type: token.$type as TokenType | undefined,
         $value: value,
-        ...this.#getPropertiesForToken(token),
+        ...properties,
         ...(token.$description ? { $description: token.$description } : {}),
         ...(token.$deprecated === undefined ? {} : { $deprecated: token.$deprecated })
       } as unknown as Token;
+
+      debugToken({
+        name: theemoToken.name,
+        stepLabel: 'Read DTCG token files',
+        label: `Read token "${id}" from the DTCG files${
+          isPlain ? '' : ' (varies across modifier contexts)'
+        }`,
+        after: theemoToken,
+        details: {
+          source: 'DTCG format files',
+          tokenId: id,
+          plainValue: isPlain
+        },
+        hooks: [
+          {
+            hook: 'config.getNameFromToken',
+            origin: this.#hookOrigin('getNameFromToken'),
+            returns: theemoToken.name
+          },
+          ...(Object.keys(properties).length === 0
+            ? []
+            : [
+                {
+                  hook: 'config.getPropertiesForToken',
+                  origin: this.#hookOrigin('getPropertiesForToken'),
+                  returns: properties
+                }
+              ])
+        ]
+      });
 
       tokens.add(theemoToken);
     }
 
     return tokens;
+  }
+
+  /**
+   * Whether a config hook is the user's or the built-in default.
+   */
+  #hookOrigin(name: keyof DtcgReaderConfigWithDefaults): 'user' | 'default' {
+    const current = this.#config[name];
+
+    return current && current !== DEFAULT_READER_CONFIG[name] ? 'user' : 'default';
   }
 
   #buildConstrainedEntries(

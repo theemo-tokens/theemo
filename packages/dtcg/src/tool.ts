@@ -16,6 +16,7 @@ import type { DtcgReaderConfig, DtcgWriterConfig } from './config';
  */
 export function dtcgReader(config: DtcgReaderConfig = {}): ReaderTool {
   return {
+    name: 'DTCG',
     async read() {
       const reader = new DtcgReader(config);
 
@@ -33,6 +34,7 @@ export function dtcgReader(config: DtcgReaderConfig = {}): ReaderTool {
  */
 export function dtcgWriter(config: DtcgWriterConfig = {}): WriterTool {
   return {
+    name: 'DTCG',
     write(tokens) {
       const writer = new DtcgWriter(config);
 

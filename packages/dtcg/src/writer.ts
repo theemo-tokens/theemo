@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { createTokenDebug } from '@theemo/sync';
 import { isComputedValue, isConstrainedValue, THEEMO_EXTENSION } from '@theemo/tokens';
 import type {
   ColorTransform,
@@ -17,6 +18,9 @@ import { isObject } from './utils';
 
 import type { DtcgModifierContext, DtcgWriterConfig } from './config';
 import type { DtcgWriterConfigWithDefaults } from './defaults';
+
+// records steps like `dtcg:writer:modifier` under the "DTCG Writer" tool group
+const debugToken = createTokenDebug('dtcg:writer', { tool: 'DTCG Writer', phase: 'write' });
 
 const FORMAT_SCHEMA = 'https://www.designtokens.org/schemas/2025.10/format.json';
 const RESOLVER_SCHEMA = 'https://www.designtokens.org/schemas/2025.10/resolver.json';
@@ -167,6 +171,16 @@ export default class DtcgWriter {
     return this.#config.getModifier(constraint, token);
   }
 
+  /**
+   * Whether a config hook is the user's or the built-in default, by identity
+   * against `DEFAULT_WRITER_CONFIG`.
+   */
+  #hookOrigin(name: keyof DtcgWriterConfigWithDefaults): 'user' | 'default' {
+    const current = this.#config[name];
+
+    return current && current !== DEFAULT_WRITER_CONFIG[name] ? 'user' : 'default';
+  }
+
   #writeToken(token: Token) {
     const set = this.#getSetForToken(token);
     const file = this.#getFileForToken(token);
@@ -180,6 +194,7 @@ export default class DtcgWriter {
         token,
         Array.isArray(raw) ? raw : [raw],
         set,
+        file,
         relative,
         tokenPath
       );
@@ -198,13 +213,47 @@ export default class DtcgWriter {
     }
 
     this.#registerSet(set, relative);
-    setPath(this.#ensureFile(relative), tokenPath, this.#buildToken(token, value, extension));
+
+    const data = this.#getDataForToken(token);
+    const written = this.#buildToken(token, value, extension, data);
+
+    debugToken({
+      name: token.name,
+      step: 'write',
+      stepLabel: 'Place tokens into their DTCG file entries',
+      label: `Written to ${relative}`,
+      location: relative,
+      // every written place derives from the same token, not from a previous
+      // write of it, so the input is stated explicitly
+      before: token,
+      after: written,
+      hooks: this.#placementHooks(set, file, tokenPath, data)
+    });
+
+    setPath(this.#ensureFile(relative), tokenPath, written);
+  }
+
+  /**
+   * The config hooks that placed a token, with their return values for it.
+   */
+  #placementHooks(set: string, file: string, tokenPath: string[], data: Record<string, unknown>) {
+    return [
+      { hook: 'config.setForToken', origin: this.#hookOrigin('setForToken'), returns: set },
+      { hook: 'config.fileForToken', origin: this.#hookOrigin('fileForToken'), returns: file },
+      {
+        hook: 'config.pathForToken',
+        origin: this.#hookOrigin('pathForToken'),
+        returns: tokenPath
+      },
+      { hook: 'config.dataForToken', origin: this.#hookOrigin('dataForToken'), returns: data }
+    ];
   }
 
   #writeConstrainedToken(
     token: Token,
     constrained: ConstrainedValue<TokenType>[],
     set: string,
+    file: string,
     relative: string,
     tokenPath: string[]
   ) {
@@ -226,7 +275,26 @@ export default class DtcgWriter {
     const baseEntry = constrained[0] as Entry | undefined;
 
     this.#registerSet(set, relative);
-    setPath(this.#ensureFile(relative), tokenPath, this.#buildToken(token, baseEntry?.value, {}));
+
+    const data = this.#getDataForToken(token);
+    const baseToken = this.#buildToken(token, baseEntry?.value, {}, data);
+
+    debugToken({
+      name: token.name,
+      step: 'write',
+      stepLabel: 'Place tokens into their DTCG file entries',
+      label: `Written to ${relative} (base value of the constrained token)`,
+      location: relative,
+      before: token,
+      after: baseToken,
+      details: {
+        constrainedValues: constrained.length,
+        note: 'a constrained $value becomes a base entry plus modifier contexts'
+      },
+      hooks: this.#placementHooks(set, file, tokenPath, data)
+    });
+
+    setPath(this.#ensureFile(relative), tokenPath, baseToken);
 
     constrained.forEach((entry, index) => {
       const target = targets[index];
@@ -237,7 +305,12 @@ export default class DtcgWriter {
     });
   }
 
-  #buildToken(token: Token, value: unknown, extension: TheemoExtension): Record<string, unknown> {
+  #buildToken(
+    token: Token,
+    value: unknown,
+    extension: TheemoExtension,
+    data: Record<string, unknown>
+  ): Record<string, unknown> {
     const json: Record<string, unknown> = {};
 
     if (token.$description) {
@@ -252,7 +325,7 @@ export default class DtcgWriter {
 
     // the same approach as the style-dictionary writer: custom data is merged
     // into the token object
-    Object.assign(json, this.#getDataForToken(token));
+    Object.assign(json, data);
 
     if (token.$deprecated !== undefined) {
       json.$deprecated = token.$deprecated;
@@ -304,6 +377,21 @@ export default class DtcgWriter {
     if (extensions) {
       json.$extensions = extensions;
     }
+
+    debugToken({
+      name: token.name,
+      step: 'modifier',
+      stepLabel: 'Write modifier contexts of constrained values',
+      label: `Written to ${contextFile}, modifier "${target.modifier}" = "${target.context}"`,
+      location: contextFile,
+      // every modifier context derives from the same token state
+      before: token,
+      after: json,
+      details: { path: tokenPath.join('.') },
+      hooks: [
+        { hook: 'config.getModifier', origin: this.#hookOrigin('getModifier'), returns: target }
+      ]
+    });
 
     setPath(this.#ensureFile(contextFile), tokenPath, json);
   }

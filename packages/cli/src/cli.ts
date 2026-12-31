@@ -7,9 +7,12 @@ import { cosmiconfig } from 'cosmiconfig';
 import dotenv from 'dotenv';
 import { readPackageUp } from 'read-pkg-up';
 
+import { debugBusy, debugConfigError } from '@theemo/sync';
+
+import { watchConfig } from './config.js';
 import Theemo from './theemo.js';
 
-import type { TheemoConfig } from './config.js';
+import type { LoadedConfig, TheemoConfig } from './config.js';
 
 dotenv.config();
 
@@ -24,7 +27,7 @@ async function loadPackage() {
   return;
 }
 
-async function loadConfig(program: Command): Promise<TheemoConfig | undefined> {
+async function loadConfig(program: Command): Promise<LoadedConfig> {
   const explorer = cosmiconfig('theemo', {
     searchPlaces: [
       '.config/theemo.js',
@@ -43,13 +46,29 @@ async function loadConfig(program: Command): Promise<TheemoConfig | undefined> {
     );
   }
 
-  return result.config as TheemoConfig;
+  return { config: result.config as TheemoConfig, filepath: result.filepath };
 }
 
-async function loadTheemo(program: Command) {
-  const config = await loadConfig(program);
+const sleep = (ms: number): Promise<void> =>
+  new Promise((resolve) => {
+    setTimeout(resolve, ms);
+  });
 
-  return new Theemo(config ?? {});
+// a UI triggered run has priority, a config re-run waits for it to finish
+async function waitUntilIdle(): Promise<void> {
+  if (!debugBusy()) {
+    return;
+  }
+
+  await sleep(250);
+
+  return waitUntilIdle();
+}
+
+async function loadTheemo(program: Command): Promise<Theemo> {
+  const found = await loadConfig(program);
+
+  return new Theemo(found.config);
 }
 
 export async function cli(): Promise<void> {
@@ -66,10 +85,34 @@ export async function cli(): Promise<void> {
   program
     .command('sync')
     .description('sync from your source into your token manager tool')
-    .action(async () => {
-      const theemo = await loadTheemo(program);
+    .option('--debug', 'serve the sync debug UI and keep it running')
+    .action(async (options: { debug?: boolean }) => {
+      const found = await loadConfig(program);
+      const theemo = new Theemo(found.config);
+      const debug = options.debug === true || found.config.sync?.debug === true;
 
-      await theemo.sync();
+      await theemo.sync(options.debug ? { debug: true } : undefined);
+
+      if (!debug) {
+        return;
+      }
+
+      // live session: the debug server keeps the process alive, so editing
+      // the config reloads it and records a fresh run in the same session
+      watchConfig(
+        found.filepath,
+        async (config) => {
+          await waitUntilIdle();
+          debugConfigError();
+          console.log('[theemo] config changed, running sync with the reloaded config');
+
+          await new Theemo(config).sync({ debug: true });
+        },
+        (error) => {
+          console.error('[theemo] failed to reload the config, the last known config stays in use');
+          debugConfigError(error instanceof Error ? error.message : String(error));
+        }
+      );
     });
 
   program

@@ -4,6 +4,7 @@ import merge from 'lodash.merge';
 import { TokenCollection } from '@theemo/tokens';
 import type { Token } from '@theemo/tokens';
 
+import { debugSnapshot, debugToken, getOriginFromHook } from './debug.js';
 import { DEFAULT_PARSER_CONFIG } from './defaults.js';
 import FigmaParser from './plugins/figma-parser.js';
 
@@ -19,7 +20,7 @@ type FigmaReaderConfigWithParser = FigmaReaderConfig & {
 
 interface Parser extends Required<Pick<Plugin, 'parse'>> {}
 
-interface Resolver extends Required<Pick<Plugin, 'resolve'>> {}
+interface Resolver extends Required<Pick<Plugin, 'resolve' | 'name'>> {}
 
 export default class FigmaReader {
   private config: FigmaReaderConfigWithParser;
@@ -99,15 +100,43 @@ export default class FigmaReader {
 
     for (const resolver of resolvers) {
       t = resolver.resolve(token, tokens);
+
+      // no explicit before: when the plugin annotated its own change on this
+      // step the state already matches and this fallback annotation is
+      // dropped, otherwise it captures what the plugin did
+      debugToken({
+        name: token.name,
+        step: `resolve:${resolver.name}`,
+        stepLabel: `${resolver.name}: Resolve`,
+        label: `Resolved by plugin "${resolver.name}"`,
+        after: debugSnapshot(t),
+        details: { plugin: resolver.name }
+      });
     }
 
     return t;
   }
 
   private classifyToken(token: FigmaToken): FigmaToken {
+    const before = debugSnapshot(token);
+
     token.$type = this.getTypeFromToken(token);
 
-    // console.log(token);
+    debugToken({
+      name: token.name,
+      step: 'classify:type',
+      stepLabel: 'Classify Tokens: Detect $type',
+      label: `Classified as type "${token.$type}"`,
+      before,
+      after: debugSnapshot(token),
+      hooks: [
+        {
+          hook: 'parser.getTypeFromToken',
+          origin: getOriginFromHook('getTypeFromToken', this.config.parser.getTypeFromToken),
+          returns: token.$type
+        }
+      ]
+    });
 
     return token;
   }
@@ -126,14 +155,38 @@ export default class FigmaReader {
         return merge(prev, actual);
       }, {});
 
+    const parserProperties = this.getPropertiesForToken(token);
+
     const transformed = {
       name: token.name,
       $description: token.$description,
       $type: token.$type,
       $value: token.$value,
       ...pluginProperties,
-      ...this.getPropertiesForToken(token)
+      ...parserProperties
     } as Token;
+
+    if (
+      Object.keys(parserProperties).length > 0 ||
+      Object.keys(pluginProperties ?? {}).length > 0
+    ) {
+      debugToken({
+        name: token.name,
+        step: 'classify:properties',
+        stepLabel: 'Classify Tokens: Properties',
+        label: `Apply properties to "${transformed.name}"`,
+        before: debugSnapshot(token),
+        after: transformed,
+        details: { pluginProperties: Object.keys(pluginProperties ?? {}) },
+        hooks: [
+          {
+            hook: 'parser.getPropertiesForToken',
+            origin: this.config.parser.getPropertiesForToken ? 'user' : 'default',
+            returns: parserProperties
+          }
+        ]
+      });
+    }
 
     this.transformed.set(token.name, transformed);
 

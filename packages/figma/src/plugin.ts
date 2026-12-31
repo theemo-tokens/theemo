@@ -10,6 +10,9 @@ import type { FigmaToken } from './token.js';
  * @see [Plugin Documentation](https://theemo.io/sync/figma/plugins)
  */
 export interface Plugin {
+  /** Returns the plugin name */
+  readonly name: string;
+
   /**
    * Any setup step required for your plugin.
    *
