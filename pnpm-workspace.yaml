@@ -114,7 +114,7 @@ catalogs:
     "cosmiconfig": ^10.0.0
     "devframe": ^1.6.0
     "dotenv": ^18.0.0
-    "figma-api": ^1.11.0
+    "figma-api": ^2.0.0
     "lightningcss": ^1.29.3
     "lodash.isempty": ^4.4.0
     "lodash.merge": ^4.6.2
